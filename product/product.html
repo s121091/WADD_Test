@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Shop - PawOne</title>
+    <link rel="stylesheet" href="../universalStyle.css">
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Global Navigation -->
+    <header class="site-header">
+        <nav class="global-nav" aria-label="Primary navigation">
+            <div class="nav-left">
+                <button type="button" class="nav-hamburger" id="nav-hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                </button>
+                <a href="../index.html#dog-favorites" class="nav-link" data-nav="dog">Dog</a>
+                <a href="../index.html#cat-favorites" class="nav-link" data-nav="cat">Cat</a>
+                <a href="../index.html#exotic-favorites" class="nav-link" data-nav="exotic">Exotic</a>
+                <a href="../retail/retail.html" class="nav-link" data-nav="retail">Studios</a>
+            </div>
+
+            <a href="../index.html" class="storeName">PawOne</a>
+
+            <div class="nav-right">
+                <button type="button" class="nav-btn" id="nav-search-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <span class="nav-btn-label">Search</span>
+                    <kbd class="nav-kbd" aria-hidden="true">⌘K</kbd>
+                </button>
+                <a href="../index.html#give-back" class="nav-link" data-nav="about">About</a>
+                <button type="button" class="nav-btn" id="nav-profile-btn" aria-label="Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span class="nav-btn-label">Profile</span>
+                </button>
+                <button type="button" class="nav-btn nav-cart-btn" id="nav-cart-btn" aria-label="Shopping Bag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="nav-btn-label">Cart</span>
+                    <span class="cart-nav-badge" id="cart-nav-badge" style="display:none;">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="announcement-bar">
+        Free SF Express delivery over HK$600 · Same-day pickup across <a href="../retail/retail.html">4 Hong Kong studios ›</a>
+    </div>
+
+    <!-- Main Product Detail Page Container -->
+    <main id="main-content" class="product-page-container">
+
+        <!-- Breadcrumbs Navigation -->
+        <nav class="product-breadcrumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="crumb-separator" aria-hidden="true">›</span>
+            <a href="../index.html#dog-favorites" id="crumb-category">Pet Gear</a>
+            <span class="crumb-separator" aria-hidden="true">›</span>
+            <span class="crumb-active" id="crumb-title">Product Details</span>
+        </nav>
+
+        <!-- Product Order Section (Sticky Gallery Left + Step Purchase Column Right) -->
+        <section class="product-order-layout">
+            
+            <!-- Left Column: Sticky Gallery -->
+            <div class="product-gallery-sticky">
+                <div class="product-main-visual">
+                    <img id="product-main-img" src="../img/dog-1.jpg" alt="PawOne Product">
+                    <button type="button" class="product-fav-floating-btn" id="product-fav-btn" title="Add to Wishlist" aria-label="Save to Wishlist" aria-pressed="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Studio & Free Shipping Perks -->
+                <div class="product-gallery-perks">
+                    <div class="perk-item">
+                        <div class="perk-text">
+                            <strong>Free Express Courier Delivery</strong>
+                            <p>Free tracked courier shipping across Hong Kong on all orders over HK$600.</p>
+                        </div>
+                    </div>
+                    <div class="perk-item">
+                        <div class="perk-text">
+                            <strong id="perk-studio-title">In-Studio Harness Fitting</strong>
+                            <p><span id="perk-studio-desc">Need sizing or tactile help? Visit our Tsim Sha Tsui or Causeway Bay studios.</span> <a href="../retail/retail.html" class="perk-link">Find Studio</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Step Purchase Column -->
+            <div class="product-buy-column">
+                
+                <!-- Product Header Info -->
+                <div class="product-header-block">
+                    <div class="product-badge-row">
+                        <span class="product-badge" id="product-badge">Signature Gear</span>
+                        <span class="product-stock-tag"><span class="stock-dot" aria-hidden="true"></span>In Stock</span>
+                    </div>
+
+                    <h1 class="product-title" id="product-title">Product Title</h1>
+                    <p class="product-subtitle" id="product-desc">
+                        Built for everyday comfort and lasting wear.
+                    </p>
+
+                    <!-- Rating Summary Link -->
+                    <div class="product-rating-row" id="product-rating-jump" role="button" tabindex="0" title="Jump to customer reviews">
+                        <div class="rating-stars" aria-label="5 out of 5 stars">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <span class="rating-score">4.9</span>
+                        <span class="rating-count" id="product-rating-count">(1,248 Reviews)</span>
+                        <span class="rating-jump-arrow">↓</span>
+                    </div>
+
+                    <!-- Price Block -->
+                    <div class="product-price-block">
+                        <span class="product-current-price" id="product-price">HK$0</span>
+                        <span class="product-currency-tag">HKD</span>
+                    </div>
+                    <p class="product-installment-note">
+                        Or 4 interest-free payments of <strong id="product-installment-val">HK$0</strong> with Apple Pay or credit card.
+                    </p>
+                </div>
+
+                <div class="purchase-divider"></div>
+
+                <!-- Color Selection -->
+                <div class="purchase-step-block">
+                    <div class="step-header-row">
+                        <h3 class="step-title">Color: <span class="step-highlight-val" id="product-selected-color">Default</span></h3>
+                    </div>
+                    <div class="product-color-swatches" id="product-color-swatches" role="radiogroup" aria-label="Select color variant"></div>
+                </div>
+
+                <div class="purchase-divider"></div>
+
+                <!-- Sizing / Dimensions -->
+                <div class="purchase-step-block">
+                    <div class="step-header-row">
+                        <div class="step-title-group">
+                            <h3 class="step-title" id="step-size-title">Select Size</h3>
+                        </div>
+                        <button type="button" class="size-guide-btn" id="open-size-guide-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M21.3 15.3l-6.6-6.6a2 2 0 0 0-2.8 0L2.7 17.9a2 2 0 0 0 0 2.8l.6.6a2 2 0 0 0 2.8 0l9.2-9.2 1.4 1.4-2.8 2.8 1.4 1.4 2.8-2.8 1.4 1.4-2.8 2.8 1.4 1.4 2.8-2.8 1.4 1.4a2 2 0 0 0 2.8-2.8l-.6-.6z"></path>
+                            </svg>
+                            <span>Size Guide & Chart</span>
+                        </button>
+                    </div>
+
+                    <!-- Size / Dimension Container (Dynamically rendered based on specType) -->
+                    <div id="product-size-container">
+                        <!-- Wearable Size Grid -->
+                        <div class="product-size-grid" id="product-size-grid" role="radiogroup" aria-label="Select size">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Dimension Grid (For Carrier / Habitat) -->
+                        <div class="product-dimension-grid" id="product-dimension-grid" role="radiogroup" aria-label="Select dimensions" style="display: none;">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Accessory Box (For Accessory) -->
+                        <div class="product-accessory-box" id="product-accessory-box" style="display: none;">
+                            <div class="accessory-spec-badge">One Size</div>
+                            <p class="accessory-spec-desc">One size fits standard PawOne walk gear.</p>
+                        </div>
+                    </div>
+
+                    <!-- Size / Fit Helper Feedback -->
+                    <div class="size-fit-helper" id="size-fit-helper">
+                        <span class="helper-bullet">—</span>
+                        <span id="size-fit-text">Runs true to size. Consult our studio sizing guide for best fit.</span>
+                    </div>
+                </div>
+
+                <div class="purchase-divider"></div>
+
+                <!-- Quantity & Add to Bag -->
+                <div class="purchase-step-block">
+                    <div class="step-header-row">
+                        <h3 class="step-title">Quantity &amp; Bag</h3>
+                    </div>
+
+                    <div class="add-to-bag-actions-row">
+                        <div class="quantity-stepper" role="group" aria-label="Quantity stepper">
+                            <button type="button" class="stepper-btn" id="qty-minus-btn" aria-label="Decrease quantity">−</button>
+                            <span class="stepper-val" id="qty-display-val">1</span>
+                            <button type="button" class="stepper-btn" id="qty-plus-btn" aria-label="Increase quantity">+</button>
+                        </div>
+
+                        <button type="button" class="button add-to-bag-primary-btn" id="add-to-bag-btn">
+                            <span class="btn-text">Add to Bag</span>
+                            <span class="btn-dot">·</span>
+                            <span class="btn-price" id="add-to-bag-price">HK$0</span>
+                        </button>
+                    </div>
+
+                    <div class="purchase-guarantees-list">
+                        <div class="guarantee-chip">30-Day Happiness Guarantee</div>
+                        <div class="guarantee-chip">Free Studio Pickup & Exchanges</div>
+                        <div class="guarantee-chip">Carbon-Neutral Delivery</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Specs & Details Band: Key Features Bento + Grouped Specification Sheet -->
+        <section class="product-specs-band">
+            <div class="key-features-section">
+                <div class="specs-section-header">
+                    <span class="eyebrow-tag">Design &amp; Craft</span>
+                    <h2 class="key-features-title">Key Features</h2>
+                </div>
+                <div class="key-features-grid" id="key-features-grid">
+                    <!-- Populated dynamically from getCategorySpec -->
+                </div>
+            </div>
+
+            <div class="specs-accordions-layout">
+                <div class="specs-intro-col">
+                    <span class="eyebrow-tag">Details &amp; Care</span>
+                    <h2 class="specs-intro-title">Materials, Shipping &amp; Guarantee</h2>
+                    <p class="specs-intro-desc">Crafted with pet-safe materials, washable finishes, and complimentary care across our Hong Kong studios.</p>
+                    <ul class="specs-assurances-list">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>30-Day Studio Exchange</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Lifetime Hardware Guarantee</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Free HK Express over HK$600</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="product-accordions-group">
+                    <details class="product-accordion" open>
+                        <summary class="accordion-summary">
+                            <span>Materials &amp; Craftsmanship</span>
+                            <span class="accordion-chevron" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="accordion-content">
+                            <p id="accordion-materials-body">
+                                Made with durable, pet-safe materials and low-impact dyes.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="product-accordion">
+                        <summary class="accordion-summary">
+                            <span>Care &amp; Maintenance</span>
+                            <span class="accordion-chevron" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="accordion-content">
+                            <p id="accordion-care-body">
+                                Easy-wipe surface. Wash gently with mild soap and allow to air dry naturally.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="product-accordion">
+                        <summary class="accordion-summary">
+                            <span>Shipping, Studio Pickup &amp; Returns</span>
+                            <span class="accordion-chevron" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="accordion-content">
+                            <p>Orders ship within 24 hours via SF Express. Enjoy free delivery across Hong Kong on orders over HK$600, or choose 2-hour click &amp; collect at our Tsim Sha Tsui or Causeway Bay studios. We offer hassle-free 30-day returns and free size exchanges on all unworn items.</p>
+                        </div>
+                    </details>
+
+                    <details class="product-accordion">
+                        <summary class="accordion-summary">
+                            <span>PawOne Lifetime Gear Guarantee</span>
+                            <span class="accordion-chevron" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </span>
+                        </summary>
+                        <div class="accordion-content">
+                            <p>Every PawOne gear item is backed by our Lifetime Hardware Guarantee. If a buckle or hardware component breaks under normal daily use, we will repair or replace it at no cost at any of our retail studios.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mid Section: Lifestyle Visual Spotlight (Dynamic per pet species) -->
+        <section class="lifestyle-spotlight-section">
+            <div class="spotlight-header">
+                <h2 class="spotlight-title" id="spotlight-title">Built for daily walks and quiet days at home</h2>
+                <p class="spotlight-sub" id="spotlight-sub">Tested across Hong Kong city walks, studios, and nature trails.</p>
+            </div>
+
+            <div class="spotlight-cards-grid" id="spotlight-cards-grid">
+                <!-- Dynamically populated per pet species -->
+            </div>
+        </section>
+
+        <!-- Bottom Section: Customer Reviews -->
+        <section class="customer-reviews-section" id="customer-reviews">
+            
+            <div class="reviews-header-block">
+                <div class="reviews-title-col">
+                    <h2 class="reviews-section-title">Customer Reviews</h2>
+                </div>
+                <button type="button" class="button write-review-trigger-btn" id="write-review-open-btn">
+                    Write a Review
+                </button>
+            </div>
+
+            <!-- Scorecard & Rating Breakdown -->
+            <div class="reviews-scorecard-grid">
+                
+                <!-- Main Score Box -->
+                <div class="scorecard-main-box">
+                    <div class="scorecard-big-number">4.9</div>
+                    <div class="scorecard-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <p class="scorecard-based-on" id="scorecard-based-on">Based on verified pet parent reviews</p>
+                    <div class="scorecard-recommend-pill">
+                        98% of customers recommend this item
+                    </div>
+                </div>
+
+                <!-- Star Distribution Bars -->
+                <div class="scorecard-distribution-box">
+                    <div class="dist-row">
+                        <span class="dist-star-label">5 Stars</span>
+                        <div class="dist-bar-track">
+                            <div class="dist-bar-fill" style="width: 86%;"></div>
+                        </div>
+                        <span class="dist-pct">86%</span>
+                    </div>
+                    <div class="dist-row">
+                        <span class="dist-star-label">4 Stars</span>
+                        <div class="dist-bar-track">
+                            <div class="dist-bar-fill" style="width: 10%;"></div>
+                        </div>
+                        <span class="dist-pct">10%</span>
+                    </div>
+                    <div class="dist-row">
+                        <span class="dist-star-label">3 Stars</span>
+                        <div class="dist-bar-track">
+                            <div class="dist-bar-fill" style="width: 2%;"></div>
+                        </div>
+                        <span class="dist-pct">2%</span>
+                    </div>
+                    <div class="dist-row">
+                        <span class="dist-star-label">2 Stars</span>
+                        <div class="dist-bar-track">
+                            <div class="dist-bar-fill" style="width: 1%;"></div>
+                        </div>
+                        <span class="dist-pct">1%</span>
+                    </div>
+                    <div class="dist-row">
+                        <span class="dist-star-label">1 Star</span>
+                        <div class="dist-bar-track">
+                            <div class="dist-bar-fill" style="width: 1%;"></div>
+                        </div>
+                        <span class="dist-pct">1%</span>
+                    </div>
+                </div>
+
+                <!-- Fit / Quality Perception Box -->
+                <div class="scorecard-fit-box" id="scorecard-fit-box">
+                    <!-- Dynamically populated: Sizing & Fit Feedback or Craftsmanship & Build Feedback -->
+                </div>
+
+            </div>
+
+            <!-- Product Variant Photo Gallery Strip -->
+            <div class="customer-photos-strip">
+                <h3 class="customer-photos-title">Studio Variant Gallery (#PawOneGear)</h3>
+                <div class="photos-thumbnails-row" id="photos-thumbnails-row">
+                    <!-- Dynamically populated with current product variant swatches -->
+                </div>
+            </div>
+
+            <!-- Review Filter Pills -->
+            <div class="reviews-filter-bar">
+                <div class="review-filter-pills hig-segmented-control" id="review-filter-pills" role="group" aria-label="Filter customer reviews">
+                    <button type="button" class="review-pill hig-segment is-active" data-filter="all" aria-pressed="true">All Reviews</button>
+                    <button type="button" class="review-pill hig-segment" data-filter="5-star" aria-pressed="false">5 Stars</button>
+                    <button type="button" class="review-pill hig-segment" data-filter="with-photos" aria-pressed="false">With Photos</button>
+                    <button type="button" class="review-pill hig-segment" data-filter="verified" aria-pressed="false">Verified Buyers</button>
+                </div>
+                <div class="review-sort-block">
+                    <label for="review-sort-select">Sort by:</label>
+                    <select id="review-sort-select" class="review-sort-dropdown">
+                        <option value="recent">Most Recent</option>
+                        <option value="helpful">Most Helpful</option>
+                        <option value="highest">Highest Rating</option>
+                    </select>
+                </div>
+            </div>
+            <div id="reviews-live-status" class="sr-only" aria-live="polite"></div>
+
+            <!-- Review Cards List (Dynamically populated from getCategorySpec) -->
+            <div class="review-cards-list" id="review-cards-list"></div>
+
+        </section>
+
+        <!-- Complete the Kit Recommendations -->
+        <section class="related-products-section" id="related-products-section">
+            <div class="related-header-row">
+                <div>
+                    <h2 class="related-section-title">Complete the Kit</h2>
+                    <p class="related-section-sub" id="related-section-sub">Pair with studio-matched essentials.</p>
+                </div>
+                <a href="../index.html#shop-favorites" class="related-browse-link">Browse all gear ›</a>
+            </div>
+            <div class="related-products-grid" id="related-products-grid">
+                <!-- Populated dynamically by product.js -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Liquid Glass Sticky Buy Bar (Appears when primary CTA scrolls out of view) -->
+    <div class="sticky-buy-bar" id="sticky-buy-bar" aria-hidden="true">
+        <div class="sticky-buy-inner">
+            <div class="sticky-buy-meta">
+                <strong class="sticky-buy-title" id="sticky-buy-title">Product</strong>
+                <span class="sticky-buy-variant" id="sticky-buy-variant">Default · S</span>
+            </div>
+            <div class="sticky-buy-actions">
+                <span class="sticky-buy-price tabular-nums" id="sticky-buy-price">HK$0</span>
+                <button type="button" class="button button--sm sticky-buy-btn" id="sticky-add-to-bag-btn">Add to Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="app-modal" id="size-guide-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="size-guide-modal-title" inert>
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog size-guide-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="size-guide-modal-title">Sizing Guide</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="close-size-guide-btn" aria-label="Close modal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="size-modal-intro" id="size-guide-modal-intro">
+                    Measure your companion around the widest part of their ribcage behind the front legs for optimal fit.
+                </p>
+
+                <div class="size-chart-table-wrap" id="size-chart-table-wrap">
+                    <!-- Populated dynamically based on pet species -->
+                </div>
+
+                <div class="size-tip-box" id="size-tip-box">
+                    <strong>Specialist Tip:</strong> If your companion is between sizes, size up for comfort, or drop into any studio for a free 1-on-1 fitting.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="button" id="confirm-size-guide-btn">Got It · Back to Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Write a Review Modal -->
+    <div class="app-modal" id="write-review-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="write-review-modal-title" inert>
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog write-review-dialog">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="write-review-modal-title">Write a Review</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="close-write-review-btn" aria-label="Close modal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <form id="write-review-form" class="modal-body review-form">
+                <div class="form-group">
+                    <span class="form-label-text" id="review-rating-label">Overall Rating *</span>
+                    <div class="star-rating-picker" id="star-rating-picker" role="radiogroup" aria-labelledby="review-rating-label">
+                        <button type="button" class="star-pick is-active" role="radio" aria-checked="false" data-value="1" aria-label="1 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+                        <button type="button" class="star-pick is-active" role="radio" aria-checked="false" data-value="2" aria-label="2 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+                        <button type="button" class="star-pick is-active" role="radio" aria-checked="false" data-value="3" aria-label="3 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+                        <button type="button" class="star-pick is-active" role="radio" aria-checked="false" data-value="4" aria-label="4 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+                        <button type="button" class="star-pick is-active" role="radio" aria-checked="true" data-value="5" aria-label="5 out of 5 stars"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></button>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="review-input-name">Your Name *</label>
+                        <input type="text" id="review-input-name" required placeholder="e.g., Jennifer K.">
+                    </div>
+                    <div class="form-group">
+                        <label for="review-input-pet">Companion Details</label>
+                        <input type="text" id="review-input-pet" placeholder="e.g., 2-year-old Domestic Shorthair, 4.5 kg">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="review-input-title">Review Headline *</label>
+                    <input type="text" id="review-input-title" required placeholder="e.g., Exceptional quality and fit">
+                </div>
+
+                <div class="form-group">
+                    <label for="review-input-body">Your Review *</label>
+                    <textarea id="review-input-body" rows="4" required placeholder="Tell other pet parents about the material, fit, and daily experience..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="buttonStroke" id="cancel-review-btn">Cancel</button>
+                    <button type="submit" class="button">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Shop</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../index.html#dog-favorites">Dog Essentials</a></li>
+                    <li><a href="../index.html#cat-favorites">Cat Collection</a></li>
+                    <li><a href="../index.html#exotic-favorites">Exotic Pet Habitats</a></li>
+                    <li><a href="../index.html#shop-favorites">All Essentials</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Studios & Events</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../retail/retail.html">Studio Locator</a></li>
+                    <li><a href="../index.html#events">Workshops & Events</a></li>
+                    <li><a href="../reservation/reservation.html">Book Fitting Session</a></li>
+                    <li><a href="../index.html#give-back">Give Back Mission</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Support</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../index.html#profile">Member Profile</a></li>
+                    <li><a href="../retail/retail.html">Flagship Canton Road</a></li>
+                    <li><a href="../retail/retail.html">Causeway Bay Lounge</a></li>
+                    <li><a href="../retail/retail.html">Mong Kok Exotic Lab</a></li>
+                </ul>
+            </div>
+
+            <div class="footerBrandColumn">
+                <div class="footerLogoSlot">
+                    <!-- Adaptive PawOne Wordmark SVG -->
+                    <svg width="120" height="28" viewBox="0 0 120 28" fill="currentColor" role="img" aria-label="PawOne">
+                        <text x="0" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.03em" fill="currentColor">PawOne</text>
+                    </svg>
+                    <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
+                </div>
+                <form class="footerNewsletterForm">
+                    <input type="email" class="footerNewsletterInput" placeholder="Enter your email" required aria-label="Email Address">
+                    <button type="submit" class="footerNewsletterBtn">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footerSubBar">
+            <p class="footerCopyright">© 2026 PawOne Studio Limited. Hong Kong.</p>
+            <div class="footerLegalLinks">
+                <a href="#refund">Refund Policy</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#shipping">Shipping Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shared Unified Scripts & Page Logic -->
+    <script src="../shared/site-data.js"></script>
+    <script src="../shared/global-ui.js"></script>
+    <script src="product.js"></script>
+</body>
+</html>

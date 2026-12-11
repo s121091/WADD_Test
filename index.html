@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>PawOne · Everyday Gear for Dogs, Cats &amp; Small Companions</title>
+    <link rel="stylesheet" href="universalStyle.css">
+    <link rel="stylesheet" href="home/home.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- ======================================================================
+         Global Navigation (Announcement Bar + Primary Nav)
+         ====================================================================== -->
+    <header class="site-header">
+        <nav class="global-nav" aria-label="Primary navigation">
+            <div class="nav-left">
+                <button type="button" class="nav-hamburger" id="nav-hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                </button>
+                <a href="#dog-favorites" class="nav-link" data-nav="dog">Dog</a>
+                <a href="#cat-favorites" class="nav-link" data-nav="cat">Cat</a>
+                <a href="#exotic-favorites" class="nav-link" data-nav="exotic">Exotic</a>
+                <a href="retail/retail.html" class="nav-link" data-nav="retail">Studios</a>
+            </div>
+
+            <a href="index.html" class="storeName">PawOne</a>
+
+            <div class="nav-right">
+                <button type="button" class="nav-btn" id="nav-search-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <span class="nav-btn-label">Search</span>
+                    <kbd class="nav-kbd" aria-hidden="true">⌘K</kbd>
+                </button>
+                <a href="#give-back" class="nav-link" data-nav="about">About</a>
+                <button type="button" class="nav-btn" id="nav-profile-btn" aria-label="Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span class="nav-btn-label">Profile</span>
+                </button>
+                <button type="button" class="nav-btn nav-cart-btn" id="nav-cart-btn" aria-label="Shopping Bag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="nav-btn-label">Cart</span>
+                    <span class="cart-nav-badge" id="cart-nav-badge" style="display:none;">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    <div class="announcement-bar">
+        Free SF Express delivery over HK$600 · Same-day pickup across <a href="retail/retail.html">4 Hong Kong studios ›</a>
+    </div>
+
+    <main id="main-content">
+
+        <!-- ==================================================================
+             Full-Bleed Editorial Hero Poster
+             ================================================================== -->
+        <section class="hero-banner">
+            <div class="hero-banner-visual">
+                <img src="img/hero-dog.jpg" alt="Golden retriever sitting beside the PawOne Convertible Dog Travel Carrier on a sunlit coastal promenade">
+            </div>
+            <div class="hero-banner-content">
+                <span class="hero-eyebrow">New Release · Travel</span>
+                <h1 class="hero-title">Walk gear built for real city miles.</h1>
+                <p class="hero-lead">Airline-ready Convertible Carrier in charcoal waxed canvas &amp; saddle leather. Unzips flat into a travel bed.</p>
+                <div class="hero-button-group">
+                    <a href="product/product.html?id=dog-3" class="hero-btn-solid">Shop Carrier</a>
+                    <button type="button" class="hero-btn-ghost" id="hero-quick-add-btn">Quick Add — HK$1,150</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             Category Cross-Filter Bar (Walk Kits, Harnesses, Poop & Care, Furniture)
+             ================================================================== -->
+        <section class="categoryProductContainer" aria-label="Filter by product category">
+            <button type="button" class="categoryProduct" data-filter-cat="walk-kits" aria-pressed="false">
+                <div class="catIconCircle">
+                    <img src="img/cat-walk-kits.jpg" alt="Walk Kits">
+                </div>
+                <div class="catTitle">Walk Kits</div>
+            </button>
+            <button type="button" class="categoryProduct" data-filter-cat="harnesses" aria-pressed="false">
+                <div class="catIconCircle">
+                    <img src="img/cat-harnesses.jpg" alt="Harnesses">
+                </div>
+                <div class="catTitle">Harnesses</div>
+            </button>
+            <button type="button" class="categoryProduct" data-filter-cat="boop-bags" aria-pressed="false">
+                <div class="catIconCircle">
+                    <img src="img/cat-boop-bags.jpg" alt="Poop and Care">
+                </div>
+                <div class="catTitle">Poop &amp; Care</div>
+            </button>
+            <button type="button" class="categoryProduct" data-filter-cat="furniture" aria-pressed="false">
+                <div class="catIconCircle">
+                    <img src="img/cat-furniture.jpg" alt="Furniture">
+                </div>
+                <div class="catTitle">Furniture</div>
+            </button>
+        </section>
+
+        <!-- ==================================================================
+             Curated Product Sections (Companion Switch + Dynamic Grid)
+             ================================================================== -->
+        <section class="flowProductContainer" id="shop-favorites">
+            <div class="catalog-controls-row">
+                <div class="companion-switch-bar hig-segmented-control" role="group" aria-label="Filter by companion">
+                    <button type="button" class="companion-switch-btn hig-segment is-active" data-companion="all" aria-pressed="true">All Companions</button>
+                    <button type="button" class="companion-switch-btn hig-segment" data-companion="dog" aria-pressed="false">Dogs (12)</button>
+                    <button type="button" class="companion-switch-btn hig-segment" data-companion="cat" aria-pressed="false">Cats (12)</button>
+                    <button type="button" class="companion-switch-btn hig-segment" data-companion="exotic" aria-pressed="false">Exotics (12)</button>
+                </div>
+                <button type="button" class="active-filter-chip" id="active-category-filter-chip" hidden aria-label="Clear active category filter">
+                    <span id="active-category-filter-label">Category: All</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div id="catalog-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+            <!-- Dog Essentials -->
+            <div class="specificFlowProductContainer" id="dog-favorites" data-pet-section="dog">
+                <div class="flowSectionHeader">
+                    <h2 class="flowProductSectionTitle">Dog Essentials</h2>
+                    <button type="button" class="flowProductViewAllBtn" data-section="dog" data-expanded="false" aria-expanded="false">
+                        View all 12 ›
+                    </button>
+                </div>
+
+                <div class="flowProductGrid" id="grid-dog">
+                    <!-- Dynamically populated by home.js (4 by default, expands to 12) -->
+                </div>
+            </div>
+
+            <!-- Cat Collection -->
+            <div class="specificFlowProductContainer" id="cat-favorites" data-pet-section="cat">
+                <div class="flowSectionHeader">
+                    <h2 class="flowProductSectionTitle">Cat Collection</h2>
+                    <button type="button" class="flowProductViewAllBtn" data-section="cat" data-expanded="false" aria-expanded="false">
+                        View all 12 ›
+                    </button>
+                </div>
+
+                <div class="flowProductGrid" id="grid-cat">
+                    <!-- Dynamically populated by home.js (4 by default, expands to 12) -->
+                </div>
+            </div>
+
+            <!-- Exotic Pet Habitats -->
+            <div class="specificFlowProductContainer" id="exotic-favorites" data-pet-section="exotic">
+                <div class="flowSectionHeader">
+                    <h2 class="flowProductSectionTitle">Exotic Habitats</h2>
+                    <button type="button" class="flowProductViewAllBtn" data-section="exotic" data-expanded="false" aria-expanded="false">
+                        View all 12 ›
+                    </button>
+                </div>
+
+                <div class="flowProductGrid" id="grid-exotic">
+                    <!-- Dynamically populated by home.js (4 by default, expands to 12) -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================================================================
+             Asymmetric Butter-Sand Studio Feature Band
+             ================================================================== -->
+        <section class="studio-feature-band" id="retail">
+            <div class="studio-feature-inner">
+                <div class="studio-feature-visual">
+                    <img src="img/retail-store.jpg" alt="Bright PawOne retail studio interior with natural oak displays and a corgi">
+                </div>
+                <div class="studio-feature-content">
+                    <span class="eyebrow-tag">Hong Kong Studios</span>
+                    <h2 class="studio-feature-title">Try it on in person.</h2>
+                    <p class="studio-feature-desc">Drop in for free harness sizing, material checks, and 2-hour pickup across four Hong Kong studios.</p>
+                    <p class="studio-feature-districts">Tsim Sha Tsui · Causeway Bay · Mong Kok · Sai Kung</p>
+                    <div class="studio-feature-actions">
+                        <a href="retail/retail.html" class="button">Find a Studio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             Workshops & Community Events (Clean Architectural Stone Band)
+             ================================================================== -->
+        <section class="activitySectionBand" id="events">
+            <div class="activitySection">
+                <div class="activitySectionHeader">
+                    <h2 class="activitySectionTitle">Weekend Studio Sessions</h2>
+                    <a href="retail/retail.html" class="activityViewStudiosLink">View all schedules ›</a>
+                </div>
+
+                <div class="activityContainer">
+                    <!-- 1. Puppy Socialization -->
+                    <article class="activity" data-activity-id="puppy-socialization">
+                        <div class="activityVisualArea">
+                            <img src="img/activity-puppy.jpg" alt="Puppy Socialization Workshop">
+                        </div>
+                        <div class="activityHeader">
+                            <div class="activityMetaRow">
+                                <span>Sat, Dec 12 · Tsim Sha Tsui</span>
+                                <span class="activityMetaSep" aria-hidden="true">·</span>
+                                <span class="spots-left-text">8 spots left</span>
+                            </div>
+                            <h3 class="activityTitle">Puppy Socialization</h3>
+                            <p class="activitySlogan">Play, fit, and build puppy confidence.</p>
+                            <div class="activityButtonGroup">
+                                <a href="reservation/reservation.html?event=puppy-socialization" class="activityBtnPrimary">Reserve a spot ›</a>
+                                <a href="event/event.html?event=puppy-socialization" class="activityBtnSecondary">Details ›</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Feline Enrichment -->
+                    <article class="activity" data-activity-id="feline-enrichment">
+                        <div class="activityVisualArea">
+                            <img src="img/activity-cat.jpg" alt="Feline Enrichment Workshop">
+                        </div>
+                        <div class="activityHeader">
+                            <div class="activityMetaRow">
+                                <span>Sun, Dec 13 · Causeway Bay</span>
+                                <span class="activityMetaSep" aria-hidden="true">·</span>
+                                <span class="spots-left-text">5 spots left</span>
+                            </div>
+                            <h3 class="activityTitle">Feline Enrichment</h3>
+                            <p class="activitySlogan">Vertical spaces for curious indoor cats.</p>
+                            <div class="activityButtonGroup">
+                                <a href="reservation/reservation.html?event=feline-enrichment" class="activityBtnPrimary">Reserve a spot ›</a>
+                                <a href="event/event.html?event=feline-enrichment" class="activityBtnSecondary">Details ›</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. Exotic Terrarium -->
+                    <article class="activity" data-activity-id="exotic-terrarium">
+                        <div class="activityVisualArea">
+                            <img src="img/activity-terrarium.jpg" alt="Bioactive Terrarium Workshop">
+                        </div>
+                        <div class="activityHeader">
+                            <div class="activityMetaRow">
+                                <span>Sat, Dec 19 · Mong Kok</span>
+                                <span class="activityMetaSep" aria-hidden="true">·</span>
+                                <span class="spots-left-text">10 spots left</span>
+                            </div>
+                            <h3 class="activityTitle">Exotic Terrarium</h3>
+                            <p class="activitySlogan">Build a bioactive habitat from scratch.</p>
+                            <div class="activityButtonGroup">
+                                <a href="reservation/reservation.html?event=exotic-terrarium" class="activityBtnPrimary">Reserve a spot ›</a>
+                                <a href="event/event.html?event=exotic-terrarium" class="activityBtnSecondary">Details ›</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Autumn Portrait -->
+                    <article class="activity" data-activity-id="autumn-portrait">
+                        <div class="activityVisualArea">
+                            <img src="img/activity-autumn.jpg" alt="Pet parent and golden retriever outdoors at waterfront lawn">
+                        </div>
+                        <div class="activityHeader">
+                            <div class="activityMetaRow">
+                                <span>Sun, Dec 20 · Sai Kung</span>
+                                <span class="activityMetaSep" aria-hidden="true">·</span>
+                                <span class="spots-left-text">Open entry</span>
+                            </div>
+                            <h3 class="activityTitle">Autumn Portrait</h3>
+                            <p class="activitySlogan">Golden hour pet portraits by the pier.</p>
+                            <div class="activityButtonGroup">
+                                <a href="reservation/reservation.html?event=autumn-portrait" class="activityBtnPrimary">Reserve a spot ›</a>
+                                <a href="event/event.html?event=autumn-portrait" class="activityBtnSecondary">Details ›</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             Give Back Editorial Band (Soft Sage + Shelter Photography)
+             ================================================================== -->
+        <section class="giveback-impact-band" id="give-back">
+            <div class="giveback-impact-inner">
+                <div class="giveback-impact-content">
+                    <span class="giveback-pill">Give Back Program</span>
+                    <h2 class="giveback-impact-title">2% of every order goes to Hong Kong rescues.</h2>
+                    <p class="giveback-impact-desc">
+                        Every purchase directly supports four local animal shelters across Hong Kong. Drop off retired harnesses, leashes, or beds at any studio for refurbishment and receive HK$50 toward your next kit.
+                    </p>
+                    <a href="retail/retail.html#services" class="button" id="giveback-learn-more-btn">
+                        Partner Shelters &amp; Trade-In
+                    </a>
+                </div>
+
+                <div class="giveback-impact-visual">
+                    <img src="img/giveback-shelter.jpg" alt="Hong Kong rescue dog sitting happily beside a shelter volunteer at a sunlit adoption courtyard">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         Global Footer (Brand Alignment & Pure English)
+         ====================================================================== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Shop</h2>
+                <ul class="footerLinkList">
+                    <li><a href="#dog-favorites">Dog Essentials</a></li>
+                    <li><a href="#cat-favorites">Cat Collection</a></li>
+                    <li><a href="#exotic-favorites">Exotic Pet Habitats</a></li>
+                    <li><a href="#shop-favorites">All Essentials</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Studios & Events</h2>
+                <ul class="footerLinkList">
+                    <li><a href="retail/retail.html">Studio Locator</a></li>
+                    <li><a href="#events">Workshops & Events</a></li>
+                    <li><a href="reservation/reservation.html">Book Fitting Session</a></li>
+                    <li><a href="#give-back">Give Back Mission</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Support</h2>
+                <ul class="footerLinkList">
+                    <li><a href="#profile">Member Profile</a></li>
+                    <li><a href="retail/retail.html">Flagship Canton Road</a></li>
+                    <li><a href="retail/retail.html">Causeway Bay Lounge</a></li>
+                    <li><a href="retail/retail.html">Mong Kok Exotic Lab</a></li>
+                </ul>
+            </div>
+
+            <div class="footerBrandColumn">
+                <div class="footerLogoSlot">
+                    <!-- Adaptive PawOne Wordmark SVG -->
+                    <svg width="120" height="28" viewBox="0 0 120 28" fill="currentColor" role="img" aria-label="PawOne">
+                        <text x="0" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.03em" fill="currentColor">PawOne</text>
+                    </svg>
+                    <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
+                </div>
+                <form class="footerNewsletterForm">
+                    <input type="email" class="footerNewsletterInput" placeholder="Enter your email" required aria-label="Email Address">
+                    <button type="submit" class="footerNewsletterBtn">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footerSubBar">
+            <p class="footerCopyright">© 2026 PawOne Studio Limited. Hong Kong.</p>
+            <div class="footerLegalLinks">
+                <a href="#refund">Refund Policy</a>
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#shipping">Shipping Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         Page Modals (Search, Profile, QuickView)
+         Note: Cart Drawer & Order Confirmation Modal are auto-injected by global-ui.js
+         ====================================================================== -->
+
+    <!-- Quick Search Modal -->
+    <div id="search-modal" class="app-modal" role="dialog" aria-modal="true" aria-label="Search PawOne catalog" aria-hidden="true" inert>
+        <div class="modal-backdrop" id="search-backdrop"></div>
+        <div class="modal-dialog search-dialog">
+            <div class="search-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                <input type="text" id="search-input" class="search-input" placeholder="Search by product name, pet, or category..." aria-label="Search by product name, pet, or category" autocomplete="off">
+            </div>
+            <button type="button" class="modal-close-btn" id="search-close-btn" aria-label="Close search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="search-tags-row">
+                <span>Popular:</span>
+                <button type="button" class="search-tag-chip" data-query="Harness">Harness</button>
+                <button type="button" class="search-tag-chip" data-query="Leash">Leash</button>
+                <button type="button" class="search-tag-chip" data-query="Carrier">Carrier</button>
+                <button type="button" class="search-tag-chip" data-query="Bed">Bed</button>
+                <button type="button" class="search-tag-chip" data-query="Terrarium">Terrarium</button>
+            </div>
+            <div id="search-status-live" class="sr-only" aria-live="polite"></div>
+            <div class="search-results-list" id="search-results-list"></div>
+        </div>
+    </div>
+
+    <!-- Member Profile Modal (Apple Wallet Pass + Grouped Account Sheet) -->
+    <div id="profile-modal" class="app-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" aria-hidden="true" inert>
+        <div class="modal-backdrop" id="profile-backdrop"></div>
+        <div class="modal-dialog profile-dialog">
+            <div class="profile-sheet-topbar">
+                <span class="profile-sheet-title">Member Pass</span>
+                <button type="button" class="modal-close-btn" id="profile-close-btn" aria-label="Close profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div class="profile-sheet-body">
+                <div class="profile-wallet-card">
+                    <div class="wallet-top-row">
+                        <span class="wallet-brand">PawOne Studio</span>
+                        <span class="wallet-tier-pill">VIP Gold Member</span>
+                    </div>
+
+                    <div class="wallet-identity-row">
+                        <div class="wallet-avatar" aria-hidden="true">AC</div>
+                        <div class="wallet-identity-meta">
+                            <h2 class="profile-name" id="profile-modal-title">Alex Chan</h2>
+                            <span class="wallet-companions">Companions: Mochi, Luna</span>
+                        </div>
+                    </div>
+
+                    <div class="wallet-bottom-bar">
+                        <div class="wallet-metrics">
+                            <div class="wallet-metric-item">
+                                <span class="wallet-metric-label">Paw Points</span>
+                                <strong class="wallet-metric-val tabular-nums">1,250</strong>
+                            </div>
+                            <div class="wallet-metric-item">
+                                <span class="wallet-metric-label">Wishlist</span>
+                                <strong class="wallet-metric-val tabular-nums" id="profile-wishlist-count">0 saved</strong>
+                            </div>
+                        </div>
+                        <button type="button" class="wallet-copy-btn" id="copy-voucher-btn">Copy PAW100</button>
+                    </div>
+                    <p class="wallet-perk-caption">Active Perk: HK$100 off Walk Kits, Harnesses &amp; studio events</p>
+                </div>
+
+                <div class="profile-activity-group">
+                    <div class="profile-activity-row" id="profile-bookings-preview">
+                        <div class="activity-icon-tile" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                        <div class="activity-row-content">
+                            <div class="activity-row-head">
+                                <strong>Upcoming Bookings</strong>
+                                <span class="activity-count-pill tabular-nums" id="profile-bookings-count-badge">0 upcoming</span>
+                            </div>
+                            <p id="profile-bookings-latest">No upcoming sessions booked yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-activity-row" id="profile-orders-preview">
+                        <div class="activity-icon-tile" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        </div>
+                        <div class="activity-row-content">
+                            <div class="activity-row-head">
+                                <strong>Recent Orders</strong>
+                                <span class="activity-count-pill tabular-nums" id="profile-orders-count-badge">0 orders</span>
+                            </div>
+                            <p id="profile-orders-latest">No orders placed yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-quick-actions">
+                    <a href="reservation/reservation.html#my-bookings" class="buttonStroke" id="profile-to-bookings">View Bookings</a>
+                    <button type="button" class="button" id="profile-to-shop">Browse Essentials</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Product Modal -->
+    <div id="quickview-modal" class="app-modal" role="dialog" aria-modal="true" aria-labelledby="quickview-title" aria-hidden="true" inert>
+        <div class="modal-backdrop" id="quickview-backdrop"></div>
+        <div class="modal-dialog quickview-dialog">
+            <button type="button" class="modal-close-btn" id="quickview-close-btn" aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="quickview-content-grid">
+                <div class="quickview-visual">
+                    <img id="quickview-img" src="img/dog-1.jpg" alt="Cushioned Dog Harness">
+                </div>
+                <div class="quickview-details">
+                    <span class="quickview-badge" id="quickview-badge">BESTSELLER</span>
+                    <h2 class="quickview-title" id="quickview-title">Product Title</h2>
+                    <div class="quickview-price-row">
+                        <span class="quickview-price" id="quickview-price">HK$380</span>
+                    </div>
+                    <p class="quickview-desc" id="quickview-desc">Product description goes here.</p>
+                    <div class="quickview-color-section">
+                        <div class="color-heading-row">
+                            <span class="quickview-label">Color:</span>
+                            <strong id="quickview-selected-color">Default</strong>
+                        </div>
+                        <div class="quickview-swatches" id="quickview-swatches"></div>
+                    </div>
+                    <div class="quickview-qty-row">
+                        <span class="quickview-label">Quantity:</span>
+                        <div class="qty-stepper">
+                            <button type="button" class="qty-btn" id="qv-qty-minus" aria-label="Decrease quantity">−</button>
+                            <span class="qty-num" id="qv-qty-val">1</span>
+                            <button type="button" class="qty-btn" id="qv-qty-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                    </div>
+                    <div class="quickview-actions">
+                        <button type="button" class="button quickview-add-btn" id="quickview-add-cart-btn">Add to Bag</button>
+                        <button type="button" class="buttonStroke quickview-fav-btn" id="quickview-fav-btn" aria-pressed="false">Save to Wishlist</button>
+                    </div>
+                    <a href="product/product.html?id=dog-1" class="quickview-view-product-btn" id="quickview-view-product-btn">
+                        View Full Product Details ›
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Give Back Partner Shelters Modal -->
+    <div id="giveback-modal" class="app-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giveback-modal-title" inert>
+        <div class="modal-backdrop" id="giveback-backdrop"></div>
+        <div class="modal-dialog policy-dialog">
+            <div class="policy-dialog-header">
+                <h3 class="policy-dialog-title" id="giveback-modal-title">Give Back · Partner Shelters</h3>
+                <button type="button" class="modal-close-btn" id="giveback-close-btn" aria-label="Close modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="policy-dialog-body">
+                <p><strong>Every Purchase Gives Back</strong><br>At PawOne, 2% of every order proceeds is donated directly to vetted animal rescue shelters and stray welfare charities across Hong Kong.</p>
+                <p><strong>Verified Partner Shelters (2026)</strong></p>
+                <ul class="policy-list">
+                    <li>Hong Kong Dog Rescue (HKDR · Tai Po & Ap Lei Chau)</li>
+                    <li>Lifelong Animal Protection Charity (LAP · Central)</li>
+                    <li>Kirsten's Zoo Charity (Sai Kung)</li>
+                    <li>Hong Kong Society for Abandoned Animals (SAA · Yuen Long)</li>
+                </ul>
+                <p><strong>Pre-Loved Gear Recycle Program</strong><br>Bring your companion's outgrown or retired harnesses, leashes, and beds to any of our 4 retail studios. Cleaned, refurbished items are donated directly to shelter foster families, and you will receive a HK$50 studio recycle voucher.</p>
+            </div>
+            <div class="modal-footer modal-footer--flush">
+                <button type="button" class="button" id="giveback-ok-btn">Support The Mission</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: Shared Data Layer -> Shared Global UI -> Page Specific Logic -->
+    <script src="shared/site-data.js"></script>
+    <script src="shared/global-ui.js"></script>
+    <script src="home/home.js"></script>
+</body>
+</html>
