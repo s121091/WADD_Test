@@ -59,11 +59,11 @@
     --font-serif: var(--font-display);
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
 
-    --radius-xs: 8px;
-    --radius-sm: 10px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 26px;
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
     --radius-pill: 9999px;
 
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
