@@ -112,11 +112,6 @@
     flex-shrink: 0;
 }
 
-/* -- Filter Bar ------ */
-.store-filter-pills {
-    margin-top: 24px;
-}
-
 /* -- Studio List ------------------------- */
 .store-list-section {
     margin-bottom: 72px;
@@ -167,13 +162,21 @@
 }
 
 .store-card {
-    background: var(--hig-bg-secondary);
+    position: relative;
+    background: var(--hig-surface);
     border: 1px solid var(--hig-separator);
     border-radius: var(--radius-xl);
-    padding: 14px;
+    padding: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     transition: border-color 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple);
+}
+
+.store-card:hover {
+    border-color: var(--hig-separator-opaque);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
 }
 
 .store-card.is-nearest-highlight {
@@ -182,12 +185,10 @@
 }
 
 .store-card-visual {
-    position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--hig-media-stage);
-    border-radius: var(--radius-md);
 }
 
 .store-card-visual img {
@@ -202,64 +203,11 @@
     transform: scale(1.02);
 }
 
-.store-status-pill {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 12px;
-    border-radius: var(--radius-xs);
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    background: var(--hig-glass-bg-strong);
-    color: var(--hig-label);
-    border: 1px solid var(--hig-glass-stroke);
-}
-
-.store-status-pill::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--hig-label-tertiary);
-    flex-shrink: 0;
-}
-
-.store-status-pill.is-open {
-    color: var(--hig-green);
-}
-
-.store-status-pill.is-open::before {
-    background-color: var(--hig-green);
-}
-
-.store-status-pill.is-closed {
-    color: var(--hig-red);
-}
-
-.store-status-pill.is-closed::before {
-    background-color: var(--hig-red);
-}
-
 .store-card-content {
-    padding: 18px 8px 8px 8px;
+    padding: 22px 24px 24px 24px;
     display: flex;
     flex-direction: column;
     flex: 1;
-}
-
-.store-district-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--hig-accent);
-    margin-bottom: 6px;
 }
 
 .store-name {
@@ -269,71 +217,46 @@
     letter-spacing: -0.02em;
     color: var(--hig-label);
     line-height: 1.25;
-    margin-bottom: 6px;
+    margin: 0 0 8px 0;
 }
 
-.store-address {
+.store-name-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.store-name-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.store-address p {
     font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--hig-label);
-    margin-bottom: 4px;
-}
-
-.store-transit {
-    font-size: 0.8125rem;
+    line-height: 1.5;
     color: var(--hig-label-secondary);
-    line-height: 1.45;
-    margin-bottom: 14px;
+    margin: 0;
 }
 
-.store-hours-block {
-    background: transparent;
-    padding: 12px 0 0 0;
-    border-top: 1px solid var(--hig-separator);
-    margin-bottom: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.hours-label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--hig-label-secondary);
-}
-
-.store-hours-block strong {
-    font-size: 0.875rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--hig-label);
-}
-
-.store-actions-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.store-card-footer {
     margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.store-cta-btn {
-    flex: 1 1 100%;
-    text-align: center;
-    min-height: 44px;
-    padding: 10px 18px;
+.store-live-meta {
     font-size: 0.875rem;
-    border-radius: var(--radius-control);
+    font-variant-numeric: tabular-nums;
+    color: var(--hig-label-secondary);
 }
 
-.store-action-btn {
-    flex: 1;
-    min-width: 110px;
-    min-height: 40px;
-    text-align: center;
-    padding: 8px 14px;
-    font-size: 0.8125rem;
-    border-radius: var(--radius-control);
-    cursor: pointer;
+.store-live-meta.is-open {
+    color: var(--hig-green);
+    font-weight: 500;
 }
 
 /* -- In-Store Services ----------------------- */
@@ -514,6 +437,17 @@
     color: var(--hig-label);
 }
 
+.studio-matrix-table td a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s var(--ease-apple);
+}
+
+.studio-matrix-table td a:hover {
+    color: var(--hig-accent);
+    text-decoration: underline;
+}
+
 .matrix-sub {
     display: block;
     font-size: 0.75rem;
@@ -603,13 +537,6 @@
     .store-location-btn,
     .store-search-submit {
         width: 100%;
-        justify-content: center;
-    }
-    .store-pill,
-    .store-action-btn {
-        min-height: 40px;
-        display: inline-flex;
-        align-items: center;
         justify-content: center;
     }
 

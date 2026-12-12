@@ -1,23 +1,16 @@
 // -- PetSupper Retail Locator ----------------------------------------
 
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
     'use strict';
 
+    const UI = window.PETSUPPER_UI;
+    const showToast = UI.showToast;
     const searchInput = document.getElementById('studio-search-input');
     const searchBtn = document.getElementById('studio-search-btn');
     const locationBtn = document.getElementById('use-location-btn');
-    const filterPills = document.querySelectorAll('.store-pill');
     const studioCards = document.querySelectorAll('.store-card');
     const countBadge = document.getElementById('studio-count-badge');
     const cardsGrid = document.getElementById('studio-cards-grid');
-
-    const showToast = (msg) => {
-        if (typeof window.showPetSupperToast === 'function') {
-            window.showPetSupperToast(msg);
-        } else if (window.PETSUPPER_UI?.showToast) {
-            window.PETSUPPER_UI.showToast(msg);
-        }
-    };
 
 // -- Hong Kong Store Hours ------------------------------------------------------------------
     function getHKTime() {
@@ -26,115 +19,99 @@ document.addEventListener('DOMContentLoaded', () => {
         return new Date(utc + (3600000 * 8));
     }
 
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
     const STORE_HOURS_CONFIG = {
         tst: {
             name: 'Tsim Sha Tsui Flagship',
-            openMinutes: 10 * 60,       // 10:00 AM
-            closeMinutes: 21 * 60,      // 9:00 PM
-            daysOpen: [0, 1, 2, 3, 4, 5, 6], // Every day
-            closeTimeStr: '9:00 PM',
-            openTimeStr: '10:00 AM'
+            openMinutes: 10 * 60,
+            closeMinutes: 21 * 60,
+            daysOpen: [0, 1, 2, 3, 4, 5, 6],
+            open24: '10:00',
+            close24: '21:00'
         },
         cwb: {
             name: 'Causeway Bay Feline Lounge',
-            openMinutes: 11 * 60,       // 11:00 AM
-            closeMinutes: 21 * 60 + 30, // 9:30 PM
-            daysOpen: [0, 1, 2, 3, 4, 5, 6], // Every day
-            closeTimeStr: '9:30 PM',
-            openTimeStr: '11:00 AM'
+            openMinutes: 11 * 60,
+            closeMinutes: 21 * 60 + 30,
+            daysOpen: [0, 1, 2, 3, 4, 5, 6],
+            open24: '11:00',
+            close24: '21:30'
         },
         mk: {
             name: 'Mong Kok Exotic Studio',
-            openMinutes: 11 * 60,       // 11:00 AM
-            closeMinutes: 20 * 60 + 30, // 8:30 PM
-            daysOpen: [0, 1, 2, 3, 4, 5, 6], // Every day
-            closeTimeStr: '8:30 PM',
-            openTimeStr: '11:00 AM'
+            openMinutes: 11 * 60,
+            closeMinutes: 20 * 60 + 30,
+            daysOpen: [0, 1, 2, 3, 4, 5, 6],
+            open24: '11:00',
+            close24: '20:30'
         },
         saikung: {
             name: 'Sai Kung Waterfront Lawn Pop-Up',
-            openMinutes: 10 * 60 + 30,  // 10:30 AM
-            closeMinutes: 18 * 60 + 30, // 6:30 PM
-            daysOpen: [0, 6],           // Sat & Sun only
-            closeTimeStr: '6:30 PM',
-            openTimeStr: '10:30 AM'
+            openMinutes: 10 * 60 + 30,
+            closeMinutes: 18 * 60 + 30,
+            daysOpen: [0, 6],
+            open24: '10:30',
+            close24: '18:30'
         }
     };
 
-    // Store live status cache
-    const storeStatusCache = {};
-
     function updateAllStoreStatuses() {
         const hk = getHKTime();
-        const curDay = hk.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
+        const curDay = hk.getDay();
         const curMinutes = hk.getHours() * 60 + hk.getMinutes();
+        const storeIds = Object.keys(STORE_HOURS_CONFIG);
 
-        Object.keys(STORE_HOURS_CONFIG).forEach(storeId => {
+        for (let i = 0; i < storeIds.length; i++) {
+            const storeId = storeIds[i];
             const cfg = STORE_HOURS_CONFIG[storeId];
             const isDayOpen = cfg.daysOpen.includes(curDay);
-            const isTimeOpen = curMinutes >= cfg.openMinutes && curMinutes < cfg.closeMinutes;
-            const isOpenNow = isDayOpen && isTimeOpen;
+            const isOpenNow = isDayOpen && curMinutes >= cfg.openMinutes && curMinutes < cfg.closeMinutes;
 
-            storeStatusCache[storeId] = isOpenNow;
-
-            const pill = document.getElementById(`status-pill-${storeId}`);
-            if (pill) {
-                pill.classList.remove('is-open', 'is-closed');
+            const statusEl = document.getElementById(`status-pill-${storeId}`);
+            if (statusEl) {
+                statusEl.classList.remove('is-open');
+                statusEl.classList.remove('is-closed');
                 if (isOpenNow) {
-                    pill.classList.add('is-open');
-                    pill.textContent = `Open Now · Closes ${cfg.closeTimeStr}`;
+                    statusEl.classList.add('is-open');
+                    statusEl.textContent = `Open until ${cfg.close24}`;
+                } else if (isDayOpen && curMinutes < cfg.openMinutes) {
+                    statusEl.classList.add('is-closed');
+                    statusEl.textContent = `Opens today at ${cfg.open24}`;
                 } else {
-                    pill.classList.add('is-closed');
-                    if (storeId === 'saikung') {
-                        pill.textContent = 'Closed · Opens Sat 10:30 AM';
-                    } else if (curMinutes < cfg.openMinutes && isDayOpen) {
-                        pill.textContent = `Closed · Opens Today ${cfg.openTimeStr}`;
-                    } else {
-                        pill.textContent = `Closed · Opens Tomorrow ${cfg.openTimeStr}`;
+                    statusEl.classList.add('is-closed');
+                    let nextLabel = 'tomorrow';
+                    for (let offset = 1; offset <= 7; offset++) {
+                        const candidateDay = (curDay + offset) % 7;
+                        if (cfg.daysOpen.includes(candidateDay)) {
+                            nextLabel = offset === 1 ? 'tomorrow' : DAY_NAMES[candidateDay];
+                            break;
+                        }
                     }
+                    statusEl.textContent = `Opens ${nextLabel} at ${cfg.open24}`;
                 }
             }
-        });
+        }
     }
 
     updateAllStoreStatuses();
 
-// -- Search & Filtering ----------------------------------------------------------------------------------
-    let activeFilter = 'all';
+// -- Search Filtering ----------------------------------------------------------------------------------
     let searchQuery = '';
 
     function applyFilters() {
         const query = searchQuery.trim().toLowerCase();
         let visibleCount = 0;
 
-        studioCards.forEach(card => {
-            const storeId = card.getAttribute('data-store-id') || '';
-            const name = (card.querySelector('.store-name')?.textContent || '').toLowerCase();
-            const address = (card.querySelector('.store-address')?.textContent || '').toLowerCase();
-            const transit = (card.querySelector('.store-transit')?.textContent || '').toLowerCase();
+        for (let i = 0; i < studioCards.length; i++) {
+            const card = studioCards[i];
+            const nameEl = card.querySelector('.store-name');
+            const addrEl = card.querySelector('.store-address');
+            const name = (nameEl ? nameEl.textContent : '').toLowerCase();
+            const address = (addrEl ? addrEl.textContent : '').toLowerCase();
+            const transit = (card.getAttribute('data-transit') || '').toLowerCase();
             const district = (card.getAttribute('data-district') || '').toLowerCase();
-            const tags = (card.getAttribute('data-tags') || '').toLowerCase();
 
-            // Real-time open now check
-            const isOpenNow = !!storeStatusCache[storeId];
-
-            // Match filter pill
-            let matchesPill = true;
-            if (activeFilter === 'all') {
-                matchesPill = true;
-            } else if (activeFilter === 'open-now') {
-                matchesPill = isOpenNow;
-            } else if (activeFilter === 'fitting') {
-                matchesPill = tags.includes('fitting');
-            } else if (activeFilter === 'feline') {
-                matchesPill = tags.includes('feline');
-            } else if (activeFilter === 'exotic') {
-                matchesPill = tags.includes('exotic');
-            } else if (activeFilter === 'outdoor') {
-                matchesPill = tags.includes('outdoor');
-            }
-
-            // Match text search
             let matchesQuery = true;
             if (query) {
                 matchesQuery = name.includes(query) ||
@@ -143,20 +120,18 @@ document.addEventListener('DOMContentLoaded', () => {
                                district.includes(query);
             }
 
-            if (matchesPill && matchesQuery) {
+            if (matchesQuery) {
                 card.style.display = 'flex';
                 visibleCount++;
             } else {
                 card.style.display = 'none';
             }
-        });
+        }
 
-        // Update count badge
         if (countBadge) {
             countBadge.textContent = `Showing ${visibleCount} of ${studioCards.length} Studios`;
         }
 
-        // Empty state handling
         let emptyState = document.getElementById('store-empty-msg');
         if (visibleCount === 0) {
             if (!emptyState && cardsGrid) {
@@ -165,58 +140,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 emptyState.className = 'store-empty-state';
                 emptyState.innerHTML = `
                     <h3>No studios found</h3>
-                    <p>Try searching for a different district or reset your filter.</p>
-                    <button type="button" class="buttonStroke" id="reset-filter-btn">Reset Filters</button>
+                    <p>Try searching for a different district or reset your search.</p>
+                    <button type="button" class="buttonStroke" id="reset-filter-btn">Show All Studios</button>
                 `;
                 cardsGrid.appendChild(emptyState);
 
-                document.getElementById('reset-filter-btn')?.addEventListener('click', () => {
-                    activeFilter = 'all';
-                    searchQuery = '';
-                    if (searchInput) searchInput.value = '';
-                    filterPills.forEach(p => {
-                        const isAll = p.getAttribute('data-filter') === 'all';
-                        p.classList.toggle('is-active', isAll);
-                        p.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+                const resetBtn = document.getElementById('reset-filter-btn');
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', () => {
+                        searchQuery = '';
+                        if (searchInput) searchInput.value = '';
+                        applyFilters();
                     });
-                    applyFilters();
-                });
+                }
             }
-        } else if (emptyState) {
-            emptyState.remove();
+        } else if (emptyState && emptyState.parentNode) {
+            emptyState.parentNode.removeChild(emptyState);
         }
     }
 
-    // Filter Pills Click Binding
-    filterPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-            filterPills.forEach(p => {
-                p.classList.remove('is-active');
-                p.setAttribute('aria-pressed', 'false');
-            });
-            pill.classList.add('is-active');
-            pill.setAttribute('aria-pressed', 'true');
-            activeFilter = pill.getAttribute('data-filter') || 'all';
-            applyFilters();
-        });
-    });
-
-    if (window.PETSUPPER_UI?.enhanceSegmentedControl) {
-        window.PETSUPPER_UI.enhanceSegmentedControl(document.getElementById('studio-filter-pills'));
-    }
-
-    // Search Input & Submit
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             searchQuery = e.target.value;
             applyFilters();
-        });
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                searchQuery = searchInput.value;
-                applyFilters();
-            }
         });
     }
 
@@ -236,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function calculateDistanceKm(lat1, lon1, lat2, lon2) {
-        const R = 6371; // Earth's mean radius in km
+        const R = 6371;
         const dLat = (lat2 - lat1) * Math.PI / 180;
         const dLon = (lon2 - lon1) * Math.PI / 180;
         const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
@@ -250,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         locationBtn.addEventListener('click', () => {
             if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
                 showToast('Location access unavailable — please select a district below.');
-                searchInput?.focus();
+                if (searchInput) searchInput.focus();
                 return;
             }
 
@@ -263,34 +209,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     let closestId = null;
                     let minDistance = Infinity;
+                    const coordKeys = Object.keys(STORE_COORDS);
 
-                    Object.keys(STORE_COORDS).forEach(storeId => {
+                    for (let i = 0; i < coordKeys.length; i++) {
+                        const storeId = coordKeys[i];
                         const coords = STORE_COORDS[storeId];
                         const dist = calculateDistanceKm(userLat, userLng, coords.lat, coords.lng);
                         if (dist < minDistance) {
                             minDistance = dist;
                             closestId = storeId;
                         }
-                    });
+                    }
 
                     if (closestId) {
                         const closestStore = STORE_COORDS[closestId];
                         const formattedDist = minDistance < 10 ? minDistance.toFixed(1) : Math.round(minDistance);
 
-                        // Reset filter to 'all' so closest card is visible
-                        activeFilter = 'all';
                         searchQuery = '';
                         if (searchInput) searchInput.value = '';
-                        filterPills.forEach(p => {
-                            const isAll = p.getAttribute('data-filter') === 'all';
-                            p.classList.toggle('is-active', isAll);
-                            p.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-                        });
                         applyFilters();
 
                         const targetCard = document.querySelector(`.store-card[data-store-id="${closestId}"]`);
                         if (targetCard) {
-                            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            UI.scrollToElement(targetCard);
                             targetCard.classList.add('is-nearest-highlight');
                             setTimeout(() => {
                                 targetCard.classList.remove('is-nearest-highlight');
@@ -300,44 +241,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         showToast(`Nearest studio: ${closestStore.name} (${formattedDist} km away)`);
                     }
                 },
-                (err) => {
+                () => {
                     showToast('Location access unavailable — please select a district below.');
-                    searchInput?.focus();
+                    if (searchInput) searchInput.focus();
                 },
                 { timeout: 8000, enableHighAccuracy: true }
             );
         });
     }
-
-    // Copy Address Button
-    document.querySelectorAll('.store-copy-address').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const addr = btn.getAttribute('data-address') || '';
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(addr).then(() => {
-                    showToast('Address copied to clipboard.');
-                }).catch(() => {
-                    fallbackCopy(addr);
-                });
-            } else {
-                fallbackCopy(addr);
-            }
-        });
-    });
-
-    function fallbackCopy(text) {
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            showToast('Address copied to clipboard.');
-        } catch (err) {
-            showToast('Unable to copy address.');
-        }
-        document.body.removeChild(textArea);
-    }
-});
+})();

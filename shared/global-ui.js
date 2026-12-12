@@ -18,7 +18,7 @@
             if (src.startsWith('./') || !src.includes('../')) return './';
         }
         const p = window.location.pathname || '';
-        if (p.includes('/product/') || p.includes('/retail/') || p.includes('/event/') || p.includes('/reservation/')) {
+        if (p.includes('/product/') || p.includes('/retail/') || p.includes('/event/') || p.includes('/reservation/') || p.includes('/policy/') || p.includes('/giveback/') || p.includes('/account/')) {
             return '../';
         }
         return './';
@@ -52,119 +52,77 @@
         close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
         search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>',
         cart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
-        profile: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>'
+        profile: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
+        sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>',
+        moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
     };
 
-// -- Dialog Manager -------------------------------------------------------------------------------------------------------------------------------------------
-    const dialogStack = [];
-    const dialogTriggerMap = new WeakMap();
-
-    function getFocusableElements(container) {
-        if (!container) return [];
-        const selector = 'a[href], area[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-        return Array.from(container.querySelectorAll(selector)).filter(el => {
-            if (el.closest('[inert]')) return false;
-            const style = window.getComputedStyle(el);
-            return style.display !== 'none' && style.visibility !== 'hidden';
-        });
+// -- UI & DOM Helpers -----------------------------------------------------------------------------------------------------------------------------------------
+    function findParent(el, cls) {
+        let node = el;
+        while (node && node !== document) {
+            if (node.classList && node.classList.contains(cls)) return node;
+            node = node.parentNode;
+        }
+        return null;
     }
 
-    function openDialog(el, focusTargetSelector) {
+    function scrollToElement(el) {
         if (!el) return;
-        if (!dialogTriggerMap.has(el) || !el.classList.contains('is-open')) {
-            dialogTriggerMap.set(el, document.activeElement);
+        const rect = el.getBoundingClientRect();
+        const top = Math.max(0, rect.top + window.scrollY - 88);
+        window.scrollTo(0, top);
+    }
+
+// -- Color Theme Toggle ---------------------------------------------------------------------------------------------------------------------------------------
+    const THEME_STORAGE_KEY = 'petsupper_theme';
+
+    function getActiveTheme() {
+        try {
+            const saved = localStorage.getItem(THEME_STORAGE_KEY);
+            if (saved === 'dark' || saved === 'light') return saved;
+        } catch (e) {}
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
         }
-        el.inert = false;
-        el.removeAttribute('inert');
+        return 'light';
+    }
+
+    function applyThemeState(theme, syncButtonOnly) {
+        if (!syncButtonOnly) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+        const btn = document.getElementById('nav-theme-btn');
+        if (btn) {
+            const isDark = theme === 'dark';
+            btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+            btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            btn.setAttribute('data-tooltip', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        }
+    }
+
+    try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+    } catch (e) {}
+
+// -- Dialog Manager -------------------------------------------------------------------------------------------------------------------------------------------
+    function openDialog(el, focusSelector) {
+        if (!el) return;
         el.classList.add('is-open');
         el.setAttribute('aria-hidden', 'false');
-
-        const existingIdx = dialogStack.indexOf(el);
-        if (existingIdx > -1) dialogStack.splice(existingIdx, 1);
-        dialogStack.push(el);
-
-        setTimeout(() => {
-            let target = focusTargetSelector ? el.querySelector(focusTargetSelector) : null;
-            if (!target) {
-                const focusables = getFocusableElements(el);
-                target = focusables[0] || el;
-            }
-            if (target && typeof target.focus === 'function') {
-                target.focus();
-            }
-        }, 40);
+        if (focusSelector) {
+            const target = el.querySelector(focusSelector);
+            if (target) target.focus();
+        }
     }
 
     function closeDialog(el) {
         if (!el) return;
         el.classList.remove('is-open');
         el.setAttribute('aria-hidden', 'true');
-        el.inert = true;
-
-        const idx = dialogStack.indexOf(el);
-        if (idx > -1) dialogStack.splice(idx, 1);
-
-        const trigger = dialogTriggerMap.get(el);
-        dialogTriggerMap.delete(el);
-        if (trigger && typeof trigger.focus === 'function' && document.contains(trigger)) {
-            trigger.focus();
-        }
-    }
-
-    window.addEventListener('keydown', (e) => {
-        if (e.key !== 'Tab' || dialogStack.length === 0) return;
-        const activeDialog = dialogStack[dialogStack.length - 1];
-        if (!activeDialog || !activeDialog.classList.contains('is-open')) return;
-
-        const focusables = getFocusableElements(activeDialog);
-        if (focusables.length === 0) {
-            e.preventDefault();
-            return;
-        }
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-
-        if (e.shiftKey) {
-            if (document.activeElement === first || !activeDialog.contains(document.activeElement)) {
-                e.preventDefault();
-                last.focus();
-            }
-        } else {
-            if (document.activeElement === last || !activeDialog.contains(document.activeElement)) {
-                e.preventDefault();
-                first.focus();
-            }
-        }
-    });
-
-// -- Segmented Control Nav -----------------------------------------------------------------
-    function enhanceSegmentedControl(container) {
-        if (!container || container.dataset.higSegmentedInit === 'true') return;
-        container.dataset.higSegmentedInit = 'true';
-
-        container.addEventListener('keydown', (e) => {
-            const buttons = Array.from(container.querySelectorAll('button:not([disabled])'));
-            if (buttons.length === 0) return;
-            const currentIdx = buttons.indexOf(document.activeElement);
-            if (currentIdx === -1) return;
-
-            let nextIdx = -1;
-            if (e.key === 'ArrowRight') {
-                nextIdx = (currentIdx + 1) % buttons.length;
-            } else if (e.key === 'ArrowLeft') {
-                nextIdx = (currentIdx - 1 + buttons.length) % buttons.length;
-            } else if (e.key === 'Home') {
-                nextIdx = 0;
-            } else if (e.key === 'End') {
-                nextIdx = buttons.length - 1;
-            }
-
-            if (nextIdx > -1) {
-                e.preventDefault();
-                buttons[nextIdx].focus();
-                buttons[nextIdx].click();
-            }
-        });
     }
 
 // -- Toast Notification -------------------------------------------------
@@ -184,13 +142,9 @@
             }
         }
         toastElement.textContent = '';
-        if (typeof window.requestAnimationFrame === 'function') {
-            window.requestAnimationFrame(() => {
-                if (toastElement) toastElement.textContent = message;
-            });
-        } else {
-            toastElement.textContent = message;
-        }
+        setTimeout(() => {
+            if (toastElement) toastElement.textContent = message;
+        }, 16);
         toastElement.classList.add('is-visible');
 
         if (toastTimeout) clearTimeout(toastTimeout);
@@ -228,13 +182,17 @@
 
         addItem(productData) {
             const cart = getStoredCart();
-            const existingIdx = cart.findIndex(it =>
-                it.id === productData.id &&
-                it.colorName === (productData.colorName || '') &&
-                it.size === (productData.size || '')
-            );
+            let existingIdx = -1;
+            const targetColor = productData.colorName || '';
+            const targetSize = productData.size || '';
+            for (let i = 0; i < cart.length; i++) {
+                if (cart[i].id === productData.id && cart[i].colorName === targetColor && cart[i].size === targetSize) {
+                    existingIdx = i;
+                    break;
+                }
+            }
 
-            const qty = Math.max(1, parseInt(productData.quantity, 10) || 1);
+            const qty = Math.max(1, Number.parseInt(productData.quantity, 10) || 1);
             const cleanImg = String(productData.img || 'img/dog-1.jpg').replace(/^(\.\.\/|\.\/)+/, '');
 
             if (existingIdx > -1) {
@@ -257,11 +215,13 @@
             this.openDrawer();
 
             const badges = document.querySelectorAll('.cart-nav-badge');
-            badges.forEach(b => {
+            for (let i = 0; i < badges.length; i++) {
+                const b = badges[i];
                 b.classList.remove('is-bumped');
-                void b.offsetWidth;
-                b.classList.add('is-bumped');
-            });
+                setTimeout(() => {
+                    b.classList.add('is-bumped');
+                }, 16);
+            }
         },
 
         removeItem(index) {
@@ -290,11 +250,21 @@
         },
 
         getTotalCount() {
-            return getStoredCart().reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const items = getStoredCart();
+            let total = 0;
+            for (let i = 0; i < items.length; i++) {
+                total += (items[i].quantity || 1);
+            }
+            return total;
         },
 
         getSubtotal() {
-            return getStoredCart().reduce((sum, item) => sum + ((item.price || 0) * (item.quantity || 1)), 0);
+            const items = getStoredCart();
+            let total = 0;
+            for (let i = 0; i < items.length; i++) {
+                total += (items[i].price || 0) * (items[i].quantity || 1);
+            }
+            return total;
         },
 
         openDrawer() {
@@ -319,10 +289,11 @@
 
         syncUI() {
             const count = this.getTotalCount();
-            document.querySelectorAll('.cart-nav-badge').forEach(badge => {
-                badge.textContent = count;
-                badge.style.display = count > 0 ? 'inline-flex' : 'none';
-            });
+            const badges = document.querySelectorAll('.cart-nav-badge');
+            for (let i = 0; i < badges.length; i++) {
+                badges[i].textContent = count;
+                badges[i].style.display = count > 0 ? 'inline-flex' : 'none';
+            }
             this.renderDrawer();
         },
 
@@ -417,7 +388,11 @@
             if (shippingFill) {
                 const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
                 shippingFill.style.width = `${progressPct}%`;
-                shippingFill.classList.toggle('is-unlocked', qualifiesFreeShipping);
+                if (qualifiesFreeShipping) {
+                    shippingFill.classList.add('is-unlocked');
+                } else {
+                    shippingFill.classList.remove('is-unlocked');
+                }
             }
 
             if (shippingMsg) {
@@ -448,7 +423,6 @@
         drawer.setAttribute('aria-modal', 'true');
         drawer.setAttribute('aria-labelledby', 'cart-drawer-title');
         drawer.setAttribute('aria-hidden', 'true');
-        drawer.inert = true;
 
         drawer.innerHTML = `
             <div class="cart-drawer-header">
@@ -497,103 +471,109 @@
         document.body.appendChild(overlay);
         document.body.appendChild(drawer);
 
-        document.getElementById('cart-drawer-close')?.addEventListener('click', () => CartManager.closeDrawer());
+        const drawerCloseBtn = document.getElementById('cart-drawer-close');
+        if (drawerCloseBtn) {
+            drawerCloseBtn.addEventListener('click', () => CartManager.closeDrawer());
+        }
         overlay.addEventListener('click', () => CartManager.closeDrawer());
 
         const promoInput = document.getElementById('cart-promo-input');
         const promoBtn = document.getElementById('cart-promo-btn');
         const promoRemoveBtn = document.getElementById('cart-promo-remove-btn');
 
-        promoBtn?.addEventListener('click', () => {
-            const code = (promoInput?.value || '').trim().toUpperCase();
-            if (!code) return;
-            if (code === 'PAW100') {
-                const subtotal = CartManager.getSubtotal();
-                if (subtotal >= 300) {
-                    localStorage.setItem(PROMO_STORAGE_KEY, 'PAW100');
-                    showPetSupperToast('Promo code PAW100 applied: HK$100 off.');
-                    if (promoInput) promoInput.value = '';
-                    CartManager.renderDrawer();
+        if (promoBtn) {
+            promoBtn.addEventListener('click', () => {
+                const code = (promoInput ? promoInput.value : '').trim().toUpperCase();
+                if (!code) return;
+                if (code === 'PAW100') {
+                    const subtotal = CartManager.getSubtotal();
+                    if (subtotal >= 300) {
+                        localStorage.setItem(PROMO_STORAGE_KEY, 'PAW100');
+                        showPetSupperToast('Promo code PAW100 applied: HK$100 off.');
+                        if (promoInput) promoInput.value = '';
+                        CartManager.renderDrawer();
+                    } else {
+                        showPetSupperToast('Order subtotal must be at least HK$300 to use PAW100.');
+                    }
                 } else {
-                    showPetSupperToast('Order subtotal must be at least HK$300 to use PAW100.');
+                    showPetSupperToast('Invalid promo code.');
                 }
-            } else {
-                showPetSupperToast('Invalid promo code.');
-            }
-        });
+            });
+        }
 
-        promoInput?.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                promoBtn?.click();
-            }
-        });
-
-        promoRemoveBtn?.addEventListener('click', () => {
-            localStorage.removeItem(PROMO_STORAGE_KEY);
-            showPetSupperToast('Promo code removed.');
-            CartManager.renderDrawer();
-        });
+        if (promoRemoveBtn) {
+            promoRemoveBtn.addEventListener('click', () => {
+                localStorage.removeItem(PROMO_STORAGE_KEY);
+                showPetSupperToast('Promo code removed.');
+                CartManager.renderDrawer();
+            });
+        }
 
         const itemsContainer = document.getElementById('cart-items-container');
-        itemsContainer?.addEventListener('click', (e) => {
-            const minusBtn = e.target.closest('.cart-minus-btn');
-            const plusBtn = e.target.closest('.cart-plus-btn');
-            const removeBtn = e.target.closest('.cart-item-remove-btn');
+        if (itemsContainer) {
+            itemsContainer.addEventListener('click', (e) => {
+                const minusBtn = findParent(e.target, 'cart-minus-btn');
+                const plusBtn = findParent(e.target, 'cart-plus-btn');
+                const removeBtn = findParent(e.target, 'cart-item-remove-btn');
 
-            if (minusBtn) {
-                const idx = parseInt(minusBtn.getAttribute('data-idx'), 10);
-                CartManager.updateQuantity(idx, -1);
-            } else if (plusBtn) {
-                const idx = parseInt(plusBtn.getAttribute('data-idx'), 10);
-                CartManager.updateQuantity(idx, 1);
-            } else if (removeBtn) {
-                const idx = parseInt(removeBtn.getAttribute('data-idx'), 10);
-                CartManager.removeItem(idx);
-            }
-        });
+                if (minusBtn) {
+                    const idx = Number.parseInt(minusBtn.getAttribute('data-idx'), 10);
+                    CartManager.updateQuantity(idx, -1);
+                } else if (plusBtn) {
+                    const idx = Number.parseInt(plusBtn.getAttribute('data-idx'), 10);
+                    CartManager.updateQuantity(idx, 1);
+                } else if (removeBtn) {
+                    const idx = Number.parseInt(removeBtn.getAttribute('data-idx'), 10);
+                    CartManager.removeItem(idx);
+                }
+            });
+        }
 
         const checkoutBtn = document.getElementById('cart-checkout-btn');
-        checkoutBtn?.addEventListener('click', () => {
-            const items = CartManager.getItems();
-            if (items.length === 0) {
-                showPetSupperToast('Your shopping bag is empty.');
-                return;
-            }
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener('click', () => {
+                const items = CartManager.getItems();
+                if (items.length === 0) {
+                    showPetSupperToast('Your shopping bag is empty.');
+                    return;
+                }
 
-            const subtotal = CartManager.getSubtotal();
-            const storedPromo = (localStorage.getItem(PROMO_STORAGE_KEY) || '').toUpperCase();
-            const isPromoValid = (storedPromo === 'PAW100' && subtotal >= 300);
-            const discount = isPromoValid ? 100 : 0;
-            const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
-            const shippingCost = qualifiesFreeShipping ? 0 : STANDARD_SHIPPING_FEE;
-            const finalTotal = Math.max(0, subtotal - discount) + shippingCost;
-            const orderRef = 'PAW-' + Math.floor(100000 + Math.random() * 900000);
+                const subtotal = CartManager.getSubtotal();
+                const storedPromo = (localStorage.getItem(PROMO_STORAGE_KEY) || '').toUpperCase();
+                const isPromoValid = (storedPromo === 'PAW100' && subtotal >= 300);
+                const discount = isPromoValid ? 100 : 0;
+                const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+                const shippingCost = qualifiesFreeShipping ? 0 : STANDARD_SHIPPING_FEE;
+                const finalTotal = Math.max(0, subtotal - discount) + shippingCost;
+                const orderRef = 'PAW-' + Math.floor(100000 + Math.random() * 900000);
 
-            const orderDetails = {
-                orderRef,
-                items,
-                subtotal,
-                discount,
-                promoCode: isPromoValid ? storedPromo : '',
-                shippingCost,
-                finalTotal,
-                createdAt: new Date().toISOString()
-            };
+                const orderDetails = {
+                    orderRef,
+                    items,
+                    subtotal,
+                    discount,
+                    promoCode: isPromoValid ? storedPromo : '',
+                    shippingCost,
+                    finalTotal,
+                    createdAt: new Date().toISOString()
+                };
 
-            try {
-                const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-                const updatedOrders = Array.isArray(existingOrders) ? [orderDetails, ...existingOrders].slice(0, 20) : [orderDetails];
-                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updatedOrders));
-            } catch (e) {}
+                try {
+                    const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+                    const updatedOrders = Array.isArray(existingOrders)
+                        ? [orderDetails].concat(existingOrders).slice(0, 20)
+                        : [orderDetails];
+                    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(updatedOrders));
+                } catch (e) {}
 
-            setStoredCart([]);
-            localStorage.removeItem(PROMO_STORAGE_KEY);
-            CartManager.syncUI();
-            CartManager.closeDrawer();
+                setStoredCart([]);
+                localStorage.removeItem(PROMO_STORAGE_KEY);
+                CartManager.syncUI();
+                CartManager.closeDrawer();
 
-            showOrderConfirmationModal(orderDetails);
-        });
+                showOrderConfirmationModal(orderDetails);
+            });
+        }
     }
 
     function showOrderConfirmationModal(details) {
@@ -606,7 +586,6 @@
             modal.setAttribute('aria-modal', 'true');
             modal.setAttribute('aria-labelledby', 'checkout-modal-title');
             modal.setAttribute('aria-hidden', 'true');
-            modal.inert = true;
             document.body.appendChild(modal);
         }
 
@@ -654,8 +633,10 @@
 
         const closeModal = () => closeDialog(modal);
 
-        modal.querySelector('#checkout-backdrop')?.addEventListener('click', closeModal);
-        modal.querySelector('#checkout-done-btn')?.addEventListener('click', closeModal);
+        const checkoutBackdrop = modal.querySelector('#checkout-backdrop');
+        const checkoutDoneBtn = modal.querySelector('#checkout-done-btn');
+        if (checkoutBackdrop) checkoutBackdrop.addEventListener('click', closeModal);
+        if (checkoutDoneBtn) checkoutDoneBtn.addEventListener('click', closeModal);
     }
 
     function ensureMobileMenuMarkup() {
@@ -672,7 +653,6 @@
         drawer.setAttribute('aria-modal', 'true');
         drawer.setAttribute('aria-label', 'Mobile Navigation');
         drawer.setAttribute('aria-hidden', 'true');
-        drawer.inert = true;
 
         drawer.innerHTML = `
             <div class="mobile-menu-header">
@@ -687,8 +667,8 @@
                 <li><a href="${PATH_PREFIX}index.html#exotic-favorites">Exotic Pet Habitats <span>›</span></a></li>
                 <li><a href="${PATH_PREFIX}retail/retail.html">Studio Locator <span>›</span></a></li>
                 <li><a href="${PATH_PREFIX}index.html#events">Workshops &amp; Events <span>›</span></a></li>
-                <li><a href="${PATH_PREFIX}index.html#give-back">About &amp; Give Back <span>›</span></a></li>
-                <li><a href="#profile" id="mobile-menu-profile-link">Member Profile <span>›</span></a></li>
+                <li><a href="${PATH_PREFIX}giveback/giveback.html">About &amp; Give Back <span>›</span></a></li>
+                <li><a href="${PATH_PREFIX}account/account.html">Member Center <span>›</span></a></li>
             </ul>
             <div class="mobile-menu-footer">
                 <p>PetSupper Studio · Hong Kong</p>
@@ -700,13 +680,18 @@
 
         const closeMobileMenu = () => {
             overlay.classList.remove('is-open');
-            document.getElementById('nav-hamburger-btn')?.setAttribute('aria-expanded', 'false');
+            const hBtn = document.getElementById('nav-hamburger-btn');
+            if (hBtn) hBtn.setAttribute('aria-expanded', 'false');
             closeDialog(drawer);
         };
 
-        document.getElementById('mobile-menu-close')?.addEventListener('click', closeMobileMenu);
+        const mobileCloseBtn = document.getElementById('mobile-menu-close');
+        if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', closeMobileMenu);
         overlay.addEventListener('click', closeMobileMenu);
-        drawer.querySelectorAll('a').forEach(a => {
+
+        const drawerLinks = drawer.querySelectorAll('a');
+        for (let i = 0; i < drawerLinks.length; i++) {
+            const a = drawerLinks[i];
             a.addEventListener('click', (e) => {
                 if (a.id === 'mobile-menu-profile-link') {
                     e.preventDefault();
@@ -716,7 +701,7 @@
                 }
                 closeMobileMenu();
             });
-        });
+        }
     }
 
     function openMobileMenu() {
@@ -724,7 +709,8 @@
         const drawer = document.getElementById('mobile-menu-drawer');
         const overlay = document.getElementById('mobile-menu-overlay');
         if (overlay) overlay.classList.add('is-open');
-        document.getElementById('nav-hamburger-btn')?.setAttribute('aria-expanded', 'true');
+        const hBtn = document.getElementById('nav-hamburger-btn');
+        if (hBtn) hBtn.setAttribute('aria-expanded', 'true');
         if (drawer) {
             openDialog(drawer, '#mobile-menu-close');
         }
@@ -744,12 +730,19 @@
             return;
         }
 
-        const matches = Object.values(DATA.products).filter(p =>
-            p.title.toLowerCase().includes(q) ||
-            p.desc.toLowerCase().includes(q) ||
-            p.cat.toLowerCase().includes(q) ||
-            p.pet.toLowerCase().includes(q)
-        );
+        const keys = Object.keys(DATA.products);
+        const matches = [];
+        for (let i = 0; i < keys.length; i++) {
+            const p = DATA.products[keys[i]];
+            if (
+                p.title.toLowerCase().includes(q) ||
+                p.desc.toLowerCase().includes(q) ||
+                p.cat.toLowerCase().includes(q) ||
+                p.pet.toLowerCase().includes(q)
+            ) {
+                matches.push(p);
+            }
+        }
 
         if (matches.length === 0) {
             searchResults.innerHTML = `<div class="search-empty-state">No products found matching "${escapeHtml(q)}".</div>`;
@@ -764,7 +757,7 @@
         searchResults.innerHTML = matches.map(p => {
             const resolvedImg = resolveAssetPath(p.mainImg);
             return `
-                <a href="${PATH_PREFIX}product/product.html?id=${encodeURIComponent(p.id)}" class="search-result-row">
+                <a href="${PATH_PREFIX}product/product.html?id=${p.id}" class="search-result-row">
                     <img src="${escapeHtml(resolvedImg)}" alt="${escapeHtml(p.title)}" class="search-result-img">
                     <div>
                         <div class="search-result-title">${escapeHtml(p.title)}</div>
@@ -786,7 +779,6 @@
         modal.setAttribute('aria-modal', 'true');
         modal.setAttribute('aria-label', 'Search PetSupper catalog');
         modal.setAttribute('aria-hidden', 'true');
-        modal.inert = true;
 
         modal.innerHTML = `
             <div class="modal-backdrop" id="search-backdrop"></div>
@@ -816,13 +808,19 @@
         document.body.appendChild(modal);
 
         const closeSearch = () => closeDialog(modal);
-        modal.querySelector('#search-backdrop')?.addEventListener('click', closeSearch);
-        modal.querySelector('#search-close-btn')?.addEventListener('click', closeSearch);
+        const searchBackdrop = modal.querySelector('#search-backdrop');
+        const searchCloseBtn = modal.querySelector('#search-close-btn');
+        if (searchBackdrop) searchBackdrop.addEventListener('click', closeSearch);
+        if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearch);
 
         const input = modal.querySelector('#search-input');
-        input?.addEventListener('input', (e) => renderSharedSearchResults(e.target.value));
+        if (input) {
+            input.addEventListener('input', (e) => renderSharedSearchResults(e.target.value));
+        }
 
-        modal.querySelectorAll('.search-tag-chip').forEach(chip => {
+        const chips = modal.querySelectorAll('.search-tag-chip');
+        for (let i = 0; i < chips.length; i++) {
+            const chip = chips[i];
             chip.addEventListener('click', () => {
                 const term = chip.getAttribute('data-query') || '';
                 if (input) {
@@ -831,7 +829,7 @@
                     renderSharedSearchResults(term);
                 }
             });
-        });
+        }
     }
 
     function openSearchSheet() {
@@ -890,9 +888,13 @@
                 if (Array.isArray(orders) && orders.length > 0) {
                     ordersBadge.textContent = `${orders.length} order${orders.length === 1 ? '' : 's'}`;
                     const latest = orders[0];
-                    const itemCount = Array.isArray(latest.items)
-                        ? latest.items.reduce((sum, it) => sum + (it.quantity || 1), 0)
-                        : 1;
+                    let itemCount = 1;
+                    if (Array.isArray(latest.items)) {
+                        itemCount = 0;
+                        for (let i = 0; i < latest.items.length; i++) {
+                            itemCount += (latest.items[i].quantity || 1);
+                        }
+                    }
                     ordersLatest.innerHTML = `<span style="font-weight: 500; color: var(--hig-label);">${escapeHtml(latest.orderRef)}</span> · ${itemCount} item${itemCount === 1 ? '' : 's'} · HK$${Number(latest.finalTotal || 0).toLocaleString('en-US')}`;
                 } else {
                     ordersBadge.textContent = '0 orders';
@@ -915,7 +917,6 @@
         modal.setAttribute('aria-modal', 'true');
         modal.setAttribute('aria-labelledby', 'profile-modal-title');
         modal.setAttribute('aria-hidden', 'true');
-        modal.inert = true;
 
         modal.innerHTML = `
             <div class="modal-backdrop" id="profile-backdrop"></div>
@@ -953,41 +954,47 @@
                                     <strong class="wallet-metric-val tabular-nums" id="profile-wishlist-count">0 saved</strong>
                                 </div>
                             </div>
-                            <button type="button" class="wallet-copy-btn" id="copy-voucher-btn">Copy PAW100</button>
+                            <span class="wallet-voucher-badge">PAW100</span>
                         </div>
                         <p class="wallet-perk-caption">Active Perk: HK$100 off Walk Kits, Harnesses &amp; studio events</p>
                     </div>
 
                     <div class="profile-activity-group">
-                        <div class="profile-activity-row" id="profile-bookings-preview">
+                        <a href="${PATH_PREFIX}account/account.html#bookings" class="profile-activity-row profile-activity-link" id="profile-bookings-preview">
                             <div class="activity-icon-tile" aria-hidden="true">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                             </div>
                             <div class="activity-row-content">
                                 <div class="activity-row-head">
                                     <strong>Upcoming Bookings</strong>
-                                    <span class="activity-count-pill tabular-nums" id="profile-bookings-count-badge">0 upcoming</span>
+                                    <div class="activity-row-meta">
+                                        <span class="activity-count-pill tabular-nums" id="profile-bookings-count-badge">0 upcoming</span>
+                                        <span class="profile-row-chevron" aria-hidden="true">›</span>
+                                    </div>
                                 </div>
                                 <p id="profile-bookings-latest">No upcoming sessions booked yet.</p>
                             </div>
-                        </div>
+                        </a>
 
-                        <div class="profile-activity-row" id="profile-orders-preview">
+                        <a href="${PATH_PREFIX}account/account.html#orders" class="profile-activity-row profile-activity-link" id="profile-orders-preview">
                             <div class="activity-icon-tile" aria-hidden="true">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                             </div>
                             <div class="activity-row-content">
                                 <div class="activity-row-head">
                                     <strong>Recent Orders</strong>
-                                    <span class="activity-count-pill tabular-nums" id="profile-orders-count-badge">0 orders</span>
+                                    <div class="activity-row-meta">
+                                        <span class="activity-count-pill tabular-nums" id="profile-orders-count-badge">0 orders</span>
+                                        <span class="profile-row-chevron" aria-hidden="true">›</span>
+                                    </div>
                                 </div>
                                 <p id="profile-orders-latest">No orders placed yet.</p>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
                     <div class="profile-quick-actions">
-                        <a href="${PATH_PREFIX}reservation/reservation.html#my-bookings" class="buttonStroke" id="profile-to-bookings">View Bookings</a>
+                        <a href="${PATH_PREFIX}account/account.html" class="buttonStroke" id="profile-to-bookings">Open Member Center</a>
                         <a href="${PATH_PREFIX}index.html#shop-favorites" class="button" id="profile-to-shop">Browse Essentials</a>
                     </div>
                 </div>
@@ -997,17 +1004,10 @@
         document.body.appendChild(modal);
 
         const closeProfile = () => closeDialog(modal);
-        modal.querySelector('#profile-backdrop')?.addEventListener('click', closeProfile);
-        modal.querySelector('#profile-close-btn')?.addEventListener('click', closeProfile);
-
-        modal.querySelector('#copy-voucher-btn')?.addEventListener('click', () => {
-            try {
-                navigator.clipboard.writeText('PAW100');
-                showPetSupperToast('Voucher code PAW100 copied to clipboard.');
-            } catch (e) {
-                showPetSupperToast('Voucher Code: PAW100');
-            }
-        });
+        const profileBackdrop = modal.querySelector('#profile-backdrop');
+        const profileCloseBtn = modal.querySelector('#profile-close-btn');
+        if (profileBackdrop) profileBackdrop.addEventListener('click', closeProfile);
+        if (profileCloseBtn) profileCloseBtn.addEventListener('click', closeProfile);
     }
 
     function openProfileSheet() {
@@ -1021,81 +1021,6 @@
         if (modal) {
             openDialog(modal);
         }
-    }
-
-// -- Policy Modal ---------------------------------------------------------------------------------------------------------------------------------------------
-    function showPolicyModal(type) {
-        let modal = document.getElementById('policy-modal');
-        if (!modal) {
-            modal = document.createElement('div');
-            modal.id = 'policy-modal';
-            modal.className = 'app-modal';
-            modal.setAttribute('role', 'dialog');
-            modal.setAttribute('aria-modal', 'true');
-            modal.setAttribute('aria-labelledby', 'policy-modal-title');
-            modal.setAttribute('aria-hidden', 'true');
-            modal.inert = true;
-            document.body.appendChild(modal);
-        }
-
-        const POLICIES = {
-            refund: {
-                title: 'Refund & Exchange Policy',
-                body: `
-                    <p>PetSupper accepts returns and exchanges for unwashed, unworn items in original packaging within <strong>30 days of delivery</strong>.</p>
-                    <p>Fittings can also be exchanged directly at any of our four Hong Kong studios (Tsim Sha Tsui, Causeway Bay, Mong Kok, Sai Kung).</p>
-                    <p>Custom or hygiene-sealed items are final sale once opened. Return shipping fees are waived for studio drop-offs.</p>
-                `
-            },
-            privacy: {
-                title: 'Privacy Policy',
-                body: `
-                    <p>We respect your privacy. PetSupper collects only the information necessary to fulfill your orders and studio workshop reservations (such as your name, contact phone, and companion details).</p>
-                    <p>We never sell, rent, or distribute your personal details to third parties. All online checkouts and bookings are processed securely.</p>
-                `
-            },
-            terms: {
-                title: 'Terms of Service',
-                body: `
-                    <p>Welcome to PetSupper. By browsing our site, purchasing gear, or booking a studio session, you agree to our terms.</p>
-                    <p>All workshop reservations may be rescheduled or cancelled with full credit up to 24 hours prior to the session time. Studio fittings are complimentary for PetSupper companions.</p>
-                `
-            },
-            shipping: {
-                title: 'Shipping & Delivery Policy',
-                body: `
-                    <p>We offer <strong>Free HK Express Delivery</strong> on all orders of <strong>HK$600 or above</strong> via SF Express.</p>
-                    <p>For orders below HK$600, a flat standard delivery rate of <strong>HK$40</strong> applies across Hong Kong, Kowloon, and the New Territories. Delivery usually takes 1–3 business days.</p>
-                    <p>Complimentary same-day studio pickup is also available across our 4 Hong Kong studios.</p>
-                `
-            }
-        };
-
-        const pol = POLICIES[type] || POLICIES.terms;
-
-        modal.innerHTML = `
-            <div class="modal-backdrop" id="policy-backdrop"></div>
-            <div class="modal-dialog policy-dialog">
-                <div class="policy-dialog-header">
-                    <h3 class="policy-dialog-title" id="policy-modal-title">${pol.title}</h3>
-                    <button type="button" class="modal-close-btn" id="policy-close-btn" aria-label="Close policy">
-                        ${ICONS.close}
-                    </button>
-                </div>
-                <div class="policy-dialog-body">${pol.body}</div>
-                <div class="modal-footer modal-footer--flush">
-                    <button type="button" class="button" id="policy-ok-btn">Done</button>
-                </div>
-            </div>
-        `;
-
-        openDialog(modal, '#policy-ok-btn');
-
-        const closePolicy = () => closeDialog(modal);
-
-        modal.querySelector('#policy-backdrop')?.addEventListener('click', closePolicy);
-        modal.querySelector('#policy-close-btn')?.addEventListener('click', closePolicy);
-        modal.querySelector('#policy-ok-btn')?.addEventListener('click', closePolicy);
     }
 
 // -- Navigation & Scroll State --------------------------------------------------------------------------------------------------------------------------------
@@ -1116,9 +1041,9 @@
 
             const navLeft = nav.querySelector('.nav-left');
             if (navLeft) {
-                navLeft.insertBefore(hamburgerBtn, navLeft.firstChild);
+                navLeft.appendChild(hamburgerBtn);
             } else {
-                nav.insertBefore(hamburgerBtn, nav.firstChild);
+                nav.appendChild(hamburgerBtn);
             }
         }
         hamburgerBtn.addEventListener('click', openMobileMenu);
@@ -1131,15 +1056,25 @@
                 studioLink.classList.add('active-nav');
                 studioLink.setAttribute('aria-current', 'page');
             }
+        } else if (path.includes('/giveback/')) {
+            const aboutLink = nav.querySelector('.nav-link[data-nav="about"]');
+            if (aboutLink) {
+                aboutLink.classList.add('active-nav');
+                aboutLink.setAttribute('aria-current', 'page');
+            }
         }
 
         // Scroll-edge Liquid Glass header elevation
         const headerEl = document.querySelector('.site-header');
         if (headerEl) {
             const onScroll = () => {
-                headerEl.classList.toggle('is-scrolled', window.scrollY > 8);
+                if (window.scrollY > 8) {
+                    headerEl.classList.add('is-scrolled');
+                } else {
+                    headerEl.classList.remove('is-scrolled');
+                }
             };
-            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('scroll', onScroll);
             onScroll();
         }
 
@@ -1158,11 +1093,13 @@
             'exotic': `${PATH_PREFIX}index.html#exotic-favorites`,
             'retail': `${PATH_PREFIX}retail/retail.html`,
             'studios': `${PATH_PREFIX}retail/retail.html`,
-            'about': `${PATH_PREFIX}index.html#give-back`,
+            'about': `${PATH_PREFIX}giveback/giveback.html`,
             'events': `${PATH_PREFIX}index.html#events`
         };
 
-        nav.querySelectorAll('.nav-left > span').forEach(el => {
+        const navSpans = nav.querySelectorAll('.nav-left > span');
+        for (let i = 0; i < navSpans.length; i++) {
+            const el = navSpans[i];
             const rawText = el.textContent.trim().toLowerCase();
             const navAttr = (el.getAttribute('data-nav') || '').toLowerCase();
             const targetKey = navAttr || (rawText.includes('dog') ? 'dog' : rawText.includes('cat') ? 'cat' : rawText.includes('exotic') ? 'exotic' : rawText.includes('studio') ? 'retail' : '');
@@ -1174,44 +1111,81 @@
                     window.location.href = targetMap[targetKey];
                 });
             }
-        });
+        }
 
-        // Search trigger (opens in-place Spotlight Search on all 5 pages)
         const searchTriggers = nav.querySelectorAll('[data-nav="search"], #nav-search-btn');
-        searchTriggers.forEach(el => {
-            el.addEventListener('click', (e) => {
+        for (let i = 0; i < searchTriggers.length; i++) {
+            searchTriggers[i].addEventListener('click', (e) => {
                 e.preventDefault();
                 openSearchSheet();
             });
-        });
+        }
 
-        // Profile trigger (opens in-place Member Pass on all 5 pages)
         const profileTriggers = nav.querySelectorAll('[data-nav="profile"], #nav-profile-btn');
-        profileTriggers.forEach(el => {
-            el.addEventListener('click', (e) => {
+        for (let i = 0; i < profileTriggers.length; i++) {
+            profileTriggers[i].addEventListener('click', (e) => {
                 e.preventDefault();
                 openProfileSheet();
             });
-        });
+        }
 
-        // Cart trigger
         const cartTriggers = nav.querySelectorAll('[data-nav="cart"], #nav-cart-btn, .cart-nav-badge');
-        cartTriggers.forEach(el => {
-            el.addEventListener('click', (e) => {
+        for (let i = 0; i < cartTriggers.length; i++) {
+            cartTriggers[i].addEventListener('click', (e) => {
                 e.preventDefault();
                 CartManager.openDrawer();
             });
-        });
+        }
 
-        // Footer profile links open Member Pass sheet in-place
-        document.querySelectorAll('footer a[href$="#profile"]').forEach(link => {
-            link.addEventListener('click', (e) => {
+        const footerProfileLinks = document.querySelectorAll('footer a[href$="#profile"]');
+        for (let i = 0; i < footerProfileLinks.length; i++) {
+            footerProfileLinks[i].addEventListener('click', (e) => {
                 e.preventDefault();
                 openProfileSheet();
             });
-        });
+        }
 
         CartManager.syncUI();
+
+        applyThemeState(getActiveTheme(), true);
+        const themeBtn = document.getElementById('nav-theme-btn');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                const nextTheme = getActiveTheme() === 'dark' ? 'light' : 'dark';
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+                } catch (e) {}
+                applyThemeState(nextTheme, false);
+                showPetSupperToast(nextTheme === 'dark' ? 'Dark Mode enabled' : 'Light Mode enabled');
+            });
+        }
+    }
+
+// -- Scroll Reveal --------------------------------------------------------------------------------------------------------------------------------------------
+    function initScrollReveal() {
+        const selector = '.categoryProductContainer, .specificFlowProductContainer, .studio-feature-band, .activitySectionBand, .giveback-impact-band, .product-features-section, .lifestyle-spotlight-section, .reviews-section, .related-products-section, .store-list-section, .store-services-section, .store-workshops-banner, .store-directory-section, .studio-info-section, .studio-sessions-section, .studio-siblings-section, .giveback-mission, .giveback-partners, .account-section, .event-highlights-section, .event-agenda-section, .event-prep-section, .reserve-info-section, .policy-body';
+        const targets = document.querySelectorAll(selector);
+        if (!targets || targets.length === 0) return;
+
+        for (let i = 0; i < targets.length; i++) {
+            const el = targets[i];
+            el.classList.add('reveal-on-scroll');
+            if (el.getBoundingClientRect().top < window.innerHeight - 40) {
+                el.classList.add('is-revealed');
+            }
+        }
+
+        const checkReveal = () => {
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            for (let i = 0; i < targets.length; i++) {
+                const el = targets[i];
+                if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < vh - 60) {
+                    el.classList.add('is-revealed');
+                }
+            }
+        };
+
+        window.addEventListener('scroll', checkReveal);
     }
 
 // -- DOM Initialization ---------------------------------------------------------------------------------------------------------------------------------------
@@ -1219,69 +1193,19 @@
         ensureCartDrawerMarkup();
         ensureMobileMenuMarkup();
         initGlobalNavbar();
+        initScrollReveal();
         CartManager.syncUI();
 
-        document.querySelectorAll('.footerNewsletterForm').forEach(form => {
+        const newsletterForms = document.querySelectorAll('.footerNewsletterForm, .giveback-newsletter-form');
+        for (let i = 0; i < newsletterForms.length; i++) {
+            const form = newsletterForms[i];
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
                 showPetSupperToast('Thank you for subscribing to PetSupper.');
-                form.reset();
+                const emailInput = form.querySelector('input[type="email"]');
+                if (emailInput) emailInput.value = '';
             });
-        });
-
-        document.querySelectorAll('.footerLegalLinks a').forEach(a => {
-            a.addEventListener('click', (e) => {
-                e.preventDefault();
-                const href = a.getAttribute('href') || '';
-                const type = href.replace(/^#/, '').toLowerCase();
-                showPolicyModal(type);
-            });
-        });
-
-        // Global Cmd+K / Ctrl+K Spotlight Search Shortcut & Escape Key Handler
-        window.addEventListener('keydown', (e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-                const activeTag = document.activeElement?.tagName;
-                if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') {
-                    if (document.activeElement?.id !== 'search-input') return;
-                }
-                e.preventDefault();
-                const searchModal = document.getElementById('search-modal');
-                if (searchModal && searchModal.classList.contains('is-open')) {
-                    if (window.PETSUPPER_HOME_MODALS?.close) {
-                        window.PETSUPPER_HOME_MODALS.close('search-modal');
-                    } else {
-                        closeDialog(searchModal);
-                    }
-                } else {
-                    openSearchSheet();
-                }
-                return;
-            }
-
-            if (e.key !== 'Escape') return;
-
-            const cartDrawer = document.getElementById('cart-drawer');
-            if (cartDrawer && cartDrawer.classList.contains('is-open')) {
-                CartManager.closeDrawer();
-            }
-
-            const mobileDrawer = document.getElementById('mobile-menu-drawer');
-            const mobileOverlay = document.getElementById('mobile-menu-overlay');
-            if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
-                if (mobileOverlay) mobileOverlay.classList.remove('is-open');
-                document.getElementById('nav-hamburger-btn')?.setAttribute('aria-expanded', 'false');
-                closeDialog(mobileDrawer);
-            }
-
-            document.querySelectorAll('.app-modal.is-open').forEach(modal => {
-                if (window.PETSUPPER_HOME_MODALS && typeof window.PETSUPPER_HOME_MODALS.close === 'function' && (modal.id === 'search-modal' || modal.id === 'profile-modal' || modal.id === 'quickview-modal' || modal.id === 'giveback-modal')) {
-                    window.PETSUPPER_HOME_MODALS.close(modal.id);
-                } else {
-                    closeDialog(modal);
-                }
-            });
-        });
+        }
 
         if (window.location.hash === '#search') {
             openSearchSheet();
@@ -1290,24 +1214,20 @@
         }
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', mount);
-    } else {
-        mount();
-    }
+    mount();
 
 // -- Global UI Export ----------------------------
     window.PETSUPPER_UI = {
         resolveAssetPath,
         escapeHtml,
+        scrollToElement,
         showPetSupperToast,
         showToast: showPetSupperToast,
-        showPolicyModal,
         openDialog,
         closeDialog,
         openSearchSheet,
         openProfileSheet,
-        enhanceSegmentedControl
+        syncProfileState: syncSharedProfileState
     };
     window.escapeHtml = escapeHtml;
     window.showPetSupperToast = showPetSupperToast;

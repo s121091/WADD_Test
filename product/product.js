@@ -1,40 +1,22 @@
 // -- PetSupper Product Detail ----------------------
 
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
     'use strict';
 
 // -- Data Layer -----------------------------------------------------------------------------------------------------------------------------------------------
-    const UI = window.PETSUPPER_UI || {};
-    const escapeHtml = UI.escapeHtml || window.escapeHtml || (str => String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
-    const resolveImg = UI.resolveAssetPath || (p => p ? '../' + p.replace(/^(\.\.\/|\.\/)+/, '') : '');
-    const showToast = UI.showToast || window.showPetSupperToast || (() => {});
+    const DATA = window.PETSUPPER_DATA;
+    const UI = window.PETSUPPER_UI;
+    const escapeHtml = UI.escapeHtml;
+    const resolveImg = UI.resolveAssetPath;
+    const showToast = UI.showToast;
+    const formatPrice = DATA.formatPrice;
 
 // -- Product Lookup -----------------------------------------------------------------------------------------------------------------------------
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id') || 'dog-1';
-    
-    // Read from window.PETSUPPER_DATA
-    const product = (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getProduct(productId)) ||
-                    (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getProduct('dog-1')) || {
-                        id: 'dog-1',
-                        pet: 'dog',
-                        cat: 'harnesses',
-                        title: 'Cushioned Dog Harness',
-                        price: 380,
-                        badge: 'BESTSELLER',
-                        desc: 'Soft-stretch body with 3 leash link points',
-                        mainImg: 'img/dog-1.jpg',
-                        specType: 'wearable',
-                        swatches: [{ hex: '#8c5a43', name: 'Saddle Terracotta', img: 'img/dog-1.jpg' }]
-                    };
+    const product = DATA.getProduct(productId) || DATA.getProduct('dog-1');
+    const categorySpec = DATA.getCategorySpec(product.pet, product.cat, product.id);
 
-    const categorySpec = (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getCategorySpec(product.pet, product.cat, product.id)) || {
-        features: [],
-        materials: { materials: '', care: '', shipping: '' },
-        reviews: []
-    };
-
-    // Update gallery studio perk copy to match species & product type
     const perkTitleEl = document.getElementById('perk-studio-title');
     const perkDescEl = document.getElementById('perk-studio-desc');
     if (perkTitleEl && perkDescEl) {
@@ -49,10 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
             perkDescEl.textContent = 'Explore materials in person or arrange 2-hour pickup at our Tsim Sha Tsui or Causeway Bay studios.';
         }
     }
-
-    const formatPrice = (window.PETSUPPER_DATA && window.PETSUPPER_DATA.formatPrice) || function (val) {
-        return `HK$${Math.round(val || 0).toLocaleString()}`;
-    };
 
     // Update Meta Title & Breadcrumbs
     document.title = `Buy ${product.title} - PetSupper`;
@@ -87,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         badgeEl.style.display = product.badge ? 'inline-block' : 'none';
     }
 
-    // Differentiated Rating & Scorecard sync (P1-1)
+    // Differentiated Rating & Scorecard sync
     const productRating = Number(product.rating || 4.9).toFixed(1);
     const productReviewCount = Number(product.reviewCount || 128);
     const productRecommendPct = Number(product.recommendPct || 98);
@@ -95,9 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const ratingCountEl = document.getElementById('product-rating-count');
     if (ratingCountEl) ratingCountEl.textContent = `(${productReviewCount.toLocaleString('en-US')} Reviews)`;
 
-    document.querySelectorAll('.rating-score').forEach(el => {
-        el.textContent = productRating;
-    });
+    const ratingScores = document.querySelectorAll('.rating-score');
+    for (let i = 0; i < ratingScores.length; i++) {
+        ratingScores[i].textContent = productRating;
+    }
 
     const bigScoreEl = document.querySelector('.scorecard-big-number');
     if (bigScoreEl) bigScoreEl.textContent = productRating;
@@ -105,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const recPillEl = document.querySelector('.scorecard-recommend-pill');
     if (recPillEl) recPillEl.textContent = `${productRecommendPct}% of customers recommend this item`;
 
-    // Dynamic Star Distribution Bars based on productRating
     const distFillBars = document.querySelectorAll('.dist-bar-fill');
     const distPcts = document.querySelectorAll('.dist-pct');
     if (distFillBars.length === 5 && distPcts.length === 5) {
@@ -116,15 +94,18 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (productRating >= 4.7) pcts = [76, 17, 4, 2, 1];
         else pcts = [70, 21, 5, 2, 2];
 
-        pcts.forEach((pct, idx) => {
-            distFillBars[idx].style.width = `${pct}%`;
-            distPcts[idx].textContent = `${pct}%`;
-        });
+        for (let idx = 0; idx < pcts.length; idx++) {
+            distFillBars[idx].style.width = `${pcts[idx]}%`;
+            distPcts[idx].textContent = `${pcts[idx]}%`;
+        }
     }
 
     // Active Selection State
-    let selectedColorName = product.swatches && product.swatches.length > 0 ? product.swatches[0].name : 'Default';
-    let selectedColorImg = product.swatches && product.swatches.length > 0 ? product.swatches[0].img : product.mainImg;
+    const requestedColorParam = urlParams.get('c');
+    const parsedColorIdx = requestedColorParam !== null ? Number.parseInt(requestedColorParam, 10) : 0;
+    const initialSwatchIdx = (!isNaN(parsedColorIdx) && product.swatches && product.swatches[parsedColorIdx]) ? parsedColorIdx : 0;
+    let selectedColorName = (product.swatches && product.swatches[initialSwatchIdx]) ? product.swatches[initialSwatchIdx].name : 'Default';
+    let selectedColorImg = (product.swatches && product.swatches[initialSwatchIdx]) ? product.swatches[initialSwatchIdx].img : product.mainImg;
     let selectedSizeOrDimension = 'S';
     let purchaseQuantity = 1;
 
@@ -142,37 +123,34 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        product.swatches.forEach((sw, idx) => {
+        for (let idx = 0; idx < product.swatches.length; idx++) {
+            const sw = product.swatches[idx];
             const swatchBtn = document.createElement('button');
             swatchBtn.type = 'button';
-            swatchBtn.className = 'product-swatch-item' + (idx === 0 ? ' is-selected' : '');
-            swatchBtn.setAttribute('role', 'radio');
-            swatchBtn.setAttribute('aria-checked', idx === 0 ? 'true' : 'false');
+            swatchBtn.className = 'product-swatch-item' + (idx === initialSwatchIdx ? ' is-selected' : '');
             swatchBtn.setAttribute('data-color-name', sw.name);
             swatchBtn.setAttribute('data-variant-img', sw.img);
             swatchBtn.title = sw.name;
             swatchBtn.setAttribute('aria-label', `Select color ${sw.name}`);
 
             if (sw.hex === 'split') {
-                swatchBtn.style.background = 'linear-gradient(135deg, #f8c57c 50%, #7dbcd1 50%)';
+                swatchBtn.style.backgroundImage = 'linear-gradient(135deg, #E09F3E 50%, #5B7C99 50%)';
             } else {
                 swatchBtn.style.backgroundColor = sw.hex;
             }
 
             swatchBtn.addEventListener('click', () => {
-                document.querySelectorAll('.product-swatch-item').forEach(b => {
-                    b.classList.remove('is-selected');
-                    b.setAttribute('aria-checked', 'false');
-                });
+                const allSwatches = document.querySelectorAll('.product-swatch-item');
+                for (let j = 0; j < allSwatches.length; j++) {
+                    allSwatches[j].classList.remove('is-selected');
+                }
                 swatchBtn.classList.add('is-selected');
-                swatchBtn.setAttribute('aria-checked', 'true');
 
                 selectedColorName = sw.name;
                 selectedColorImg = sw.img;
 
                 if (selectedColorLabel) selectedColorLabel.textContent = sw.name;
 
-                // Smooth main visual swap
                 if (mainImgEl) {
                     mainImgEl.style.opacity = '0.4';
                     setTimeout(() => {
@@ -181,15 +159,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     }, 60);
                 }
 
-                if (typeof syncStickyBuyBar === 'function') syncStickyBuyBar();
+                syncStickyBuyBar();
                 showToast(`Selected Color: ${sw.name}`);
             });
 
             swatchesContainer.appendChild(swatchBtn);
-        });
+        }
 
         if (selectedColorLabel && product.swatches.length > 0) {
-            selectedColorLabel.textContent = product.swatches[0].name;
+            selectedColorLabel.textContent = product.swatches[initialSwatchIdx].name;
         }
         if (mainImgEl && selectedColorImg) {
             mainImgEl.src = resolveImg(selectedColorImg);
@@ -208,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const accessoryBox = document.getElementById('product-accessory-box');
     const sizeFitText = document.getElementById('size-fit-text');
 
-    // Species-Specific Wearable Sizes Data
     const SPECIES_WEARABLE_SIZES = {
         dog: [
             { size: 'XS', chest: 'Chest 10"–14"', fit: 'Fits chest 10"–14" (25–35 cm) · Up to 4.5 kg (Chihuahua, Yorkie, Puppies)' },
@@ -234,7 +211,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (product.specType === 'wearable') {
-        // Wearable mode: XS to XL
         if (stepSizeEyebrow) stepSizeEyebrow.textContent = '02 / SIZE';
         if (stepSizeTitle) stepSizeTitle.textContent = 'Select Size';
         if (openSizeGuideBtn) openSizeGuideBtn.style.display = 'inline-flex';
@@ -247,29 +223,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (sizeGrid) {
             sizeGrid.innerHTML = sizeList.map((item, idx) => `
-                <button type="button" role="radio" aria-checked="${idx === 1 ? 'true' : 'false'}" class="size-chip ${idx === 1 ? 'is-selected' : ''}" data-size="${item.size}" data-fit="${escapeHtml(item.fit)}">
+                <button type="button" class="size-chip ${idx === 1 ? 'is-selected' : ''}" data-size="${item.size}" data-fit="${escapeHtml(item.fit)}">
                     <strong>${item.size}</strong>
                     <span>${item.chest}</span>
                 </button>
             `).join('');
 
-            sizeGrid.querySelectorAll('.size-chip').forEach(chip => {
+            const chips = sizeGrid.querySelectorAll('.size-chip');
+            for (let i = 0; i < chips.length; i++) {
+                const chip = chips[i];
                 chip.addEventListener('click', () => {
-                    sizeGrid.querySelectorAll('.size-chip').forEach(c => {
-                        c.classList.remove('is-selected');
-                        c.setAttribute('aria-checked', 'false');
-                    });
+                    for (let j = 0; j < chips.length; j++) {
+                        chips[j].classList.remove('is-selected');
+                    }
                     chip.classList.add('is-selected');
-                    chip.setAttribute('aria-checked', 'true');
                     selectedSizeOrDimension = chip.getAttribute('data-size') || 'S';
                     const fitDesc = chip.getAttribute('data-fit') || '';
                     if (sizeFitText && fitDesc) {
                         sizeFitText.textContent = `${fitDesc}. Runs true to size.`;
                     }
-                    if (typeof syncStickyBuyBar === 'function') syncStickyBuyBar();
+                    syncStickyBuyBar();
                     showToast(`Selected Size: ${selectedSizeOrDimension}`);
                 });
-            });
+            }
         }
 
         if (sizeFitText) {
@@ -277,7 +253,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     } else if (product.specType === 'carrier' || product.specType === 'habitat') {
-        // Dimensions mode
         if (stepSizeEyebrow) stepSizeEyebrow.textContent = '02 / DIMENSIONS';
         if (stepSizeTitle) stepSizeTitle.textContent = 'Select Dimensions';
         if (openSizeGuideBtn) openSizeGuideBtn.style.display = 'none';
@@ -293,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (dimensionGrid) {
             dimensionGrid.innerHTML = dims.map((dim, idx) => `
-                <button type="button" role="radio" aria-checked="${idx === 0 ? 'true' : 'false'}" class="dimension-chip ${idx === 0 ? 'is-selected' : ''}" data-label="${escapeHtml(dim.label)}" data-fit="${escapeHtml(dim.fit)}">
+                <button type="button" class="dimension-chip ${idx === 0 ? 'is-selected' : ''}" data-label="${escapeHtml(dim.label)}" data-fit="${escapeHtml(dim.fit)}">
                     <div class="dimension-chip-left">
                         <span class="dimension-chip-label">${escapeHtml(dim.label)}</span>
                         <span class="dimension-chip-fit">${escapeHtml(dim.fit)}</span>
@@ -302,23 +277,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 </button>
             `).join('');
 
-            dimensionGrid.querySelectorAll('.dimension-chip').forEach(card => {
+            const cards = dimensionGrid.querySelectorAll('.dimension-chip');
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
                 card.addEventListener('click', () => {
-                    dimensionGrid.querySelectorAll('.dimension-chip').forEach(c => {
-                        c.classList.remove('is-selected');
-                        c.setAttribute('aria-checked', 'false');
-                    });
+                    for (let j = 0; j < cards.length; j++) {
+                        cards[j].classList.remove('is-selected');
+                    }
                     card.classList.add('is-selected');
-                    card.setAttribute('aria-checked', 'true');
                     selectedSizeOrDimension = card.getAttribute('data-label') || dims[0].label;
                     const fitDesc = card.getAttribute('data-fit') || '';
                     if (sizeFitText && fitDesc) {
                         sizeFitText.textContent = `${selectedSizeOrDimension}: ${fitDesc}.`;
                     }
-                    if (typeof syncStickyBuyBar === 'function') syncStickyBuyBar();
+                    syncStickyBuyBar();
                     showToast(`Selected: ${selectedSizeOrDimension}`);
                 });
-            });
+            }
         }
 
         if (sizeFitText) {
@@ -326,7 +301,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
     } else {
-        // Accessory mode (One Size)
         if (stepSizeEyebrow) stepSizeEyebrow.textContent = '02 / SPECIFICATION';
         if (stepSizeTitle) stepSizeTitle.textContent = 'Standard Specification';
         if (openSizeGuideBtn) openSizeGuideBtn.style.display = 'none';
@@ -406,7 +380,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
         } else {
-            // Dog Sizing Table
             if (sizeModalTitle) sizeModalTitle.textContent = 'Canine Harness Sizing Guide';
             if (sizeModalIntro) sizeModalIntro.textContent = 'Measure around the deepest part of your dog\'s ribcage behind the front legs. Leave two fingers of breathing room.';
             sizeChartTableWrap.innerHTML = `
@@ -437,32 +410,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     populateSizeGuideModal();
 
-    function openSizeModal() {
-        if (UI && typeof UI.openDialog === 'function') {
-            UI.openDialog(sizeGuideModal, '#close-size-guide-btn');
-        } else {
-            sizeGuideModal?.removeAttribute('inert');
-            sizeGuideModal?.classList.add('is-open');
-            sizeGuideModal?.setAttribute('aria-hidden', 'false');
-        }
+    if (openSizeGuideBtn) {
+        openSizeGuideBtn.addEventListener('click', () => UI.openDialog(sizeGuideModal));
     }
-
-    function closeSizeModal() {
-        if (UI && typeof UI.closeDialog === 'function') {
-            UI.closeDialog(sizeGuideModal);
-        } else {
-            sizeGuideModal?.classList.remove('is-open');
-            sizeGuideModal?.setAttribute('aria-hidden', 'true');
-            sizeGuideModal?.setAttribute('inert', '');
-        }
+    if (closeSizeGuideBtn) {
+        closeSizeGuideBtn.addEventListener('click', () => UI.closeDialog(sizeGuideModal));
     }
-
-    openSizeGuideBtn?.addEventListener('click', openSizeModal);
-    closeSizeGuideBtn?.addEventListener('click', closeSizeModal);
-    confirmSizeGuideBtn?.addEventListener('click', closeSizeModal);
-    sizeGuideModal?.addEventListener('click', (e) => {
-        if (e.target.classList.contains('modal-backdrop')) closeSizeModal();
-    });
+    if (confirmSizeGuideBtn) {
+        confirmSizeGuideBtn.addEventListener('click', () => UI.closeDialog(sizeGuideModal));
+    }
+    if (sizeGuideModal) {
+        sizeGuideModal.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-backdrop')) UI.closeDialog(sizeGuideModal);
+        });
+    }
 
 // -- Quantity & Bag CTA --------------------------------------------------------------------------------------------------------
     const qtyMinusBtn = document.getElementById('qty-minus-btn');
@@ -478,7 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (addToBagPrice) {
                     addToBagPrice.textContent = formatPrice(product.price * purchaseQuantity);
                 }
-                if (typeof syncStickyBuyBar === 'function') syncStickyBuyBar();
+                syncStickyBuyBar();
             }
         });
 
@@ -489,12 +450,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (addToBagPrice) {
                     addToBagPrice.textContent = formatPrice(product.price * purchaseQuantity);
                 }
-                if (typeof syncStickyBuyBar === 'function') syncStickyBuyBar();
+                syncStickyBuyBar();
             }
         });
     }
 
-    // Sticky Buy Bar Sync & IntersectionObserver
+    // Sticky Buy Bar Sync & Scroll Check
     const stickyBar = document.getElementById('sticky-buy-bar');
     const stickyTitle = document.getElementById('sticky-buy-title');
     const stickyVariant = document.getElementById('sticky-buy-variant');
@@ -513,33 +474,32 @@ document.addEventListener('DOMContentLoaded', () => {
         stickyAddBtn.addEventListener('click', () => addToBagBtn.click());
     }
 
-    if (stickyBar && addToBagBtn && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                const showSticky = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-                stickyBar.classList.toggle('is-visible', showSticky);
-                stickyBar.setAttribute('aria-hidden', showSticky ? 'false' : 'true');
-            });
-        }, { threshold: 0.1 });
-        observer.observe(addToBagBtn);
+    if (stickyBar && addToBagBtn) {
+        const updateStickyBuyBarVisibility = () => {
+            const rect = addToBagBtn.getBoundingClientRect();
+            const showSticky = rect.bottom < 0;
+            if (showSticky) {
+                stickyBar.classList.add('is-visible');
+            } else {
+                stickyBar.classList.remove('is-visible');
+            }
+            stickyBar.setAttribute('aria-hidden', showSticky ? 'false' : 'true');
+        };
+        window.addEventListener('scroll', updateStickyBuyBarVisibility);
+        updateStickyBuyBarVisibility();
     }
 
-    // Add to Bag CTA Click: Direct delegation to window.PETSUPPER_CART
     if (addToBagBtn) {
         addToBagBtn.addEventListener('click', () => {
-            if (window.PETSUPPER_CART) {
-                window.PETSUPPER_CART.addItem({
-                    id: product.id,
-                    title: product.title,
-                    price: product.price,
-                    colorName: selectedColorName,
-                    size: selectedSizeOrDimension,
-                    img: resolveImg(selectedColorImg),
-                    quantity: purchaseQuantity
-                });
-            } else {
-                showToast(`Added to Bag: ${product.title} × ${purchaseQuantity}`);
-            }
+            window.PETSUPPER_CART.addItem({
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                colorName: selectedColorName,
+                size: selectedSizeOrDimension,
+                img: resolveImg(selectedColorImg),
+                quantity: purchaseQuantity
+            });
         });
     }
 
@@ -553,23 +513,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (favBtn) {
-        const isFavInit = favorites.has(product.id);
-        favBtn.classList.toggle('is-favorited', isFavInit);
-        favBtn.setAttribute('aria-pressed', isFavInit ? 'true' : 'false');
+        if (favorites.has(product.id)) {
+            favBtn.classList.add('is-favorited');
+        } else {
+            favBtn.classList.remove('is-favorited');
+        }
         favBtn.addEventListener('click', () => {
             if (favorites.has(product.id)) {
                 favorites.delete(product.id);
                 favBtn.classList.remove('is-favorited');
-                favBtn.setAttribute('aria-pressed', 'false');
                 showToast(`Removed from wishlist: ${product.title}`);
             } else {
                 favorites.add(product.id);
                 favBtn.classList.add('is-favorited');
-                favBtn.setAttribute('aria-pressed', 'true');
                 showToast(`Saved to wishlist: ${product.title}`);
             }
             try {
-                localStorage.setItem('petsupper_favorites', JSON.stringify(Array.from(favorites)));
+                const favList = [];
+                for (const item of favorites) {
+                    favList.push(item);
+                }
+                localStorage.setItem('petsupper_favorites', JSON.stringify(favList));
             } catch (e) {}
         });
     }
@@ -612,7 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cards: [
                 { img: 'img/activity-puppy.jpg', title: 'Ergonomic Pull Distribution', desc: 'Evenly disperses chest tension away from delicate neck and tracheal structures.' },
                 { img: 'img/activity-autumn.jpg', title: 'All-Weather Soft-Touch Webbing', desc: 'Hydrophobic coating repels dirt, rainwater, and humidity without fraying.' },
-                { img: 'img/retail-store.jpg', title: 'Complimentary Studio Fitting', desc: 'Visit our Tsim Sha Tsui or Causeway Bay studios for a complimentary 1-on-1 fit consultation.' }
+                { img: 'img/store-tst-interior.jpg', title: 'Complimentary Studio Fitting', desc: 'Visit our Tsim Sha Tsui or Causeway Bay studios for a complimentary 1-on-1 fit consultation.' }
             ]
         },
         cat: {
@@ -622,7 +586,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cards: [
                 { img: 'img/activity-cat.jpg', title: 'Whisker & Coat Friendly', desc: 'Zero pinch points and ultra-soft edges respect feline tactile sensitivity and grooming habits.' },
                 { img: 'img/activity-autumn.jpg', title: 'Natural Breathable Textures', desc: 'Made with tactile linen blends and durable scratch-tested natural fibers.' },
-                { img: 'img/retail-store.jpg', title: 'Sensory Lounge Consultations', desc: 'Explore tactile materials and quiet cat accessories in our tranquil studio spaces.' }
+                { img: 'img/store-cwb-exterior.jpg', title: 'Sensory Lounge Consultations', desc: 'Explore tactile materials and quiet cat accessories in our tranquil studio spaces.' }
             ]
         },
         exotic: {
@@ -632,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cards: [
                 { img: 'img/activity-terrarium.jpg', title: 'Precision Airflow & Thermal Mesh', desc: 'Optimized cross-ventilation maintains thermal gradients without moisture stagnation.' },
                 { img: 'img/activity-autumn.jpg', title: 'Non-Toxic & Chemically Neutral', desc: '100% reptile-safe glass, anodized aluminum, and solvent-free sealants.' },
-                { img: 'img/retail-store.jpg', title: 'Habitat Setup Specialists', desc: 'Consult our in-house habitat designers for customized micro-ecosystem layouts.' }
+                { img: 'img/store-mk-exterior.jpg', title: 'Habitat Setup Specialists', desc: 'Visit our Mong Kok studio for practical advice on reptile enclosures, lighting, and daily setup.' }
             ]
         },
         avian: {
@@ -642,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cards: [
                 { img: 'img/exo-3.jpg', title: 'Lead-Free & Zinc-Free Finish', desc: 'Baked hammered powder coating resists beak wear while keeping curious parrots completely safe.' },
                 { img: 'img/exo-8.jpg', title: 'Varied Hardwood Perch Ergonomics', desc: 'Natural Java wood grain promotes healthy foot circulation and natural claw conditioning.' },
-                { img: 'img/retail-store.jpg', title: 'Mong Kok Exotic Studio', desc: 'Visit our Mong Kok studio to compare bar spacing and custom foraging arrangements.' }
+                { img: 'img/store-mk-exterior.jpg', title: 'Mong Kok Exotic Studio', desc: 'Visit our Mong Kok studio to compare bar spacing and custom foraging arrangements.' }
             ]
         },
         smallMammal: {
@@ -652,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cards: [
                 { img: 'img/exo-4.jpg', title: 'Untreated Kiln-Dried Timber', desc: 'Free from harsh glues or varnishes so curious teeth and paws stay protected every day.' },
                 { img: 'img/exo-2.jpg', title: 'Silent Nighttime Engineering', desc: 'Dual ball-bearing wheels and gentle-grade ramps support healthy movement at any hour.' },
-                { img: 'img/retail-store.jpg', title: 'Small-Pet Habitat Advisors', desc: 'Consult our studio specialists for bedding layering and multi-zone enclosure planning.' }
+                { img: 'img/store-mk-exterior.jpg', title: 'Small-Pet Habitat Advisors', desc: 'Consult our studio specialists for bedding layering and multi-zone enclosure planning.' }
             ]
         }
     };
@@ -680,7 +644,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 // -- Customer Reviews -----------------------------------------------------------------------------------------------------------------------------------------
-    // Sizing / Craftsmanship Feedback Gauge Box
     const fitBox = document.getElementById('scorecard-fit-box');
     if (fitBox) {
         if (product.specType === 'wearable') {
@@ -707,7 +670,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Studio Variant Photo Strip (Real product swatches)
     const photoStrip = document.getElementById('photos-thumbnails-row');
     if (photoStrip && product.swatches && product.swatches.length > 0) {
         photoStrip.innerHTML = product.swatches.map(sw => `
@@ -718,7 +680,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `).join('');
     }
 
-    // Review Storage & List Rendering (P1-1 Spec)
     const REVIEWS_STORAGE_KEY = `petsupper_reviews_${product.id}`;
 
     function getStoredProductReviews() {
@@ -739,23 +700,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const reviewCardsList = document.getElementById('review-cards-list');
-    const baseReviews = (categorySpec && categorySpec.reviews && categorySpec.reviews.length > 0) ? [...categorySpec.reviews] : [
-        {
-            author: 'Cheryl W.',
-            name: 'Cheryl W.',
-            verified: true,
-            rating: 5,
-            stars: 5,
-            date: '2 days ago',
-            headline: 'Exceeded all expectations in fit and daily comfort',
-            text: 'Exceptionally well built. The materials feel premium and durable for daily Hong Kong adventures.',
-            helpful: 28,
-            hasPhoto: false
-        }
-    ];
+    const baseReviews = (categorySpec && categorySpec.reviews && categorySpec.reviews.length > 0)
+        ? categorySpec.reviews.slice()
+        : [
+            {
+                author: 'Cheryl W.',
+                name: 'Cheryl W.',
+                verified: true,
+                rating: 5,
+                stars: 5,
+                date: '2 days ago',
+                headline: 'Exceeded all expectations in fit and daily comfort',
+                text: 'Exceptionally well built. The materials feel premium and durable for daily Hong Kong adventures.',
+                helpful: 28,
+                hasPhoto: false
+            }
+        ];
 
     const storedReviews = getStoredProductReviews();
-    const reviewsData = [...storedReviews, ...baseReviews];
+    const reviewsData = storedReviews.concat(baseReviews);
 
     const starSvg = (filled) => filled
         ? '<svg class="icon-star-filled" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
@@ -772,9 +735,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderReviews(filter = 'all', sort = 'recent') {
         if (!reviewCardsList) return;
 
-        let list = [...reviewsData];
+        let list = reviewsData.slice();
 
-        // Filter
         if (filter === '5-star') {
             list = list.filter(r => (r.rating || r.stars) === 5);
         } else if (filter === 'with-photos') {
@@ -783,7 +745,6 @@ document.addEventListener('DOMContentLoaded', () => {
             list = list.filter(r => r.verified !== false);
         }
 
-        // Sort
         if (sort === 'helpful') {
             list.sort((a, b) => (b.helpfulCount || b.helpful || 0) - (a.helpfulCount || a.helpful || 0));
         } else if (sort === 'highest') {
@@ -836,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p class="review-text">${escapeHtml(body)}</p>
 
                         <div class="review-card-footer">
-                            <button type="button" class="review-helpful-btn" data-count="${helpfulCount}" aria-pressed="false">
+                            <button type="button" class="review-helpful-btn" data-count="${helpfulCount}">
                                 Helpful (<span class="helpful-num">${helpfulCount}</span>)
                             </button>
                         </div>
@@ -846,44 +807,38 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
         }).join('');
 
-        // Bind helpful buttons
-        reviewCardsList.querySelectorAll('.review-helpful-btn').forEach(btn => {
+        const helpfulBtns = reviewCardsList.querySelectorAll('.review-helpful-btn');
+        for (let i = 0; i < helpfulBtns.length; i++) {
+            const btn = helpfulBtns[i];
             btn.addEventListener('click', () => {
                 if (btn.classList.contains('is-voted')) return;
                 btn.classList.add('is-voted');
-                btn.setAttribute('aria-pressed', 'true');
                 const numEl = btn.querySelector('.helpful-num');
                 if (numEl) {
-                    const current = parseInt(numEl.textContent, 10) || 0;
+                    const current = Number.parseInt(numEl.textContent, 10) || 0;
                     numEl.textContent = current + 1;
                 }
                 showToast('Thank you for your feedback!');
             });
-        });
+        }
     }
 
     renderReviews();
 
-    // Filter pills event binding
     const reviewFilterPills = document.querySelectorAll('.review-pill');
     let currentFilter = 'all';
     let currentSort = 'recent';
 
-    reviewFilterPills.forEach(pill => {
+    for (let i = 0; i < reviewFilterPills.length; i++) {
+        const pill = reviewFilterPills[i];
         pill.addEventListener('click', () => {
-            reviewFilterPills.forEach(p => {
-                p.classList.remove('is-active');
-                p.setAttribute('aria-pressed', 'false');
-            });
+            for (let j = 0; j < reviewFilterPills.length; j++) {
+                reviewFilterPills[j].classList.remove('is-active');
+            }
             pill.classList.add('is-active');
-            pill.setAttribute('aria-pressed', 'true');
             currentFilter = pill.getAttribute('data-filter') || 'all';
             renderReviews(currentFilter, currentSort);
         });
-    });
-
-    if (UI.enhanceSegmentedControl) {
-        UI.enhanceSegmentedControl(document.getElementById('review-filter-pills'));
     }
 
     const sortSelect = document.getElementById('review-sort-select');
@@ -894,19 +849,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Rating Jump Scroll Link & Keyboard Support
     const ratingJump = document.getElementById('product-rating-jump');
     if (ratingJump) {
-        const jumpToReviews = () => {
+        ratingJump.addEventListener('click', () => {
             const reviewsSec = document.getElementById('customer-reviews');
-            reviewsSec?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-        ratingJump.addEventListener('click', jumpToReviews);
-        ratingJump.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                jumpToReviews();
-            }
+            if (reviewsSec) UI.scrollToElement(reviewsSec);
         });
     }
 
@@ -920,74 +867,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let reviewStarRating = 5;
 
-    function openWriteReviewModal() {
-        if (UI && typeof UI.openDialog === 'function') {
-            UI.openDialog(writeReviewModal, '#review-input-name');
-        } else {
-            writeReviewModal?.removeAttribute('inert');
-            writeReviewModal?.classList.add('is-open');
-            writeReviewModal?.setAttribute('aria-hidden', 'false');
-        }
+    if (writeReviewOpenBtn) {
+        writeReviewOpenBtn.addEventListener('click', () => UI.openDialog(writeReviewModal, '#review-input-name'));
     }
-    function closeWriteReviewModal() {
-        if (UI && typeof UI.closeDialog === 'function') {
-            UI.closeDialog(writeReviewModal);
-        } else {
-            writeReviewModal?.classList.remove('is-open');
-            writeReviewModal?.setAttribute('aria-hidden', 'true');
-            writeReviewModal?.setAttribute('inert', '');
-        }
+    if (closeWriteReviewBtn) {
+        closeWriteReviewBtn.addEventListener('click', () => UI.closeDialog(writeReviewModal));
     }
-
-    writeReviewOpenBtn?.addEventListener('click', openWriteReviewModal);
-    closeWriteReviewBtn?.addEventListener('click', closeWriteReviewModal);
-    cancelReviewBtn?.addEventListener('click', closeWriteReviewModal);
-    writeReviewModal?.addEventListener('click', (e) => {
-        if (e.target.classList.contains('modal-backdrop')) closeWriteReviewModal();
-    });
+    if (cancelReviewBtn) {
+        cancelReviewBtn.addEventListener('click', () => UI.closeDialog(writeReviewModal));
+    }
+    if (writeReviewModal) {
+        writeReviewModal.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-backdrop')) UI.closeDialog(writeReviewModal);
+        });
+    }
 
     if (starPicker) {
-        const stars = Array.from(starPicker.querySelectorAll('.star-pick'));
-        const setStarRating = (val, shouldFocus) => {
+        const stars = starPicker.querySelectorAll('.star-pick');
+        const setStarRating = (val) => {
             const clamped = Math.max(1, Math.min(5, val));
             reviewStarRating = clamped;
-            stars.forEach(st => {
-                const stVal = parseInt(st.getAttribute('data-value'), 10) || 1;
-                st.classList.toggle('is-active', stVal <= clamped);
-                st.setAttribute('aria-checked', stVal === clamped ? 'true' : 'false');
-                if (shouldFocus && stVal === clamped) {
-                    st.focus();
+            for (let i = 0; i < stars.length; i++) {
+                const st = stars[i];
+                const stVal = Number.parseInt(st.getAttribute('data-value'), 10) || 1;
+                if (stVal <= clamped) {
+                    st.classList.add('is-active');
+                } else {
+                    st.classList.remove('is-active');
                 }
-            });
+            }
         };
 
-        stars.forEach(s => {
+        for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
             s.addEventListener('click', () => {
-                const val = parseInt(s.getAttribute('data-value'), 10) || 5;
-                setStarRating(val, false);
+                const val = Number.parseInt(s.getAttribute('data-value'), 10) || 5;
+                setStarRating(val);
             });
-            s.addEventListener('keydown', (e) => {
-                const current = parseInt(s.getAttribute('data-value'), 10) || reviewStarRating;
-                if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    setStarRating(current + 1, true);
-                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    setStarRating(current - 1, true);
-                }
-            });
-        });
+        }
     }
 
     if (writeReviewForm) {
         writeReviewForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            // Store raw strings; XSS sanitization is applied at render time in renderReviews()
-            const rawName = document.getElementById('review-input-name')?.value.trim() || 'Verified Customer';
-            const rawPet = document.getElementById('review-input-pet')?.value.trim() || 'Companion Parent';
-            const rawTitle = document.getElementById('review-input-title')?.value.trim() || 'Exceptional quality';
-            const rawBody = document.getElementById('review-input-body')?.value.trim() || '';
+            const nameEl = document.getElementById('review-input-name');
+            const petEl = document.getElementById('review-input-pet');
+            const titleInputEl = document.getElementById('review-input-title');
+            const bodyEl = document.getElementById('review-input-body');
+
+            const rawName = (nameEl ? nameEl.value.trim() : '') || 'Verified Customer';
+            const rawPet = (petEl ? petEl.value.trim() : '') || 'Companion Parent';
+            const rawTitle = (titleInputEl ? titleInputEl.value.trim() : '') || 'Exceptional quality';
+            const rawBody = bodyEl ? bodyEl.value.trim() : '';
 
             const newRev = {
                 name: rawName,
@@ -1009,23 +941,46 @@ document.addEventListener('DOMContentLoaded', () => {
             reviewsData.unshift(newRev);
             saveStoredProductReview(newRev);
 
-            writeReviewForm.reset();
-            closeWriteReviewModal();
+            if (nameEl) nameEl.value = '';
+            if (petEl) petEl.value = '';
+            if (titleInputEl) titleInputEl.value = '';
+            if (bodyEl) bodyEl.value = '';
+            setStarRatingDefault();
+            UI.closeDialog(writeReviewModal);
             renderReviews(currentFilter, currentSort);
             showToast('Review submitted successfully! Thank you for sharing.');
         });
     }
 
+    function setStarRatingDefault() {
+        reviewStarRating = 5;
+        if (!starPicker) return;
+        const stars = starPicker.querySelectorAll('.star-pick');
+        for (let i = 0; i < stars.length; i++) {
+            stars[i].classList.add('is-active');
+        }
+    }
+
 // -- Complete the Kit ------------------------------------------------------------------------------------
     const relatedGrid = document.getElementById('related-products-grid');
-    if (relatedGrid && window.PETSUPPER_DATA && window.PETSUPPER_DATA.products) {
-        const allProducts = Object.values(window.PETSUPPER_DATA.products).filter(p => p.id !== product.id);
-        const samePetDiffCat = allProducts.filter(p => p.pet === product.pet && p.cat !== product.cat);
-        const samePetSameCat = allProducts.filter(p => p.pet === product.pet && p.cat === product.cat);
-        const picks = [...samePetDiffCat, ...samePetSameCat].slice(0, 4);
+    if (relatedGrid) {
+        const allKeys = Object.keys(DATA.products);
+        const samePetDiffCat = [];
+        const samePetSameCat = [];
+        for (let i = 0; i < allKeys.length; i++) {
+            const p = DATA.products[allKeys[i]];
+            if (p.id !== product.id && p.pet === product.pet) {
+                if (p.cat !== product.cat) {
+                    samePetDiffCat.push(p);
+                } else {
+                    samePetSameCat.push(p);
+                }
+            }
+        }
+        const picks = samePetDiffCat.concat(samePetSameCat).slice(0, 4);
 
         relatedGrid.innerHTML = picks.map(item => `
-            <a href="product.html?id=${encodeURIComponent(item.id)}" class="related-card">
+            <a href="product.html?id=${item.id}" class="related-card">
                 <div class="related-card-visual">
                     <img src="${resolveImg(item.mainImg)}" alt="${escapeHtml(item.title)}" loading="lazy">
                 </div>
@@ -1036,4 +991,4 @@ document.addEventListener('DOMContentLoaded', () => {
             </a>
         `).join('');
     }
-});
+})();

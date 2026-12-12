@@ -14,8 +14,10 @@ js_files = [
     "home/home.js",
     "product/product.js",
     "retail/retail.js",
+    "retail/store.js",
     "event/event.js",
-    "reservation/reservation.js"
+    "reservation/reservation.js",
+    "account/account.js"
 ]
 js_errors = []
 for js in js_files:
@@ -81,8 +83,15 @@ html_files = [
     "index.html",
     "product/product.html",
     "retail/retail.html",
+    "retail/store.html",
     "event/event.html",
-    "reservation/reservation.html"
+    "reservation/reservation.html",
+    "giveback/giveback.html",
+    "account/account.html",
+    "policy/refund.html",
+    "policy/privacy.html",
+    "policy/terms.html",
+    "policy/shipping.html"
 ]
 for hf in html_files:
     with open(hf, "r", encoding="utf-8") as f:

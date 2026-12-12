@@ -1,37 +1,17 @@
 // -- PetSupper Event Details ----------------------------------------------------------------------------------------------------------------------------------
 
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
     'use strict';
 
-    const UI = window.PETSUPPER_UI || {};
-    const escapeHtml = UI.escapeHtml || window.escapeHtml || (str => String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
-    const resolveImg = UI.resolveAssetPath || (p => p ? '../' + p.replace(/^(\.\.\/|\.\/)+/, '') : '');
+    const DATA = window.PETSUPPER_DATA;
+    const UI = window.PETSUPPER_UI;
+    const escapeHtml = UI.escapeHtml;
+    const resolveImg = UI.resolveAssetPath;
 
     // Determine Activity from URL Query (?event=...)
     const urlParams = new URLSearchParams(window.location.search);
     const eventId = urlParams.get('event') || 'puppy-socialization';
-
-    const activity = (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getActivity(eventId)) ||
-                     (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getActivity('puppy-socialization')) || {
-                         id: 'puppy-socialization',
-                         title: 'Puppy Socialization',
-                         eyebrow: 'Sat, Dec 12 · Tsim Sha Tsui',
-                         time: 'Sat, Dec 12, 2026 · 2:00 PM – 4:00 PM',
-                         venueName: 'PetSupper Flagship Studio · Tsim Sha Tsui',
-                         address: '100 Canton Road, Tsim Sha Tsui, Kowloon',
-                         petType: 'Puppies (10–24 Weeks) & Pet Parents',
-                         feeText: 'HK$180 / Puppy (Includes HK$100 Store Voucher)',
-                         img: 'img/activity-puppy.jpg',
-                         slogan: 'Step into perfect fit.',
-                         summary: 'A guided, positive-reinforcement play and harness-fitting session.',
-                         instructor: 'Dr. Chloe Lam',
-                         instructorTitle: 'Certified Canine Behaviorist, CPDT-KA',
-                         instructorBio: '10+ years leading fear-free puppy socialization programs.',
-                         highlights: [],
-                         agenda: [],
-                         prepItems: [],
-                         goodToKnow: []
-                     };
+    const activity = DATA.getActivity(eventId) || DATA.getActivity('puppy-socialization');
 
     // Update Meta Title & Breadcrumb
     document.title = `${activity.title} - PetSupper Workshops`;
@@ -67,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Action Buttons
     const goReserveBtn = document.getElementById('detail-go-reserve-btn');
     const bottomReserveBtn = document.getElementById('detail-bottom-reserve-btn');
-    const reserveUrl = `../reservation/reservation.html?event=${encodeURIComponent(activity.id)}`;
+    const reserveUrl = `../reservation/reservation.html?event=${activity.id}`;
 
     if (goReserveBtn) goReserveBtn.href = reserveUrl;
     if (bottomReserveBtn) bottomReserveBtn.href = reserveUrl;
@@ -140,4 +120,4 @@ document.addEventListener('DOMContentLoaded', () => {
             </li>
         `).join('');
     }
-});
+})();

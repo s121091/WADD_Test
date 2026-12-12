@@ -1,31 +1,18 @@
 // -- PetSupper Reservation Logic ------------------------------------------------------------------------------------------------------------------------------
 
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
     'use strict';
 
-    const UI = window.PETSUPPER_UI || {};
-    const escapeHtml = UI.escapeHtml || window.escapeHtml || (str => String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
-    const resolveImg = UI.resolveAssetPath || (p => p ? '../' + p.replace(/^(\.\.\/|\.\/)+/, '') : '');
-    const showToast = UI.showToast || window.showPetSupperToast || (() => {});
+    const DATA = window.PETSUPPER_DATA;
+    const UI = window.PETSUPPER_UI;
+    const escapeHtml = UI.escapeHtml;
+    const resolveImg = UI.resolveAssetPath;
+    const showToast = UI.showToast;
 
 // -- Activity Data -------------------------------------------------------------------------------------------------------------
     const urlParams = new URLSearchParams(window.location.search);
     const eventId = urlParams.get('event') || 'puppy-socialization';
-
-    const activity = (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getActivity(eventId)) ||
-                     (window.PETSUPPER_DATA && window.PETSUPPER_DATA.getActivity('puppy-socialization')) || {
-                         id: 'puppy-socialization',
-                         title: 'Puppy Socialization',
-                         eventDate: 'Sat, Dec 12, 2026',
-                         venueName: 'PetSupper Flagship Studio · Tsim Sha Tsui',
-                         address: '100 Canton Road, Tsim Sha Tsui, Kowloon',
-                         feeText: 'HK$180 / Puppy (Includes HK$100 Store Voucher)',
-                         price: 180,
-                         spotsLabel: '8 SPOTS LEFT',
-                         img: 'img/activity-puppy.jpg',
-                         prepItems: [],
-                         goodToKnow: []
-                     };
+    const activity = DATA.getActivity(eventId) || DATA.getActivity('puppy-socialization');
 
     // Update Header & Cover
     document.title = `Reserve: ${activity.title} - PetSupper`;
@@ -83,6 +70,26 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {}
     }
 
+    function parseBookingDateTile(dateStr) {
+        if (!dateStr) return { month: 'HK', day: '--' };
+        const clean = String(dateStr).replace(/,/g, ' ').trim();
+        const parts = clean.split(/\s+/);
+        const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        let offset = 0;
+        if (parts.length > 0 && weekdays.indexOf(parts[0].toUpperCase()) !== -1) {
+            offset = 1;
+        }
+        const month = parts[offset] ? parts[offset].slice(0, 3).toUpperCase() : 'HK';
+        const day = parts[offset + 1] ? parts[offset + 1] : '--';
+        return { month, day };
+    }
+
+    function cleanModeLabel(label) {
+        if (!label) return 'Studio Session';
+        if (label === 'Group Masterclass Workshop') return 'Weekend Studio Session';
+        return label;
+    }
+
     function renderUpcomingBookingsSection() {
         const section = document.getElementById('my-bookings');
         const container = document.getElementById('my-bookings-list');
@@ -94,25 +101,42 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        section.style.display = 'block';
-        container.innerHTML = list.map((b, idx) => `
-            <div class="booking-record-card" data-booking-index="${idx}">
-                <div class="booking-record-info">
-                    <strong>${escapeHtml(b.activityTitle || 'PetSupper Appointment')} · ${escapeHtml(b.modeLabel || 'Studio Session')}</strong>
-                    <div class="booking-record-meta">
-                        <div><strong>Date & Time:</strong> ${escapeHtml(b.date)} at ${escapeHtml(b.time)}</div>
-                        <div><strong>Studio Venue:</strong> ${escapeHtml(b.venue)}</div>
-                        <div><strong>Guest:</strong> ${escapeHtml(b.name)} (${escapeHtml(b.phone)}) · <strong>Companion:</strong> ${escapeHtml(b.pet)}</div>
-                        <div><strong>Reference:</strong> <span class="booking-ref-code">${escapeHtml(b.refCode)}</span></div>
-                    </div>
-                </div>
-                <button type="button" class="booking-cancel-btn" data-cancel-idx="${idx}" aria-label="Cancel this appointment">Cancel Booking</button>
-            </div>
-        `).join('');
+        section.style.display = 'flex';
+        const rowsHtml = [];
+        for (let i = 0; i < list.length; i++) {
+            const b = list[i];
+            const tile = parseBookingDateTile(b.date);
+            const title = b.activityTitle || 'PetSupper Studio Session';
+            const modeText = cleanModeLabel(b.modeLabel);
+            const scheduleLine = b.time ? `${b.date} · ${b.time}` : (b.date || '');
+            const contactLine = `${b.name} (${b.phone}) · ${b.pet} · ${modeText} · ${b.refCode}`;
 
-        container.querySelectorAll('.booking-cancel-btn').forEach(btn => {
+            rowsHtml.push(`
+                <article class="booking-row" data-booking-index="${i}">
+                    <div class="booking-date-tile" aria-hidden="true">
+                        <span class="booking-date-month">${escapeHtml(tile.month)}</span>
+                        <span class="booking-date-day tabular-nums">${escapeHtml(tile.day)}</span>
+                    </div>
+                    <div class="booking-body">
+                        <h3 class="booking-title">${escapeHtml(title)}</h3>
+                        <p class="booking-time-line">${escapeHtml(scheduleLine)}</p>
+                        <p class="booking-venue-line">${escapeHtml(b.venue)}</p>
+                        <p class="booking-guest-line">${escapeHtml(contactLine)}</p>
+                    </div>
+                    <div class="booking-actions">
+                        <a href="../account/account.html#bookings" class="hig-text-link">Member Center ›</a>
+                        <button type="button" class="booking-cancel-link" data-cancel-idx="${i}" aria-label="Cancel this appointment">Cancel</button>
+                    </div>
+                </article>
+            `);
+        }
+        container.innerHTML = rowsHtml.join('');
+
+        const cancelBtns = container.querySelectorAll('.booking-cancel-link');
+        for (let i = 0; i < cancelBtns.length; i++) {
+            const btn = cancelBtns[i];
             btn.addEventListener('click', () => {
-                const idx = parseInt(btn.getAttribute('data-cancel-idx'), 10);
+                const idx = Number.parseInt(btn.getAttribute('data-cancel-idx'), 10);
                 const currentList = getStoredBookings();
                 if (currentList[idx]) {
                     const removed = currentList.splice(idx, 1);
@@ -121,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     showToast(`Cancelled reservation ${removed[0].refCode}.`);
                 }
             });
-        });
+        }
     }
 
     let currentMode = 'workshop'; // 'workshop' or 'fitting'
@@ -134,13 +158,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const timeSelect = document.getElementById('reserve-time-select');
     const dateHint = document.getElementById('reserve-date-hint');
 
-    // Workshop event calendar slice
     const WORKSHOP_DAYS = [
-        { id: 'puppy-socialization', dow: 'Sat', num: '12', dateStr: 'Sat, Dec 12, 2026', title: 'Puppy Socialization', shortLabel: 'Puppy' },
-        { id: 'feline-enrichment', dow: 'Sun', num: '13', dateStr: 'Sun, Dec 13, 2026', title: 'Feline Enrichment', shortLabel: 'Feline' },
-        { id: 'exotic-terrarium', dow: 'Sat', num: '19', dateStr: 'Sat, Dec 19, 2026', title: 'Exotic Terrarium', shortLabel: 'Exotic' },
-        { id: 'autumn-portrait', dow: 'Sun', num: '20', dateStr: 'Sun, Dec 20, 2026', title: 'Autumn Portrait', shortLabel: 'Portrait' }
+        { id: 'puppy-socialization', dow: 'Sat', num: '12', dateStr: 'Sat, Dec 12, 2026', title: 'Puppy Social', shortLabel: 'Puppy' },
+        { id: 'feline-enrichment', dow: 'Sun', num: '13', dateStr: 'Sun, Dec 13, 2026', title: 'Cat Social', shortLabel: 'Cat' },
+        { id: 'exotic-terrarium', dow: 'Sat', num: '19', dateStr: 'Sat, Dec 19, 2026', title: 'Exotic Social', shortLabel: 'Exotic' },
+        { id: 'autumn-portrait', dow: 'Sun', num: '20', dateStr: 'Sun, Dec 20, 2026', title: 'Pet Photography', shortLabel: 'Photo' }
     ];
+
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     function getHKNow() {
         const now = new Date();
@@ -153,20 +179,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const days = [];
         for (let i = 0; i < 7; i++) {
             const d = new Date(hk.getTime() + i * 24 * 60 * 60 * 1000);
-            const dow = d.toLocaleDateString('en-US', { weekday: 'short' });
+            const dayOfWeek = d.getDay();
+            const dow = DAY_NAMES[dayOfWeek];
             const num = d.getDate();
-            const dayOfWeek = d.getDay(); // 0=Sun, 6=Sat
             const isWeekend = (dayOfWeek === 0 || dayOfWeek === 6);
-            const dateStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+            const dateStr = `${dow}, ${MONTH_NAMES[d.getMonth()]} ${num}, ${d.getFullYear()}`;
             days.push({ dow, num: String(num), dayOfWeek, isWeekend, dateStr });
         }
         return days;
     }
 
     const WORKSHOP_TIMES = [
-        '11:00 AM – 12:30 PM (Morning Masterclass)',
-        '2:00 PM – 4:00 PM (Main Workshop & Hands-on Lab)',
-        '4:30 PM – 6:00 PM (Quiet Companion Session)'
+        '11:00 AM – 12:30 PM (Morning Session)',
+        '2:00 PM – 4:00 PM (Afternoon Session)',
+        '4:30 PM – 6:00 PM (Late Afternoon Session)'
     ];
 
     const FITTING_TIMES = [
@@ -182,16 +208,15 @@ document.addEventListener('DOMContentLoaded', () => {
         dayCirclesContainer.innerHTML = '';
 
         if (currentMode === 'workshop') {
-            WORKSHOP_DAYS.forEach((d) => {
+            for (let i = 0; i < WORKSHOP_DAYS.length; i++) {
+                const d = WORKSHOP_DAYS[i];
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'day-circle';
-                btn.setAttribute('role', 'radio');
 
                 const isCurrent = (d.id === activity.id);
                 if (isCurrent) {
                     btn.classList.add('is-selected');
-                    btn.setAttribute('aria-checked', 'true');
                     selectedDateStr = d.dateStr;
                     btn.innerHTML = `
                         <span class="day-dow">${d.dow}</span>
@@ -199,7 +224,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="day-event-tag">${d.shortLabel}</span>
                     `;
                 } else {
-                    btn.setAttribute('aria-checked', 'false');
                     btn.title = `${d.title} (${d.dateStr}) — Click to switch workshop`;
                     btn.innerHTML = `
                         <span class="day-dow">${d.dow}</span>
@@ -211,25 +235,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                 }
                 dayCirclesContainer.appendChild(btn);
-            });
+            }
         } else {
-            // Fitting mode: dynamic next 7 days from today HK time
             const fittingDays = getDynamicFittingDays();
             const isSaiKungPopUp = (activity.id === 'autumn-portrait');
-
             let hasAutoSelected = false;
 
-            fittingDays.forEach((d) => {
+            for (let i = 0; i < fittingDays.length; i++) {
+                const d = fittingDays[i];
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'day-circle';
-                btn.setAttribute('role', 'radio');
 
                 if (isSaiKungPopUp && !d.isWeekend) {
-                    // Sai Kung Pop-Up opens Sat & Sun only
                     btn.classList.add('is-disabled');
                     btn.disabled = true;
-                    btn.setAttribute('aria-checked', 'false');
                     btn.title = 'Sai Kung Pop-Up opens Sat & Sun only';
                     btn.innerHTML = `
                         <span class="day-dow">${d.dow}</span>
@@ -238,11 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     if (!hasAutoSelected) {
                         btn.classList.add('is-selected');
-                        btn.setAttribute('aria-checked', 'true');
                         selectedDateStr = d.dateStr;
                         hasAutoSelected = true;
-                    } else {
-                        btn.setAttribute('aria-checked', 'false');
                     }
                     btn.innerHTML = `
                         <span class="day-dow">${d.dow}</span>
@@ -250,19 +267,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     `;
 
                     btn.addEventListener('click', () => {
-                        dayCirclesContainer.querySelectorAll('.day-circle').forEach(b => {
-                            b.classList.remove('is-selected');
-                            b.setAttribute('aria-checked', 'false');
-                        });
+                        const allCircles = dayCirclesContainer.querySelectorAll('.day-circle');
+                        for (let j = 0; j < allCircles.length; j++) {
+                            allCircles[j].classList.remove('is-selected');
+                        }
                         btn.classList.add('is-selected');
-                        btn.setAttribute('aria-checked', 'true');
                         selectedDateStr = d.dateStr;
                         showToast(`Selected Date: ${d.dateStr}`);
                     });
                 }
 
                 dayCirclesContainer.appendChild(btn);
-            });
+            }
         }
     }
 
@@ -274,10 +290,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const eventTimePart = activity.time && activity.time.includes('·')
                 ? activity.time.split('·')[1].trim()
                 : '';
-            slots = eventTimePart
-                ? [`${eventTimePart} (Scheduled Main Session)`, ...WORKSHOP_TIMES.filter(s => !s.startsWith(eventTimePart))]
-                : WORKSHOP_TIMES;
-            defaultIdx = eventTimePart ? 0 : 1;
+            if (eventTimePart) {
+                const filtered = WORKSHOP_TIMES.filter(s => !s.startsWith(eventTimePart));
+                slots = [`${eventTimePart} (Scheduled Main Session)`].concat(filtered);
+                defaultIdx = 0;
+            } else {
+                slots = WORKSHOP_TIMES;
+                defaultIdx = 1;
+            }
         }
         timeSelect.innerHTML = slots.map((s, idx) => `
             <option value="${escapeHtml(s)}" ${idx === defaultIdx ? 'selected' : ''}>${escapeHtml(s)}</option>
@@ -292,12 +312,18 @@ document.addEventListener('DOMContentLoaded', () => {
     function setMode(mode) {
         currentMode = mode;
         if (modeWorkshopBtn) {
-            modeWorkshopBtn.classList.toggle('is-active', mode === 'workshop');
-            modeWorkshopBtn.setAttribute('aria-checked', mode === 'workshop' ? 'true' : 'false');
+            if (mode === 'workshop') {
+                modeWorkshopBtn.classList.add('is-active');
+            } else {
+                modeWorkshopBtn.classList.remove('is-active');
+            }
         }
         if (modeFittingBtn) {
-            modeFittingBtn.classList.toggle('is-active', mode === 'fitting');
-            modeFittingBtn.setAttribute('aria-checked', mode === 'fitting' ? 'true' : 'false');
+            if (mode === 'fitting') {
+                modeFittingBtn.classList.add('is-active');
+            } else {
+                modeFittingBtn.classList.remove('is-active');
+            }
         }
 
         if (dateHint) {
@@ -316,12 +342,8 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTimeSlots();
     }
 
-    modeWorkshopBtn?.addEventListener('click', () => setMode('workshop'));
-    modeFittingBtn?.addEventListener('click', () => setMode('fitting'));
-
-    if (UI.enhanceSegmentedControl) {
-        UI.enhanceSegmentedControl(document.querySelector('.mode-pills-row'));
-    }
+    if (modeWorkshopBtn) modeWorkshopBtn.addEventListener('click', () => setMode('workshop'));
+    if (modeFittingBtn) modeFittingBtn.addEventListener('click', () => setMode('fitting'));
 
     setMode('workshop');
 
@@ -332,10 +354,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const ownerPhoneInput = document.getElementById('owner-phone');
     const phoneErrorEl = document.getElementById('phone-error');
 
-    ownerPhoneInput?.addEventListener('input', () => {
-        ownerPhoneInput.removeAttribute('aria-invalid');
-        if (phoneErrorEl) phoneErrorEl.textContent = '';
-    });
+    if (ownerPhoneInput) {
+        ownerPhoneInput.addEventListener('input', () => {
+            ownerPhoneInput.setAttribute('aria-invalid', 'false');
+            if (phoneErrorEl) phoneErrorEl.textContent = '';
+        });
+    }
 
     if (form) {
         form.addEventListener('submit', (e) => {
@@ -345,32 +369,30 @@ document.addEventListener('DOMContentLoaded', () => {
             const phoneInput = ownerPhoneInput;
             const petInput = document.getElementById('pet-info');
 
-            const rawName = nameInput?.value.trim() || 'Valued Guest';
-            const rawPhone = phoneInput?.value.trim() || '';
-            const rawPet = petInput?.value.trim() || 'Companion';
+            const rawName = (nameInput ? nameInput.value.trim() : '') || 'Valued Guest';
+            const rawPhone = phoneInput ? phoneInput.value.trim() : '';
+            const rawPet = (petInput ? petInput.value.trim() : '') || 'Companion';
 
-            // Phone Validation: at least 8 digits
             const digitsOnly = rawPhone.replace(/\D/g, '');
             if (digitsOnly.length < 8) {
-                phoneInput?.setAttribute('aria-invalid', 'true');
+                if (phoneInput) phoneInput.setAttribute('aria-invalid', 'true');
                 if (phoneErrorEl) {
                     phoneErrorEl.textContent = 'Please enter a valid 8-digit Hong Kong mobile number.';
                 }
                 showToast('Please provide a valid Hong Kong mobile number (at least 8 digits).');
-                phoneInput?.focus();
+                if (phoneInput) phoneInput.focus();
                 return;
             }
 
-            phoneInput?.removeAttribute('aria-invalid');
+            if (phoneInput) phoneInput.setAttribute('aria-invalid', 'false');
             if (phoneErrorEl) phoneErrorEl.textContent = '';
 
             const name = escapeHtml(rawName);
             const phone = escapeHtml(rawPhone);
             const pet = escapeHtml(rawPet);
             const refCode = 'PAW-RES-' + Math.floor(100000 + Math.random() * 900000);
-            const modeLabel = (currentMode === 'workshop') ? 'Group Masterclass Workshop' : '1-on-1 Studio Fitting Session';
+            const modeLabel = (currentMode === 'workshop') ? 'Weekend Studio Session' : '1-on-1 Studio Fitting Session';
 
-            // Hide form and render confirmation ticket
             form.style.display = 'none';
             if (confirmPanel && confirmDetails) {
                 confirmDetails.innerHTML = `
@@ -409,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
 
                 confirmPanel.style.display = 'flex';
-                confirmPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                UI.scrollToElement(confirmPanel);
             }
 
             const newBooking = {
@@ -434,28 +456,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initial render of bookings
     renderUpcomingBookingsSection();
 
     if (window.location.hash === '#my-bookings') {
         const bookingsSec = document.getElementById('my-bookings');
         if (bookingsSec) {
             setTimeout(() => {
-                bookingsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                UI.scrollToElement(bookingsSec);
             }, 100);
         }
     }
 
-    // Confirmation Buttons
-    document.getElementById('reserve-modify-btn')?.addEventListener('click', () => {
-        if (confirmPanel) confirmPanel.style.display = 'none';
-        if (form) {
-            form.style.display = 'flex';
-            form.reset();
-        }
-    });
+    const modifyBtn = document.getElementById('reserve-modify-btn');
+    if (modifyBtn) {
+        modifyBtn.addEventListener('click', () => {
+            if (confirmPanel) confirmPanel.style.display = 'none';
+            if (form) {
+                form.style.display = 'flex';
+                const nameInput = document.getElementById('owner-name');
+                const petInput = document.getElementById('pet-info');
+                if (nameInput) nameInput.value = '';
+                if (ownerPhoneInput) ownerPhoneInput.value = '';
+                if (petInput) petInput.value = '';
+            }
+        });
+    }
 
-    document.getElementById('reserve-back-store-btn')?.addEventListener('click', () => {
-        window.location.href = '../index.html#shop-favorites';
-    });
-});
+    const backStoreBtn = document.getElementById('reserve-back-store-btn');
+    if (backStoreBtn) {
+        backStoreBtn.addEventListener('click', () => {
+            window.location.href = '../index.html#shop-favorites';
+        });
+    }
+})();

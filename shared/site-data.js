@@ -37,11 +37,6 @@
         "img": "img/dog-1-c3.jpg"
       },
       {
-        "hex": "#C67D5A",
-        "name": "Caramel Tan",
-        "img": "img/dog-1-c4.jpg"
-      },
-      {
         "hex": "#2D4A43",
         "name": "Forest Pine",
         "img": "img/dog-1-c5.jpg"
@@ -183,19 +178,9 @@
         "img": "img/dog-4-c5.jpg"
       },
       {
-        "hex": "#C67D5A",
-        "name": "Caramel Tan",
-        "img": "img/dog-4-c6.jpg"
-      },
-      {
         "hex": "#D15668",
         "name": "Berry Rose",
         "img": "img/dog-4-c7.jpg"
-      },
-      {
-        "hex": "#E09F3E",
-        "name": "Honey Amber",
-        "img": "img/dog-4-c8.jpg"
       },
       {
         "hex": "#7A8B7B",
@@ -229,11 +214,6 @@
         "hex": "#6b8e78",
         "name": "Sage Green",
         "img": "img/dog-5-c2.jpg"
-      },
-      {
-        "hex": "#8C5A43",
-        "name": "Saddle Terracotta",
-        "img": "img/dog-5-c3.jpg"
       },
       {
         "hex": "#1B1B1B",
@@ -272,11 +252,6 @@
         "hex": "#4a5568",
         "name": "Slate Blue",
         "img": "img/dog-6-c2.jpg"
-      },
-      {
-        "hex": "#8C5A43",
-        "name": "Saddle Terracotta",
-        "img": "img/dog-6-c3.jpg"
       },
       {
         "hex": "#3A342F",
@@ -368,11 +343,6 @@
         "hex": "#7A8B7B",
         "name": "Sage Green",
         "img": "img/dog-9-c4.jpg"
-      },
-      {
-        "hex": "#D8B26E",
-        "name": "Mustard Gold",
-        "img": "img/dog-9-c5.jpg"
       }
     ]
   },
@@ -393,8 +363,8 @@
         "img": "img/dog-10.jpg"
       },
       {
-        "hex": "#d96b43",
-        "name": "Canyon Clay",
+        "hex": "#8C5A43",
+        "name": "Saddle Terracotta",
         "img": "img/dog-10-c1.jpg"
       },
       {
@@ -403,24 +373,14 @@
         "img": "img/dog-10-c2.jpg"
       },
       {
-        "hex": "#8C5A43",
-        "name": "Saddle Terracotta",
-        "img": "img/dog-10-c3.jpg"
-      },
-      {
         "hex": "#D15668",
         "name": "Berry Rose",
-        "img": "img/dog-10-c4.jpg"
-      },
-      {
-        "hex": "#C9B4D8",
-        "name": "Soft Lilac",
-        "img": "img/dog-10-c5.jpg"
+        "img": "img/dog-10-c3.jpg"
       },
       {
         "hex": "#5B7C99",
         "name": "Slate Blue",
-        "img": "img/dog-10-c6.jpg"
+        "img": "img/dog-10-c4.jpg"
       }
     ]
   },
@@ -499,19 +459,14 @@
         "img": "img/cat-1-c2.jpg"
       },
       {
-        "hex": "#8C5A43",
-        "name": "Saddle Terracotta",
-        "img": "img/cat-1-c3.jpg"
-      },
-      {
         "hex": "#C9B4D8",
         "name": "Soft Lilac",
-        "img": "img/cat-1-c4.jpg"
+        "img": "img/cat-1-c3.jpg"
       },
       {
         "hex": "#1B1B1B",
         "name": "Obsidian Black",
-        "img": "img/cat-1-c5.jpg"
+        "img": "img/cat-1-c4.jpg"
       }
     ]
   },
@@ -678,19 +633,9 @@
         "img": "img/cat-7-c2.jpg"
       },
       {
-        "hex": "#EAE4DC",
-        "name": "Oatmeal Bouclé",
-        "img": "img/cat-7-c3.jpg"
-      },
-      {
         "hex": "#7A8B7B",
         "name": "Sage Green",
-        "img": "img/cat-7-c4.jpg"
-      },
-      {
-        "hex": "#8C5A43",
-        "name": "Saddle Terracotta",
-        "img": "img/cat-7-c5.jpg"
+        "img": "img/cat-7-c3.jpg"
       }
     ],
     "dimensions": [
@@ -965,19 +910,9 @@
         "img": "img/exo-5-c2.jpg"
       },
       {
-        "hex": "#E09F3E",
-        "name": "Honey Amber",
-        "img": "img/exo-5-c3.jpg"
-      },
-      {
-        "hex": "#C9B4D8",
-        "name": "Soft Lilac",
-        "img": "img/exo-5-c4.jpg"
-      },
-      {
         "hex": "#1B1B1B",
         "name": "Obsidian Black",
-        "img": "img/exo-5-c5.jpg"
+        "img": "img/exo-5-c3.jpg"
       }
     ]
   },
@@ -1101,24 +1036,29 @@
         "img": "img/exo-10.jpg"
       },
       {
-        "hex": "#fde6a8",
-        "name": "Buttercup Honey",
+        "hex": "#1B1B1B",
+        "name": "Obsidian Black",
         "img": "img/exo-10-c1.jpg"
       },
       {
-        "hex": "#cbe8d6",
-        "name": "Mint Celadon",
+        "hex": "#8C5A43",
+        "name": "Saddle Terracotta",
         "img": "img/exo-10-c2.jpg"
       },
       {
-        "hex": "#C9B4D8",
-        "name": "Lavender Mist",
+        "hex": "#D15668",
+        "name": "Berry Rose",
         "img": "img/exo-10-c3.jpg"
       },
       {
-        "hex": "#EAE4DC",
-        "name": "Oatmeal Bouclé",
+        "hex": "#C9B4D8",
+        "name": "Soft Lilac",
         "img": "img/exo-10-c4.jpg"
+      },
+      {
+        "hex": "#5B7C99",
+        "name": "Slate Blue",
+        "img": "img/exo-10-c5.jpg"
       }
     ],
     "dimensions": [
@@ -2047,256 +1987,392 @@
     window.PETSUPPER_DATA.activities = {
   "puppy-socialization": {
     "id": "puppy-socialization",
-    "title": "Puppy Socialization",
+    "title": "Puppy Social",
     "eyebrow": "Sat, Dec 12 · Tsim Sha Tsui",
     "eventDate": "Sat, Dec 12, 2026",
     "time": "Sat, Dec 12, 2026 · 2:00 PM – 4:00 PM",
     "venueName": "PetSupper Flagship Studio · Tsim Sha Tsui",
     "address": "100 Canton Road, Tsim Sha Tsui, Kowloon",
     "location": "PetSupper Flagship Studio, 100 Canton Road, Tsim Sha Tsui",
-    "transitNote": "3-minute walk from Tsim Sha Tsui MTR Exit A1. Pet-friendly elevator and stroller parking at Ground Entrance.",
-    "petType": "Puppies (10–24 Weeks) & Pet Parents",
+    "transitNote": "3-minute walk from Tsim Sha Tsui MTR Exit A1. Elevator and stroller parking inside the ground lobby.",
+    "petType": "Puppies (10–24 Weeks) & Owners",
     "price": 180,
     "feeText": "HK$180 / Puppy (Includes HK$100 Store Voucher)",
     "availableSlots": 8,
     "spotsLabel": "8 SPOTS LEFT",
     "badge": "8 SPOTS LEFT",
     "img": "img/activity-puppy.jpg",
-    "slogan": "Step into perfect fit.",
-    "summary": "A guided, positive-reinforcement play and harness-fitting session designed for puppies aged 10–24 weeks to build confidence around new textures, sounds, and friendly canine companions.",
+    "slogan": "Off-leash play and harness fitting for young dogs.",
+    "summary": "A small, relaxed playgroup for puppies aged 10 to 24 weeks. Pups meet other vaccinated dogs at their own pace while we help check harness fit and answer everyday walking questions.",
     "instructor": "Dr. Chloe Lam",
-    "instructorTitle": "Certified Canine Behaviorist, CPDT-KA",
-    "instructorBio": "Over 10 years leading fear-free puppy socialization and ergonomic harness-fitting clinics across Hong Kong veterinary studios.",
-    "prepNote": "Please bring your puppy vaccination record card (at least first DHPPi shot completed), soft training treats, and arrive 10 minutes early.",
+    "instructorTitle": "Canine Trainer, CPDT-KA",
+    "instructorBio": "Has spent ten years running small puppy playgroups and harness fittings for city dogs in Hong Kong.",
+    "prepNote": "Please bring your puppy's vaccination card (at least the first DHPPi shot), soft treats, and arrive 10 minutes early.",
     "prepItems": [
-      "Vaccination record card (at least first DHPPi dose completed)",
-      "High-value bite-sized training treats for immediate positive reinforcement",
-      "Current everyday collar or harness and standard walking leash",
-      "Portable travel water bowl or small blanket with familiar home scent",
-      "Two absorbent pee pads (biodegradable waste bags provided on site)"
+      "Vaccination card showing at least the first DHPPi dose",
+      "Small, soft training treats your dog enjoys",
+      "Your current collar or harness and standard leash",
+      "A small water bowl or familiar cloth from home"
     ],
     "goodToKnow": [
-      "Please arrive 10 minutes prior to session for temperature check and scent acclimation",
-      "Medical-grade veterinary enzyme sanitization conducted before and after every session",
-      "Up to 2 adults per puppy permitted to preserve a calm, comfortable environment",
-      "Complimentary rescheduling or cancellation up to 24 hours prior to event"
+      "Doors open 10 minutes early so puppies can sniff and settle before group play",
+      "Floors and mats are washed with pet-safe clinic cleaner between every session",
+      "Up to 2 people per puppy so the room stays calm and uncrowded",
+      "Free rescheduling or cancellation up to 24 hours before the session"
     ],
     "highlights": [
-      "1-on-1 custom ergonomic harness & collar fitting by PetSupper gear specialists",
-      "Supervised puppy playgroups matched by size and play style",
-      "Urban desensitization toolkit for Hong Kong MTR and promenade walks",
-      "Complimentary Puppy Starter Pack + HK$100 PetSupper retail voucher"
+      "Matched playgroups sorted by size and temperament",
+      "1-on-1 harness size check before you leave",
+      "Practice walking past umbrellas, strollers, and street sounds",
+      "Includes a small puppy starter pack and a HK$100 store voucher"
     ],
     "agenda": [
       {
         "time": "14:00 – 14:20",
-        "title": "Welcome Check-In & Calm Decompression",
-        "desc": "Nurse health check, scent acclimation mat play, and custom harness sizing."
+        "title": "Check-In & Sniff Time",
+        "desc": "Quick vaccination card check, room sniffing, and initial harness sizing."
       },
       {
         "time": "14:20 – 14:55",
-        "title": "Off-Leash Confidence & Body Language Play",
-        "desc": "Small-group matched play sessions supervised by certified trainers."
+        "title": "Small-Group Play",
+        "desc": "Short off-leash rounds in matched pairs, with rest breaks in between."
       },
       {
         "time": "14:55 – 15:30",
-        "title": "Urban Sound & Texture Obstacle Course",
-        "desc": "Gentle exposure to grates, umbrellas, stroller wheels, and ambient traffic audio."
+        "title": "Everyday City Sounds & Surfaces",
+        "desc": "Easy practice walking over grates, umbrellas, and rolling wheels at your pup's pace."
       },
       {
         "time": "15:30 – 16:00",
-        "title": "1-on-1 Harness Fit & Q&A Graduation",
-        "desc": "Ergonomic 3-point harness adjustment and puppy starter kit handover."
+        "title": "Harness Fit Check & Q&A",
+        "desc": "Final strap adjustments on any PetSupper harness and open questions before heading home."
       }
     ]
   },
   "feline-enrichment": {
     "id": "feline-enrichment",
-    "title": "Feline Enrichment",
+    "title": "Cat Social",
     "eyebrow": "Sun, Dec 13 · Causeway Bay",
     "eventDate": "Sun, Dec 13, 2026",
     "time": "Sun, Dec 13, 2026 · 2:00 PM – 4:00 PM",
     "venueName": "PetSupper Feline Lounge · Causeway Bay",
     "address": "18 Paterson Street, Fashion Walk, Causeway Bay",
     "location": "PetSupper Feline Lounge, 18 Paterson Street, Causeway Bay",
-    "transitNote": "2-minute walk from Causeway Bay MTR Exit E. Dedicated quiet feline studio on 2/F.",
-    "petType": "Indoor Cats & Kittens (All Ages) + Pet Parents",
+    "transitNote": "2-minute walk from Causeway Bay MTR Exit E. Quiet dog-free lounge on 2/F.",
+    "petType": "Indoor Cats & Kittens + Owners",
     "price": 220,
-    "feeText": "HK$220 / Cat (Includes Organic Catnip Toy Set)",
+    "feeText": "HK$220 / Cat (Includes Catnip Toy Set)",
     "availableSlots": 5,
     "spotsLabel": "5 SPOTS LEFT",
     "badge": "5 SPOTS LEFT",
     "img": "img/activity-cat.jpg",
-    "slogan": "Thriving in every leap.",
-    "summary": "Discover how vertical territory, scent puzzles, and adventure-harness training transform apartment living into an instinctive paradise for curious indoor cats.",
+    "slogan": "A quiet afternoon for indoor cats to explore and meet.",
+    "summary": "Hosted in our dog-free Causeway Bay lounge with a double-door entry. Cats can step out and explore at their own speed—or stay cozy in their carrier—while owners trade tips on apartment setups, play habits, and harness walking.",
     "instructor": "Marcus Yuen",
-    "instructorTitle": "Feline Behavior & Habitat Designer, IAABC",
-    "instructorBio": "Architectural pet furniture designer and certified feline enrichment consultant specializing in Hong Kong apartment layouts.",
-    "prepNote": "Cats must arrive in a secure, covered hard or soft-sided carrier. Pheromone-sprayed quiet zones are prepared at every table.",
+    "instructorTitle": "Feline Behavior Specialist",
+    "instructorBio": "Designs apartment cat furniture and helps Hong Kong cat owners sort out indoor boredom and multi-cat routines.",
+    "prepNote": "Cats must arrive in a covered, secure carrier. Quiet corners and towels are ready at every seat.",
     "prepItems": [
-      "Enclosed, well-ventilated cat travel carrier or hard-shell crate (mandatory)",
-      "Familiar scent towel to drape over carrier during transit",
-      "High-reward lickable cat treats (Churu) or freeze-dried meat bits",
-      "Smartphone photo of your living room or window setup for architectural space planning",
-      "FVRCP vaccination record card if attending with your cat"
+      "Enclosed, sturdy travel carrier or hard crate (required)",
+      "A familiar blanket or towel to cover the carrier on the way over",
+      "Lickable paste treats or freeze-dried snacks for comfort",
+      "Vaccination card (FVRCP) if you are bringing your cat"
     ],
     "goodToKnow": [
-      "100% canine-free quiet zone: no dogs allowed and strictly zero flash photography",
-      "Continuous Feliway calming pheromone diffusion with individual sanctuary pods",
-      "Double-door safety airlock system: outer door remains bolted before opening carriers",
-      "Solo guardians welcome: owners may attend without cats and take home custom fitting kits"
+      "No dogs allowed on 2/F and no flash photography inside the lounge",
+      "Double-door entry stays closed before any carrier is opened",
+      "Shy cats are welcome to stay inside their carrier or cubby the whole time",
+      "Owners without a cat can still join for harness sizing and apartment layout advice"
     ],
     "highlights": [
-      "Custom apartment vertical-space blueprint tailored to your home layout",
-      "Hands-on escape-proof cat harness fitting and indoor clicker training",
-      "Interactive prey-sequence play techniques to prevent night zoomies",
-      "Take-home Organic Catnip Mouse Trio + HK$100 PetSupper voucher"
+      "Calm, low-voice lounge with climbing shelves and private hiding spots",
+      "Try out escape-proof mesh cat harnesses without rushing",
+      "Swap practical ideas for window perches and evening play routines",
+      "Includes a catnip toy set and a HK$100 store voucher"
     ],
     "agenda": [
       {
         "time": "14:00 – 14:20",
-        "title": "Pheromone Acclimation & Carrier Comfort",
-        "desc": "Feliway-diffused private pods and stress-free carrier exit techniques."
+        "title": "Quiet Arrival & Settling In",
+        "desc": "Carrier check-in into private corner booths so cats can adjust before exploring."
       },
       {
         "time": "14:20 – 15:00",
-        "title": "Vertical Territory & Climbing Wall Design",
-        "desc": "Hands-on testing of birch cat trees, window hammocks, and sisal angles."
+        "title": "Free Exploration & Gentle Socializing",
+        "desc": "Cats roam the oak shelves and floor cushions at their own pace while owners chat."
       },
       {
         "time": "15:00 – 15:35",
-        "title": "Escape-Proof Harness & Clicker Workshop",
-        "desc": "Step-by-step desensitization to figure-hug mesh harnesses and bungee leads."
+        "title": "Harness Fitting & Home Setup Chat",
+        "desc": "Try figure-hug harnesses and ask practical questions about vertical shelving."
       },
       {
         "time": "15:35 – 16:00",
-        "title": "Foraging Puzzle Bar & Hydration Tasting",
-        "desc": "Ceramic fountain trials and custom organic catnip blending."
+        "title": "Treat Bar & Q&A",
+        "desc": "Test water fountains, ceramic bowls, and pick out a catnip toy to take home."
       }
     ]
   },
   "exotic-terrarium": {
     "id": "exotic-terrarium",
-    "title": "Exotic Terrarium",
+    "title": "Exotic Social",
     "eyebrow": "Sat, Dec 19 · Mong Kok",
     "eventDate": "Sat, Dec 19, 2026",
     "time": "Sat, Dec 19, 2026 · 2:00 PM – 4:30 PM",
     "venueName": "PetSupper Exotic Studio · Mong Kok",
     "address": "8 Argyle Street, Langham Place Studio, Mong Kok",
     "location": "PetSupper Exotic Studio, 8 Argyle Street, Mong Kok",
-    "transitNote": "Direct access via Mong Kok MTR Exit C3. Climate-controlled 26°C reptile & small-pet studio.",
-    "petType": "Reptiles, Amphibians, Hamsters & Small Exotic Companions",
-    "price": 280,
-    "feeText": "HK$280 / Participant (Includes Bioactive Starter Kit)",
+    "transitNote": "Connected to Mong Kok MTR Exit C3. Warm, draft-free studio kept around 25°C on L5.",
+    "petType": "Rabbits, Guinea Pigs, Reptiles & Small Pets",
+    "price": 200,
+    "feeText": "HK$200 / Guest (Includes HK$100 Store Voucher)",
     "availableSlots": 10,
     "spotsLabel": "10 SPOTS LEFT",
     "badge": "10 SPOTS LEFT",
     "img": "img/activity-terrarium.jpg",
-    "slogan": "A wild world, in balance.",
-    "summary": "A hands-on masterclass in building self-sustaining bioactive glass terrariums and natural wooden habitats with accurate UVB, thermal gradients, and microclimates.",
+    "slogan": "A friendly meetup for rabbit, guinea pig, and reptile owners.",
+    "summary": "Bring your small pet or drop by to chat with fellow exotic keepers at our Mong Kok studio. We set up separated floor pens for rabbits and guinea pigs, plus a warm table area to share diet, housing, and daily care tips with our vet.",
     "instructor": "Dr. Kelvin Tse",
-    "instructorTitle": "Exotic Companion Vet & Bioactive Specialist",
-    "instructorBio": "Exotic animal clinician and herpetology habitat curator with 12 years of experience in reptile, amphibian, and small mammal husbandry.",
-    "prepNote": "All botanical substrates, slate caves, cork bark, and drainage layers are provided on-site. You may bring enclosure photos for diagnostics.",
+    "instructorTitle": "Exotic Animal Vet",
+    "instructorBio": "Works with rabbits, guinea pigs, tortoises, lizards, and small rodents at an exotic clinic in Kowloon.",
+    "prepNote": "Please bring pets in an escape-proof carrier. Different species stay in separate, supervised areas at all times.",
     "prepItems": [
-      "Current tank or cage dimensions (length, width, height) and lamp wattage records",
-      "Photographs of current enclosure setup and hygrometer/thermometer readings",
-      "Questions regarding heating cycles, seasonal shedding, or humidity retention",
-      "Comfortable workshop attire suitable for handling natural moss, slate, and substrate"
+      "Secure travel carrier or ventilated box lined with a grippy towel",
+      "A small portion of your pet's familiar greens, hay, or favorite treats",
+      "Phone photos of your home cage or tank if you want quick feedback",
+      "Any questions about humidity, lighting, shedding, or seasonal diet"
     ],
     "goodToKnow": [
-      "All botanical substrates, drainage layers, slate caves, and cork bark provided on site",
-      "Live companion animals optional: workshop focuses on terrarium construction and diagnostics",
-      "Class size capped at 10 participants for personalized veterinary guidance",
-      "Includes HK$120 studio voucher redeemable toward any PetSupper Terrarium or Hutch"
+      "Rabbits, guinea pigs, and reptiles stay in separate supervised pens and table zones",
+      "You are welcome to come without a pet just to meet other keepers and ask questions",
+      "Capped at 10 guests so everyone gets time to talk with Dr. Tse",
+      "Includes a HK$100 store voucher toward any habitat, fleece sack, or accessory"
     ],
     "highlights": [
-      "Build and take home your own mini bioactive moss & slate habitat kit",
-      "Scientific UVB & ceramic heating calibration guide for Hong Kong seasons",
-      "Safe wood, substrate, and enrichment selection for hamsters, rabbits & reptiles",
-      "Includes HK$120 credit toward any PetSupper Terrarium or Hutch"
+      "Separated play pens for rabbits and guinea pigs on washable cotton mats",
+      "Warm tabletop meetup for bearded dragons, tortoises, and hand-tame geckos",
+      "Casual Q&A with an exotic vet on Hong Kong humidity and winter heating",
+      "Includes a HK$100 PetSupper store voucher"
     ],
     "agenda": [
       {
-        "time": "14:00 – 14:30",
-        "title": "Microclimate & Thermal Gradient Fundamentals",
-        "desc": "Mastering UVB spectrums, basking slate temperatures, and humidity zones."
+        "time": "14:00 – 14:20",
+        "title": "Arrival & Quick Vet Check",
+        "desc": "Welcoming guests, settling carriers in quiet spots, and a quick look-over by Dr. Tse."
       },
       {
-        "time": "14:30 – 15:15",
-        "title": "Bioactive Substrate & Drainage Layering",
-        "desc": "Building LECA drainage, charcoal filtration, moss, and springtail ecosystems."
+        "time": "14:20 – 15:10",
+        "title": "Separated Pen Time & Table Hangout",
+        "desc": "Supervised floor pen time for small mammals and calm table sharing for reptile keepers."
       },
       {
-        "time": "15:15 – 16:00",
-        "title": "Hardscape Sculpting: Driftwood & Slate Caves",
-        "desc": "Designing secure shedding hides for geckos, beardies, tortoises, and small mammals."
+        "time": "15:10 – 15:55",
+        "title": "Enclosure, Diet & Seasonal Care Q&A",
+        "desc": "Open group chat looking through members' home setups, lighting, and hay or feeder choices."
       },
       {
-        "time": "16:00 – 16:30",
-        "title": "Enclosure Audit & Husbandry Q&A",
-        "desc": "1-on-1 review of your home setup with Dr. Kelvin Tse."
+        "time": "15:55 – 16:30",
+        "title": "Open Chat & Studio Browse",
+        "desc": "Try soft harnesses, fleece snuggle sacks, and ask 1-on-1 questions before packing up."
       }
     ]
   },
   "autumn-portrait": {
     "id": "autumn-portrait",
-    "title": "Autumn Portrait",
+    "title": "Pet Photography",
     "eyebrow": "Sun, Dec 20 · Sai Kung",
     "eventDate": "Sun, Dec 20, 2026",
     "time": "Sun, Dec 20, 2026 · 11:00 AM – 5:30 PM",
     "venueName": "PetSupper Waterfront Lawn · Sai Kung",
     "address": "Sai Kung Waterfront Park Lawn, Wai Man Road, Sai Kung",
     "location": "PetSupper Waterfront Lawn Pop-Up, Wai Man Road, Sai Kung",
-    "transitNote": "5-minute walk from Sai Kung Pier Public Minibus Terminus. Shaded pet rest tents and water station on site.",
-    "petType": "All Dogs, Cats & Exotic Pets Welcome",
+    "transitNote": "5-minute walk from Sai Kung Pier minibus stop. Shaded tents and cold water bowls on the lawn.",
+    "petType": "All Dogs, Cats & Small Pets",
     "price": 150,
-    "feeText": "HK$150 / Family (100% Donated to HK Local Shelters)",
+    "feeText": "HK$150 / Family (100% Donated to HK Rescues)",
     "availableSlots": 24,
     "spotsLabel": "24 SLOTS AVAILABLE",
     "badge": "CHARITY EVENT",
     "img": "img/activity-autumn.jpg",
-    "slogan": "Memories to take home.",
-    "summary": "Celebrate the golden autumn breeze in Sai Kung with professional pet portrait photography, seasonal knitwear styling, and our annual Give Back shelter adoption drive.",
+    "slogan": "Relaxed outdoor portraits by the Sai Kung waterfront.",
+    "summary": "Bring your dog, cat, or small pet down to the Sai Kung lawn for a 20-minute outdoor photo shoot. No stiff studio poses—just natural light by the pier, with 100% of the booking fee donated to local Hong Kong animal rescues.",
     "instructor": "Sonia Kwok",
-    "instructorTitle": "Editorial Pet Photographer",
-    "instructorBio": "Award-winning pet portrait artist capturing candid outdoor moments for dogs, cats, and small companions across Hong Kong.",
-    "prepNote": "Reservation includes a 20-minute dedicated golden-hour mini shoot, 3 retouched high-res digital portraits, and 1 framed fine-art print.",
+    "instructorTitle": "Pet Photographer",
+    "instructorBio": "Spends most weekends photographing adopted dogs and neighborhood pets outdoors across Hong Kong.",
+    "prepNote": "Each booking includes a 20-minute outdoor shoot, 3 edited high-resolution photos sent within a week, and 1 printed photo.",
     "prepItems": [
-      "Favorite pet squeaker or high-value treat to engage eye contact during shooting",
-      "Grooming brush or wet wipes for quick touch-ups prior to your photo slot",
-      "Secure leash or harness (retractable leashes discouraged on open lawns)",
-      "Seasonal accessories if desired (complimentary PetSupper knit styling provided)"
+      "Your pet's favorite ball, squeaker, or high-value treats to catch their attention",
+      "A quick brush or damp cloth for wiping paws before your slot",
+      "Standard leash or secure carrier for photos near the open grass",
+      "Any bandana or sweater you want in the photos (or borrow one of ours)"
     ],
     "goodToKnow": [
-      "Reservation includes a 20-minute golden-hour mini shoot and 3 retouched digital files",
-      "100% of registration fees donated directly to registered Hong Kong animal rescue shelters",
-      "Multi-pet families welcome: up to 3 pets per family slot at no additional charge",
-      "In the event of inclement weather, shoot shifts to PetSupper Flagship indoor studio"
+      "Includes a 20-minute slot, 3 edited digital files, and one 5x7 print",
+      "100% of your HK$150 fee goes directly to Hong Kong rescue partners",
+      "Up to 3 pets per family slot at no extra cost",
+      "If it rains, shoots move indoors to our Tsim Sha Tsui studio on Canton Road"
     ],
     "highlights": [
-      "20-minute outdoor portrait session by award-winning editorial pet photographer Sonia Kwok",
-      "Includes 3 high-resolution retouched digital portraits and 1 framed fine-art print",
-      "Complimentary autumn styling with PetSupper cashmere knitwear and brass hardware",
-      "100% of entry fees donated to Hong Kong local rescue shelters"
+      "20-minute relaxed outdoor session with photographer Sonia Kwok",
+      "Three edited high-res digital photos plus one printed keepsake",
+      "Optional sweater and bandana loan table on the lawn",
+      "Every dollar of the booking fee goes to local Hong Kong shelters"
     ],
     "agenda": [
       {
         "time": "11:00 – 13:00",
-        "title": "Morning Golden Lawn Portraits & Styling",
-        "desc": "Complimentary styling with PetSupper autumn knit sweaters and vegan leather collars."
+        "title": "Morning Lawn Shoots",
+        "desc": "Gentle morning light on the grass—good for shy dogs, cats in carriers, and puppies."
       },
       {
         "time": "13:00 – 15:00",
-        "title": "Shelter Give Back Meet & Greet",
-        "desc": "Meet local Hong Kong rescue volunteers and learn about foster-to-adopt programs."
+        "title": "Local Rescue Meet-and-Greet",
+        "desc": "Chat with Sai Kung rescue volunteers, meet adoptable dogs, or drop off pre-loved gear."
       },
       {
         "time": "15:00 – 17:30",
-        "title": "Sunset Promenade Portrait Sessions",
-        "desc": "Warm natural-light coastal portraits with fine-art print ordering."
+        "title": "Late Afternoon Waterfront Shoots",
+        "desc": "Warm harbor light along the wooden boardwalk and pier before sunset."
       }
     ]
+  }
+};
+
+// -- Studio Locations Data ------------------------------------------------------------------------------------------------------------------------------------
+window.PETSUPPER_DATA.stores = {
+  "tst": {
+    "id": "tst",
+    "shortName": "PetSupper Tsim Sha Tsui",
+    "fullName": "PetSupper Flagship Studio · Tsim Sha Tsui",
+    "districtLabel": "Kowloon · Flagship Studio",
+    "addressLines": [
+      "Flagship Studio",
+      "100 Canton Road",
+      "Tsim Sha Tsui, Kowloon"
+    ],
+    "fullAddress": "100 Canton Road, Tsim Sha Tsui, Kowloon, Hong Kong",
+    "phoneDisplay": "2812 8820",
+    "phoneHref": "tel:+85228128820",
+    "transit": "3-minute walk from Tsim Sha Tsui MTR Exit A1. Dedicated elevator access at Ground Entrance.",
+    "mapQuery": "100+Canton+Road+Tsim+Sha+Tsui+Hong+Kong",
+    "coords": { "lat": 22.2974, "lng": 114.1688 },
+    "heroImg": "img/store-tst-exterior.jpg",
+    "heroAlt": "PetSupper Tsim Sha Tsui storefront on Canton Road",
+    "gallery": [
+      { "img": "img/store-tst-exterior.jpg", "caption": "Canton Road Flagship · Storefront" },
+      { "img": "img/store-tst-interior.jpg", "caption": "Canton Road Flagship · Interior" }
+    ],
+    "hours": {
+      "openMinutes": 600,
+      "closeMinutes": 1260,
+      "daysOpen": [0, 1, 2, 3, 4, 5, 6],
+      "open24": "10:00",
+      "close24": "21:00",
+      "range24": "10:00 – 21:00"
+    },
+    "primaryActivityId": "puppy-socialization",
+    "helpPrimary": "Drop in for complimentary 1-on-1 harness fitting, 15-minute sidewalk trials, and 2-hour same-day order pickup across our full dog, cat, and travel collection.",
+    "helpSecondary": "Bring outgrown harnesses, leashes, or beds from any brand to our Canton Road counter for refurbishment and receive HK$50 toward your next kit."
+  },
+  "cwb": {
+    "id": "cwb",
+    "shortName": "PetSupper Causeway Bay",
+    "fullName": "PetSupper Feline Lounge · Causeway Bay",
+    "districtLabel": "Hong Kong Island · Feline Lounge",
+    "addressLines": [
+      "Fashion Walk 2/F",
+      "18 Paterson Street",
+      "Causeway Bay, Hong Kong"
+    ],
+    "fullAddress": "18 Paterson Street, Fashion Walk 2/F, Causeway Bay, Hong Kong",
+    "phoneDisplay": "2812 8821",
+    "phoneHref": "tel:+85228128821",
+    "transit": "2-minute walk from Causeway Bay MTR Exit E. Low-sensory feline waiting lounge.",
+    "mapQuery": "18+Paterson+Street+Causeway+Bay+Hong+Kong",
+    "coords": { "lat": 22.2804, "lng": 114.1856 },
+    "heroImg": "img/store-cwb-exterior.jpg",
+    "heroAlt": "PetSupper Causeway Bay storefront at Fashion Walk 2/F",
+    "gallery": [
+      { "img": "img/store-cwb-exterior.jpg", "caption": "Fashion Walk 2/F · Causeway Bay" }
+    ],
+    "hours": {
+      "openMinutes": 660,
+      "closeMinutes": 1290,
+      "daysOpen": [0, 1, 2, 3, 4, 5, 6],
+      "open24": "11:00",
+      "close24": "21:30",
+      "range24": "11:00 – 21:30"
+    },
+    "primaryActivityId": "feline-enrichment",
+    "helpPrimary": "A calm, dog-free space built for indoor cats and harness fittings, with quiet fitting corners, weight checks, and 2-hour pickup on Hong Kong Island.",
+    "helpSecondary": "Drop off retired carriers, harnesses, or bedding at Fashion Walk 2/F to support Hong Kong foster shelters and earn HK$50 in studio credit."
+  },
+  "mk": {
+    "id": "mk",
+    "shortName": "PetSupper Mong Kok",
+    "fullName": "PetSupper Exotic & Habitat Studio · Mong Kok",
+    "districtLabel": "Kowloon · Exotic Habitat Lab",
+    "addressLines": [
+      "Langham Place L5",
+      "8 Argyle Street",
+      "Mong Kok, Kowloon"
+    ],
+    "fullAddress": "8 Argyle Street, Langham Place L5, Mong Kok, Kowloon, Hong Kong",
+    "phoneDisplay": "2812 8822",
+    "phoneHref": "tel:+85228128822",
+    "transit": "Direct covered link from Mong Kok MTR Exit C3. Climate-controlled studio on L5.",
+    "mapQuery": "8+Argyle+Street+Langham+Place+Mong+Kok+Hong+Kong",
+    "coords": { "lat": 22.3182, "lng": 114.1685 },
+    "heroImg": "img/store-mk-exterior.jpg",
+    "heroAlt": "PetSupper Mong Kok storefront at Langham Place L5",
+    "gallery": [
+      { "img": "img/store-mk-exterior.jpg", "caption": "Langham Place L5 · Mong Kok" }
+    ],
+    "hours": {
+      "openMinutes": 660,
+      "closeMinutes": 1230,
+      "daysOpen": [0, 1, 2, 3, 4, 5, 6],
+      "open24": "11:00",
+      "close24": "20:30",
+      "range24": "11:00 – 20:30"
+    },
+    "primaryActivityId": "exotic-terrarium",
+    "helpPrimary": "Browse glass terrariums, UVB lighting, and small-mammal habitats, join our weekend Exotic Socials, or swing by Langham Place L5 for 2-hour pickup.",
+    "helpSecondary": "Trade in retired leashes, collars, or small-pet carriers at Langham Place L5 for shelter refurbishment and receive a HK$50 credit toward your next purchase."
+  },
+  "saikung": {
+    "id": "saikung",
+    "shortName": "PetSupper Sai Kung",
+    "fullName": "PetSupper Waterfront Lawn Pop-Up · Sai Kung",
+    "districtLabel": "New Territories · Waterfront Lawn",
+    "addressLines": [
+      "Sai Kung Waterfront Park Lawn",
+      "Wai Man Road",
+      "Sai Kung, New Territories"
+    ],
+    "fullAddress": "Sai Kung Waterfront Park Lawn, Wai Man Road, Sai Kung, Hong Kong",
+    "phoneDisplay": "2812 8823",
+    "phoneHref": "tel:+85228128823",
+    "transit": "5-minute walk from Sai Kung Pier Minibus Terminus. Shaded rest tents and hydration stations.",
+    "mapQuery": "Wai+Man+Road+Sai+Kung+Hong+Kong",
+    "coords": { "lat": 22.3818, "lng": 114.2736 },
+    "heroImg": "img/store-saikung-exterior.jpg",
+    "heroAlt": "PetSupper Sai Kung waterfront pavilion on Wai Man Road",
+    "gallery": [
+      { "img": "img/store-saikung-exterior.jpg", "caption": "Sai Kung Waterfront · Storefront" },
+      { "img": "img/store-saikung-interior.jpg", "caption": "Waterfront Lounge · Interior" }
+    ],
+    "hours": {
+      "openMinutes": 630,
+      "closeMinutes": 1110,
+      "daysOpen": [0, 6],
+      "open24": "10:30",
+      "close24": "18:30",
+      "range24": "10:30 – 18:30"
+    },
+    "primaryActivityId": "autumn-portrait",
+    "helpPrimary": "Open weekends and public holidays by the pier for outdoor harness trials, shaded water stops, and weekend pet photography sessions.",
+    "helpSecondary": "Weekend shelter meet-and-greets and pre-loved gear drop-offs directly benefit Hong Kong rescue partners, including Kirsten's Zoo in Sai Kung."
   }
 };
 
@@ -2320,6 +2396,11 @@
         return window.PETSUPPER_DATA.activities[id] || null;
     };
 
+    window.PETSUPPER_DATA.getStore = function (id) {
+        const key = id === 'sk' ? 'saikung' : id;
+        return window.PETSUPPER_DATA.stores[key] || null;
+    };
+
     window.PETSUPPER_DATA.formatPrice = function (amount) {
         const val = Math.round(Number(amount) || 0);
         return `HK$${val.toLocaleString('en-US')}`;
@@ -2336,6 +2417,9 @@
             window.location.pathname.includes('/retail/') ||
             window.location.pathname.includes('/event/') ||
             window.location.pathname.includes('/reservation/') ||
+            window.location.pathname.includes('/policy/') ||
+            window.location.pathname.includes('/giveback/') ||
+            window.location.pathname.includes('/account/') ||
             document.querySelector('link[href*="../universalStyle.css"]') !== null
         );
         return isSubdir ? '../' + cleanPath : './' + cleanPath;
@@ -2347,9 +2431,11 @@
         const countBases = [248, 184, 312, 96, 68, 142, 218, 79, 134, 280, 52, 165];
         const pctTable = [97, 96, 99, 94, 98, 95, 98, 93, 96, 97, 95, 96];
 
-        Object.keys(window.PETSUPPER_DATA.products).forEach((id, idx) => {
+        const productIds = Object.keys(window.PETSUPPER_DATA.products);
+        for (let idx = 0; idx < productIds.length; idx++) {
+            const id = productIds[idx];
             const p = window.PETSUPPER_DATA.products[id];
-            if (!p) return;
+            if (!p) continue;
             let hash = 0;
             for (let i = 0; i < id.length; i++) hash = ((hash << 5) - hash) + id.charCodeAt(i);
             const absHash = Math.abs(hash);
@@ -2357,7 +2443,7 @@
             p.rating = ratingTable[(idx + absHash) % ratingTable.length];
             p.reviewCount = (countBases[(idx + absHash) % countBases.length] + (absHash % 27)) % 323 + 18;
             p.recommendPct = pctTable[(idx + absHash) % pctTable.length];
-        });
+        }
     })();
 
 })();

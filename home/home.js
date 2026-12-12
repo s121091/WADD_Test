@@ -1,15 +1,29 @@
 // -- PetSupper Home Logic -------------------------------------------------------------------------------------------------------------------------------------
 
-document.addEventListener('DOMContentLoaded', () => {
+(function () {
     'use strict';
 
     const DATA = window.PETSUPPER_DATA;
     const CART = window.PETSUPPER_CART;
-    const escapeHtml = window.escapeHtml || (str => String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+    const UI = window.PETSUPPER_UI;
+    const escapeHtml = UI.escapeHtml;
 
-    if (!DATA || !DATA.products) {
-        console.error('PetSupper: site-data.js not loaded prior to home.js');
-        return;
+    function findParentByClass(el, cls) {
+        let node = el;
+        while (node && node !== document) {
+            if (node.classList && node.classList.contains(cls)) return node;
+            node = node.parentNode;
+        }
+        return null;
+    }
+
+    function isButtonOrLink(el) {
+        let node = el;
+        while (node && node !== document) {
+            if (node.tagName === 'BUTTON' || node.tagName === 'A') return true;
+            node = node.parentNode;
+        }
+        return false;
     }
 
 // -- Wishlist State --------------------------------------------------------------------------
@@ -22,7 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function saveFavorites() {
         try {
-            localStorage.setItem('petsupper_favorites', JSON.stringify(Array.from(favorites)));
+            const list = [];
+            for (const item of favorites) {
+                list.push(item);
+            }
+            localStorage.setItem('petsupper_favorites', JSON.stringify(list));
         } catch (e) {}
     }
 
@@ -30,25 +48,29 @@ document.addEventListener('DOMContentLoaded', () => {
         if (favorites.has(productId)) {
             favorites.delete(productId);
             if (btnEl) btnEl.classList.remove('is-favorited');
-            window.showPetSupperToast(`Removed from wishlist: ${productTitle}`);
+            UI.showToast(`Removed from wishlist: ${productTitle}`);
         } else {
             favorites.add(productId);
             if (btnEl) btnEl.classList.add('is-favorited');
-            window.showPetSupperToast(`Saved to wishlist: ${productTitle}`);
+            UI.showToast(`Saved to wishlist: ${productTitle}`);
         }
         saveFavorites();
         syncFavoriteButtons();
     }
 
     function syncFavoriteButtons() {
-        document.querySelectorAll('.flowProductFavoriteBtn').forEach(btn => {
+        const favBtns = document.querySelectorAll('.flowProductFavoriteBtn');
+        for (let i = 0; i < favBtns.length; i++) {
+            const btn = favBtns[i];
             const pid = btn.getAttribute('data-id');
             if (pid) {
-                const isFav = favorites.has(pid);
-                btn.classList.toggle('is-favorited', isFav);
-                btn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+                if (favorites.has(pid)) {
+                    btn.classList.add('is-favorited');
+                } else {
+                    btn.classList.remove('is-favorited');
+                }
             }
-        });
+        }
     }
 
 // -- Product Grid ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -62,30 +84,34 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeCompanionFilter = 'all'; // 'all' | 'dog' | 'cat' | 'exotic'
 
     function updateCompanionVisibility() {
-        ['dog', 'cat', 'exotic'].forEach(pet => {
+        const pets = ['dog', 'cat', 'exotic'];
+        for (let i = 0; i < pets.length; i++) {
+            const pet = pets[i];
             const sec = document.querySelector(`.specificFlowProductContainer[data-pet-section="${pet}"]`);
-            if (!sec) return;
+            if (!sec) continue;
             const visible = activeCompanionFilter === 'all' || activeCompanionFilter === pet;
             sec.style.display = visible ? 'block' : 'none';
-        });
+        }
     }
 
     function renderProducts() {
         const pets = ['dog', 'cat', 'exotic'];
+        const productKeys = Object.keys(DATA.products);
 
-        pets.forEach(pet => {
+        for (let pIdx = 0; pIdx < pets.length; pIdx++) {
+            const pet = pets[pIdx];
             const gridEl = document.getElementById(`grid-${pet}`);
             const viewAllBtn = document.querySelector(`.flowProductViewAllBtn[data-section="${pet}"]`);
-            if (!gridEl) return;
+            if (!gridEl) continue;
 
-            let items = Object.values(DATA.products).filter(p => p.pet === pet);
-
-            // Apply category filter if active
-            if (activeCategoryFilter) {
-                items = items.filter(p => p.cat === activeCategoryFilter);
+            const items = [];
+            for (let k = 0; k < productKeys.length; k++) {
+                const item = DATA.products[productKeys[k]];
+                if (item.pet === pet && (!activeCategoryFilter || item.cat === activeCategoryFilter)) {
+                    items.push(item);
+                }
             }
 
-            // Determine display slice
             const isExpanded = sectionExpanded[pet] || activeCategoryFilter !== null;
             const displayItems = isExpanded ? items : items.slice(0, 4);
 
@@ -96,17 +122,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     const resolvedSwImg = DATA.resolveAssetPath(sw.img);
                     let bgStyle = `background-color: ${sw.hex};`;
                     if (sw.hex === 'split') {
-                        bgStyle = 'background: linear-gradient(135deg, #E09F3E 50%, #5B7C99 50%);';
+                        bgStyle = 'background-image: linear-gradient(135deg, #E09F3E 50%, #5B7C99 50%);';
                     }
                     return `
                         <button type="button" 
                                 class="flowProductSwatch ${sIdx === 0 ? 'flowProductIsActive' : ''}" 
                                 style="${bgStyle}" 
                                 title="${escapeHtml(sw.name)}"
+                                data-swatch-index="${sIdx}"
                                 data-img="${escapeHtml(resolvedSwImg)}"
                                 data-color-name="${escapeHtml(sw.name)}"
-                                aria-label="Color ${escapeHtml(sw.name)}"
-                                aria-pressed="${sIdx === 0 ? 'true' : 'false'}"></button>
+                                aria-label="Color ${escapeHtml(sw.name)}"></button>
                     `;
                 }).join('');
 
@@ -115,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="flowProductVisualWrapper">
                             <div class="flowProductImgFrame">
                                 ${p.badge ? `<span class="flowProductBadge">${escapeHtml(p.badge)}</span>` : ''}
-                                <button type="button" class="flowProductFavoriteBtn ${isFav ? 'is-favorited' : ''}" data-id="${p.id}" data-title="${escapeHtml(p.title)}" aria-label="Save ${escapeHtml(p.title)} to wishlist" aria-pressed="${isFav ? 'true' : 'false'}">
+                                <button type="button" class="flowProductFavoriteBtn ${isFav ? 'is-favorited' : ''}" data-id="${p.id}" data-title="${escapeHtml(p.title)}" aria-label="Save ${escapeHtml(p.title)} to wishlist">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                                         <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
                                     </svg>
@@ -139,38 +165,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }).join('');
 
-            // Update View All button text & visibility
             if (viewAllBtn) {
                 if (activeCategoryFilter !== null) {
                     viewAllBtn.style.display = 'none';
                 } else {
                     viewAllBtn.style.display = 'inline-flex';
                     viewAllBtn.textContent = sectionExpanded[pet] ? 'Show fewer' : 'View all 12 ›';
-                    viewAllBtn.setAttribute('aria-expanded', sectionExpanded[pet] ? 'true' : 'false');
                 }
             }
-        });
+        }
 
         updateCompanionVisibility();
         bindProductGridEvents();
     }
 
     function bindProductGridEvents() {
-        // Swatch click: Pure image swap without CSS filters
-        document.querySelectorAll('.flowProductSwatch').forEach(swatchBtn => {
-            swatchBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const card = swatchBtn.closest('.flowProductCard');
+        const swatchBtns = document.querySelectorAll('.flowProductSwatch');
+        for (let i = 0; i < swatchBtns.length; i++) {
+            const swatchBtn = swatchBtns[i];
+            swatchBtn.addEventListener('click', () => {
+                const card = findParentByClass(swatchBtn, 'flowProductCard');
                 if (!card) return;
 
-                card.querySelectorAll('.flowProductSwatch').forEach(s => {
-                    s.classList.remove('flowProductIsActive');
-                    s.setAttribute('aria-pressed', 'false');
-                });
+                const cardSwatches = card.querySelectorAll('.flowProductSwatch');
+                for (let j = 0; j < cardSwatches.length; j++) {
+                    cardSwatches[j].classList.remove('flowProductIsActive');
+                }
                 swatchBtn.classList.add('flowProductIsActive');
-                swatchBtn.setAttribute('aria-pressed', 'true');
 
                 const targetImg = swatchBtn.getAttribute('data-img');
+                const swIdx = swatchBtn.getAttribute('data-swatch-index') || '0';
+                const pid = card.getAttribute('data-id');
+                const titleLink = card.querySelector('.flowProductTitle');
+                if (titleLink && pid) {
+                    titleLink.href = `product/product.html?id=${pid}&c=${swIdx}`;
+                }
                 const mainImg = card.querySelector('.flowProductMainImg');
                 if (mainImg && targetImg) {
                     mainImg.style.opacity = '0.6';
@@ -180,35 +209,36 @@ document.addEventListener('DOMContentLoaded', () => {
                     }, 80);
                 }
             });
-        });
+        }
 
-        // Favorite button click
-        document.querySelectorAll('.flowProductFavoriteBtn').forEach(favBtn => {
-            favBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
+        const favBtns = document.querySelectorAll('.flowProductFavoriteBtn');
+        for (let i = 0; i < favBtns.length; i++) {
+            const favBtn = favBtns[i];
+            favBtn.addEventListener('click', () => {
                 const pid = favBtn.getAttribute('data-id');
                 const pTitle = favBtn.getAttribute('data-title') || 'Product';
                 toggleFavorite(pid, pTitle, favBtn);
             });
-        });
+        }
 
-        // Quick Add button click
-        document.querySelectorAll('.flowProductQuickAddBtn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.stopPropagation();
+        const quickAddBtns = document.querySelectorAll('.flowProductQuickAddBtn');
+        for (let i = 0; i < quickAddBtns.length; i++) {
+            const btn = quickAddBtns[i];
+            btn.addEventListener('click', () => {
                 const pid = btn.getAttribute('data-id');
                 const product = DATA.getProduct(pid);
                 if (!product) return;
 
-                const activeSwatch = btn.closest('.flowProductCard')?.querySelector('.flowProductSwatch.flowProductIsActive');
-                const colorName = activeSwatch?.getAttribute('data-color-name') || product.swatches?.[0]?.name || 'Default';
-                const imgSrc = activeSwatch?.getAttribute('data-img') || DATA.resolveAssetPath(product.mainImg);
+                const card = findParentByClass(btn, 'flowProductCard');
+                const activeSwatch = card ? card.querySelector('.flowProductSwatch.flowProductIsActive') : null;
+                const firstSwatchName = (product.swatches && product.swatches[0]) ? product.swatches[0].name : 'Default';
+                const colorName = activeSwatch ? (activeSwatch.getAttribute('data-color-name') || firstSwatchName) : firstSwatchName;
+                const imgSrc = activeSwatch ? (activeSwatch.getAttribute('data-img') || DATA.resolveAssetPath(product.mainImg)) : DATA.resolveAssetPath(product.mainImg);
 
+                const firstDimLabel = (product.dimensions && product.dimensions[0]) ? product.dimensions[0].label : 'Standard';
                 const defaultSize = product.specType === 'wearable'
                     ? 'S'
-                    : ((product.specType === 'carrier' || product.specType === 'habitat')
-                        ? (product.dimensions?.[0]?.label || 'Standard')
-                        : 'One Size');
+                    : ((product.specType === 'carrier' || product.specType === 'habitat') ? firstDimLabel : 'One Size');
 
                 CART.addItem({
                     id: product.id,
@@ -220,26 +250,32 @@ document.addEventListener('DOMContentLoaded', () => {
                     quantity: 1
                 });
 
-                window.showPetSupperToast(`Added to bag: ${product.title}`);
+                UI.showToast(`Added to bag: ${product.title}`);
             });
-        });
+        }
 
-        // Card click: Open Quick View on desktop, link to product page
-        document.querySelectorAll('.flowProductCard').forEach(card => {
+        const cards = document.querySelectorAll('.flowProductCard');
+        for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
             card.addEventListener('click', (e) => {
-                if (e.target.closest('button') || e.target.closest('a')) return;
+                if (isButtonOrLink(e.target)) return;
                 const pid = card.getAttribute('data-id');
                 if (pid) {
-                    openQuickView(pid);
+                    const activeSwatch = card.querySelector('.flowProductSwatch.flowProductIsActive');
+                    const parsedIdx = activeSwatch ? Number.parseInt(activeSwatch.getAttribute('data-swatch-index'), 10) : 0;
+                    const colorIdx = isNaN(parsedIdx) ? 0 : parsedIdx;
+                    window.location.href = `product/product.html?id=${pid}&c=${colorIdx}`;
                 }
             });
-        });
+        }
     }
 
     renderProducts();
 
 // -- View All Toggles -------------------------------------------------
-    document.querySelectorAll('.flowProductViewAllBtn').forEach(btn => {
+    const viewAllBtns = document.querySelectorAll('.flowProductViewAllBtn');
+    for (let i = 0; i < viewAllBtns.length; i++) {
+        const btn = viewAllBtns[i];
         btn.addEventListener('click', () => {
             const section = btn.getAttribute('data-section');
             if (section && sectionExpanded.hasOwnProperty(section)) {
@@ -247,16 +283,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderProducts();
             }
         });
-    });
+    }
 
 // -- Companion Filter --------------------------------------------------------------------------------------------------------------
     function setCompanionFilter(companion) {
         activeCompanionFilter = companion || 'all';
-        document.querySelectorAll('.companion-switch-btn').forEach(btn => {
-            const isMatch = btn.getAttribute('data-companion') === activeCompanionFilter;
-            btn.classList.toggle('is-active', isMatch);
-            btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-        });
+        const compBtns = document.querySelectorAll('.companion-switch-btn');
+        for (let i = 0; i < compBtns.length; i++) {
+            const btn = compBtns[i];
+            if (btn.getAttribute('data-companion') === activeCompanionFilter) {
+                btn.classList.add('is-active');
+            } else {
+                btn.classList.remove('is-active');
+            }
+        }
         if (activeCompanionFilter !== 'all') {
             sectionExpanded[activeCompanionFilter] = true;
         }
@@ -269,25 +309,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    document.querySelectorAll('.companion-switch-btn').forEach(btn => {
+    const switchBtns = document.querySelectorAll('.companion-switch-btn');
+    for (let i = 0; i < switchBtns.length; i++) {
+        const btn = switchBtns[i];
         btn.addEventListener('click', () => {
             const comp = btn.getAttribute('data-companion') || 'all';
             setCompanionFilter(comp);
         });
-    });
-
-    if (window.PETSUPPER_UI?.enhanceSegmentedControl) {
-        window.PETSUPPER_UI.enhanceSegmentedControl(document.querySelector('.companion-switch-bar'));
     }
 
-    // Ensure navbar section anchor clicks (#dog-favorites, etc.) reveal target section if filtered
-    document.querySelectorAll('a[href^="#dog-favorites"], a[href^="#cat-favorites"], a[href^="#exotic-favorites"]').forEach(link => {
-        link.addEventListener('click', () => {
+    const navAnchors = document.querySelectorAll('a[href^="#dog-favorites"], a[href^="#cat-favorites"], a[href^="#exotic-favorites"]');
+    for (let i = 0; i < navAnchors.length; i++) {
+        navAnchors[i].addEventListener('click', () => {
             if (activeCompanionFilter !== 'all') {
                 setCompanionFilter('all');
             }
         });
-    });
+    }
 
 // -- Category Filter Bar ------------------------------------------------------------------------------------------
     const activeFilterChip = document.getElementById('active-category-filter-chip');
@@ -305,33 +343,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function clearCategoryFilter() {
         activeCategoryFilter = null;
-        document.querySelectorAll('.categoryProduct').forEach(c => {
-            c.classList.remove('is-active-filter');
-            c.setAttribute('aria-pressed', 'false');
-        });
+        const catCards = document.querySelectorAll('.categoryProduct');
+        for (let i = 0; i < catCards.length; i++) {
+            catCards[i].classList.remove('is-active-filter');
+        }
         syncActiveCategoryChip('');
         const liveStatus = document.getElementById('catalog-live-status');
         if (liveStatus) liveStatus.textContent = 'Showing curated essentials across all categories.';
         renderProducts();
     }
 
-    activeFilterChip?.addEventListener('click', clearCategoryFilter);
+    if (activeFilterChip) {
+        activeFilterChip.addEventListener('click', clearCategoryFilter);
+    }
 
-    document.querySelectorAll('.categoryProduct').forEach(card => {
+    const catCards = document.querySelectorAll('.categoryProduct');
+    for (let i = 0; i < catCards.length; i++) {
+        const card = catCards[i];
         card.addEventListener('click', () => {
             const cat = card.getAttribute('data-filter-cat');
-            const label = card.querySelector('.catTitle')?.textContent?.trim() || cat;
+            const titleEl = card.querySelector('.catTitle');
+            const label = titleEl ? titleEl.textContent.trim() : cat;
             const liveStatus = document.getElementById('catalog-live-status');
             if (activeCategoryFilter === cat) {
                 clearCategoryFilter();
             } else {
-                document.querySelectorAll('.categoryProduct').forEach(c => {
-                    c.classList.remove('is-active-filter');
-                    c.setAttribute('aria-pressed', 'false');
-                });
+                const allCats = document.querySelectorAll('.categoryProduct');
+                for (let j = 0; j < allCats.length; j++) {
+                    allCats[j].classList.remove('is-active-filter');
+                }
                 activeCategoryFilter = cat;
                 card.classList.add('is-active-filter');
-                card.setAttribute('aria-pressed', 'true');
                 syncActiveCategoryChip(label);
                 if (liveStatus) liveStatus.textContent = `Filtered by ${label}.`;
                 renderProducts();
@@ -339,55 +381,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const shopSection = document.getElementById('shop-favorites');
             if (shopSection) {
-                shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                UI.scrollToElement(shopSection);
             }
         });
-    });
+    }
 
 // -- Hero Quick Add ---------------------------------------------------------------
-    document.getElementById('hero-quick-add-btn')?.addEventListener('click', () => {
-        const carrier = DATA.getProduct('dog-3');
-        if (carrier) {
-            CART.addItem({
-                id: carrier.id,
-                title: carrier.title,
-                price: carrier.price,
-                colorName: carrier.swatches?.[0]?.name || 'Obsidian Black',
-                size: 'Standard',
-                img: DATA.resolveAssetPath(carrier.mainImg),
-                quantity: 1
-            });
-            window.showPetSupperToast(`Added to bag: ${carrier.title}`);
-        }
-    });
+    const heroQuickAddBtn = document.getElementById('hero-quick-add-btn');
+    if (heroQuickAddBtn) {
+        heroQuickAddBtn.addEventListener('click', () => {
+            const carrier = DATA.getProduct('dog-3');
+            if (carrier) {
+                const firstColor = (carrier.swatches && carrier.swatches[0]) ? carrier.swatches[0].name : 'Obsidian Black';
+                CART.addItem({
+                    id: carrier.id,
+                    title: carrier.title,
+                    price: carrier.price,
+                    colorName: firstColor,
+                    size: 'Standard',
+                    img: DATA.resolveAssetPath(carrier.mainImg),
+                    quantity: 1
+                });
+                UI.showToast(`Added to bag: ${carrier.title}`);
+            }
+        });
+    }
 
 // -- Modal Helpers ------------------------------------------------------------------------------------
     function openModal(id, focusTargetSelector) {
         const modal = document.getElementById(id);
         if (!modal) return;
         if (id === 'profile-modal') {
-            syncProfileBookings();
-            syncProfileOrdersAndWishlist();
+            UI.syncProfileState();
         }
-        if (window.PETSUPPER_UI && typeof window.PETSUPPER_UI.openDialog === 'function') {
-            window.PETSUPPER_UI.openDialog(modal, focusTargetSelector);
-        } else {
-            modal.inert = false;
-            modal.classList.add('is-open');
-            modal.setAttribute('aria-hidden', 'false');
-        }
+        UI.openDialog(modal, focusTargetSelector);
     }
 
     function closeModal(id) {
         const modal = document.getElementById(id);
         if (!modal) return;
-        if (window.PETSUPPER_UI && typeof window.PETSUPPER_UI.closeDialog === 'function') {
-            window.PETSUPPER_UI.closeDialog(modal);
-        } else {
-            modal.classList.remove('is-open');
-            modal.setAttribute('aria-hidden', 'true');
-            modal.inert = true;
-        }
+        UI.closeDialog(modal);
     }
 
     window.PETSUPPER_HOME_MODALS = {
@@ -395,167 +428,15 @@ document.addEventListener('DOMContentLoaded', () => {
         close: closeModal
     };
 
-    document.querySelectorAll('.app-modal').forEach(modal => {
+    const appModals = document.querySelectorAll('.app-modal');
+    for (let i = 0; i < appModals.length; i++) {
+        const modal = appModals[i];
         modal.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal-backdrop') || e.target.closest('.modal-close-btn')) {
+            if (e.target.classList.contains('modal-backdrop') || findParentByClass(e.target, 'modal-close-btn')) {
                 closeModal(modal.id);
             }
         });
-    });
-
-    // Give Back Mission Modal Trigger
-    document.getElementById('giveback-learn-more-btn')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal('giveback-modal');
-    });
-    document.getElementById('giveback-ok-btn')?.addEventListener('click', () => {
-        closeModal('giveback-modal');
-    });
-
-// -- Quick View Modal ----------------------------------------------------------------------------
-    let qvQuantity = 1;
-    let qvSelectedColor = 'Default';
-    let qvSelectedImg = '';
-    let currentQvProduct = null;
-
-    function openQuickView(productId) {
-        const product = DATA.getProduct(productId);
-        if (!product) return;
-        currentQvProduct = product;
-
-        qvQuantity = 1;
-        qvSelectedColor = product.swatches?.[0]?.name || 'Default';
-        qvSelectedImg = DATA.resolveAssetPath(product.swatches?.[0]?.img || product.mainImg);
-
-        const imgEl = document.getElementById('quickview-img');
-        const badgeEl = document.getElementById('quickview-badge');
-        const titleEl = document.getElementById('quickview-title');
-        const priceEl = document.getElementById('quickview-price');
-        const descEl = document.getElementById('quickview-desc');
-        const colorLabel = document.getElementById('quickview-selected-color');
-        const swatchesContainer = document.getElementById('quickview-swatches');
-        const qtyVal = document.getElementById('qv-qty-val');
-        const viewFullBtn = document.getElementById('quickview-view-product-btn');
-        const favBtn = document.getElementById('quickview-fav-btn');
-
-        if (imgEl) {
-            imgEl.src = qvSelectedImg;
-            imgEl.alt = product.title;
-        }
-        if (badgeEl) {
-            badgeEl.textContent = product.badge || 'SIGNATURE';
-            badgeEl.style.display = product.badge ? 'inline-block' : 'none';
-        }
-        if (titleEl) titleEl.textContent = product.title;
-        if (priceEl) priceEl.textContent = DATA.formatPrice(product.price);
-        if (descEl) descEl.textContent = product.desc;
-        if (colorLabel) colorLabel.textContent = qvSelectedColor;
-        if (qtyVal) qtyVal.textContent = qvQuantity;
-        if (viewFullBtn) viewFullBtn.href = `product/product.html?id=${product.id}`;
-
-        if (favBtn) {
-            const isSaved = favorites.has(product.id);
-            favBtn.textContent = isSaved ? 'Saved in Wishlist' : 'Save to Wishlist';
-            favBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
-        }
-
-        // Render Swatches
-        if (swatchesContainer) {
-            swatchesContainer.innerHTML = (product.swatches || []).map((sw, idx) => {
-                const resolved = DATA.resolveAssetPath(sw.img);
-                let bgStyle = `background-color: ${sw.hex};`;
-                if (sw.hex === 'split') {
-                    bgStyle = 'background: linear-gradient(135deg, #E09F3E 50%, #5B7C99 50%);';
-                }
-                return `
-                    <button type="button" 
-                            class="quickview-swatch ${idx === 0 ? 'is-active' : ''}" 
-                            style="${bgStyle}" 
-                            data-img="${escapeHtml(resolved)}"
-                            data-name="${escapeHtml(sw.name)}"
-                            aria-label="Color ${escapeHtml(sw.name)}"
-                            aria-pressed="${idx === 0 ? 'true' : 'false'}"></button>
-                `;
-            }).join('');
-
-            swatchesContainer.querySelectorAll('.quickview-swatch').forEach(sw => {
-                sw.addEventListener('click', () => {
-                    swatchesContainer.querySelectorAll('.quickview-swatch').forEach(s => {
-                        s.classList.remove('is-active');
-                        s.setAttribute('aria-pressed', 'false');
-                    });
-                    sw.classList.add('is-active');
-                    sw.setAttribute('aria-pressed', 'true');
-
-                    const swName = sw.getAttribute('data-name');
-                    const swImg = sw.getAttribute('data-img');
-                    qvSelectedColor = swName || 'Default';
-                    qvSelectedImg = swImg;
-
-                    if (colorLabel) colorLabel.textContent = qvSelectedColor;
-                    if (imgEl && swImg) {
-                        imgEl.style.opacity = '0.5';
-                        setTimeout(() => {
-                            imgEl.src = swImg;
-                            imgEl.style.opacity = '1';
-                        }, 75);
-                    }
-                });
-            });
-        }
-
-        openModal('quickview-modal');
     }
-
-    // Quick View Stepper
-    document.getElementById('qv-qty-minus')?.addEventListener('click', () => {
-        if (qvQuantity > 1) {
-            qvQuantity--;
-            const val = document.getElementById('qv-qty-val');
-            if (val) val.textContent = qvQuantity;
-        }
-    });
-
-    document.getElementById('qv-qty-plus')?.addEventListener('click', () => {
-        if (qvQuantity < 10) {
-            qvQuantity++;
-            const val = document.getElementById('qv-qty-val');
-            if (val) val.textContent = qvQuantity;
-        }
-    });
-
-    // Quick View Add to Bag
-    document.getElementById('quickview-add-cart-btn')?.addEventListener('click', () => {
-        if (!currentQvProduct) return;
-        const defaultQvSize = currentQvProduct.specType === 'wearable'
-            ? 'S'
-            : ((currentQvProduct.specType === 'carrier' || currentQvProduct.specType === 'habitat')
-                ? (currentQvProduct.dimensions?.[0]?.label || 'Standard')
-                : 'One Size');
-        CART.addItem({
-            id: currentQvProduct.id,
-            title: currentQvProduct.title,
-            price: currentQvProduct.price,
-            colorName: qvSelectedColor,
-            size: defaultQvSize,
-            img: qvSelectedImg || DATA.resolveAssetPath(currentQvProduct.mainImg),
-            quantity: qvQuantity
-        });
-        closeModal('quickview-modal');
-        window.showPetSupperToast(`Added to bag: ${currentQvProduct.title}`);
-    });
-
-    // Quick View Wishlist
-    document.getElementById('quickview-fav-btn')?.addEventListener('click', () => {
-        if (!currentQvProduct) return;
-        const favBtn = document.getElementById('quickview-fav-btn');
-        toggleFavorite(currentQvProduct.id, currentQvProduct.title, null);
-        if (favBtn) {
-            const isSaved = favorites.has(currentQvProduct.id);
-            favBtn.textContent = isSaved ? 'Saved in Wishlist' : 'Save to Wishlist';
-            favBtn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
-        }
-    });
 
 // -- Search Modal ----------------------------------------------------------------------------------------------------------
     const searchInput = document.getElementById('search-input');
@@ -572,12 +453,19 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const matches = Object.values(DATA.products).filter(p =>
-            p.title.toLowerCase().includes(q) ||
-            p.desc.toLowerCase().includes(q) ||
-            p.cat.toLowerCase().includes(q) ||
-            p.pet.toLowerCase().includes(q)
-        );
+        const keys = Object.keys(DATA.products);
+        const matches = [];
+        for (let i = 0; i < keys.length; i++) {
+            const p = DATA.products[keys[i]];
+            if (
+                p.title.toLowerCase().includes(q) ||
+                p.desc.toLowerCase().includes(q) ||
+                p.cat.toLowerCase().includes(q) ||
+                p.pet.toLowerCase().includes(q)
+            ) {
+                matches.push(p);
+            }
+        }
 
         if (matches.length === 0) {
             searchResults.innerHTML = `<div class="search-empty-state">No products found matching "${escapeHtml(q)}".</div>`;
@@ -604,11 +492,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }).join('');
     }
 
-    searchInput?.addEventListener('input', (e) => {
-        renderSearchResults(e.target.value);
-    });
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            renderSearchResults(e.target.value);
+        });
+    }
 
-    document.querySelectorAll('.search-tag-chip').forEach(chip => {
+    const searchTagChips = document.querySelectorAll('.search-tag-chip');
+    for (let i = 0; i < searchTagChips.length; i++) {
+        const chip = searchTagChips[i];
         chip.addEventListener('click', () => {
             const term = chip.getAttribute('data-query') || '';
             if (searchInput) {
@@ -617,88 +509,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderSearchResults(term);
             }
         });
-    });
+    }
 
 // -- Profile Modal --------------------------------------------------------------------------------------------------------------------------------------------
-    function syncProfileBookings() {
-        const badgeEl = document.getElementById('profile-bookings-count-badge');
-        const latestEl = document.getElementById('profile-bookings-latest');
-        if (!badgeEl || !latestEl) return;
-        try {
-            const bookings = JSON.parse(localStorage.getItem('petsupper_bookings') || '[]');
-            if (Array.isArray(bookings) && bookings.length > 0) {
-                badgeEl.textContent = `${bookings.length} upcoming`;
-                const first = bookings[0];
-                const dateStr = first.date || 'Upcoming date';
-                const timeStr = first.time || '';
-                const locationStr = first.venue || first.location || first.store || 'Studio';
-                const petNameStr = first.pet || first.petName || '';
-                const guestStr = petNameStr ? ` · ${petNameStr}` : '';
-                latestEl.innerHTML = `<span style="font-weight: 500; color: var(--text-main);">${escapeHtml(dateStr)} ${escapeHtml(timeStr)}</span> · ${escapeHtml(locationStr)}${escapeHtml(guestStr)}`;
-            } else {
-                badgeEl.textContent = '0 upcoming';
-                latestEl.textContent = 'No upcoming sessions booked yet.';
-            }
-        } catch (e) {
-            badgeEl.textContent = '0 upcoming';
-            latestEl.textContent = 'No upcoming sessions booked yet.';
-        }
+    const profileToShopBtn = document.getElementById('profile-to-shop');
+    if (profileToShopBtn) {
+        profileToShopBtn.addEventListener('click', () => {
+            closeModal('profile-modal');
+            const shop = document.getElementById('shop-favorites');
+            if (shop) UI.scrollToElement(shop);
+        });
     }
 
-    function syncProfileOrdersAndWishlist() {
-        const wishlistEl = document.getElementById('profile-wishlist-count');
-        if (wishlistEl) {
-            wishlistEl.textContent = `${favorites.size} saved`;
-        }
-
-        const ordersBadge = document.getElementById('profile-orders-count-badge');
-        const ordersLatest = document.getElementById('profile-orders-latest');
-        if (!ordersBadge || !ordersLatest) return;
-
-        try {
-            const orders = JSON.parse(localStorage.getItem('petsupper_orders') || '[]');
-            if (Array.isArray(orders) && orders.length > 0) {
-                ordersBadge.textContent = `${orders.length} order${orders.length === 1 ? '' : 's'}`;
-                const latest = orders[0];
-                const itemCount = Array.isArray(latest.items)
-                    ? latest.items.reduce((sum, it) => sum + (it.quantity || 1), 0)
-                    : 1;
-                ordersLatest.innerHTML = `<span style="font-weight: 500; color: var(--text-main);">${escapeHtml(latest.orderRef)}</span> · ${itemCount} item${itemCount === 1 ? '' : 's'} · HK$${Number(latest.finalTotal || 0).toLocaleString('en-US')}`;
-            } else {
-                ordersBadge.textContent = '0 orders';
-                ordersLatest.textContent = 'No orders placed yet.';
-            }
-        } catch (e) {
-            ordersBadge.textContent = '0 orders';
-            ordersLatest.textContent = 'No orders placed yet.';
-        }
+    if (window.location.hash === '#search') {
+        openModal('search-modal', '#search-input');
+    } else if (window.location.hash === '#profile') {
+        openModal('profile-modal');
     }
-
-    document.getElementById('copy-voucher-btn')?.addEventListener('click', () => {
-        try {
-            navigator.clipboard.writeText('PAW100');
-            window.showPetSupperToast('Voucher code PAW100 copied to clipboard');
-        } catch (e) {
-            window.showPetSupperToast('Voucher Code: PAW100');
-        }
-    });
-
-    document.getElementById('profile-to-shop')?.addEventListener('click', () => {
-        closeModal('profile-modal');
-        const shop = document.getElementById('shop-favorites');
-        if (shop) shop.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-// -- Hash Navigation ---------------------------------
-    function handleHash() {
-        const hash = window.location.hash;
-        if (hash === '#search') {
-            openModal('search-modal', '#search-input');
-        } else if (hash === '#profile') {
-            openModal('profile-modal');
-        }
-    }
-
-    window.addEventListener('hashchange', handleHash);
-    handleHash();
-});
+})();
