@@ -1,15 +1,9 @@
-/* ==========================================================================
-   PawOne Design System — Apple Human Interface Guidelines (HIG) Architecture
-   Foundations: Hierarchy · Harmony · Consistency · Liquid Glass
-   System Colors (Light + Dark + Increased Contrast) · SF Pro Scale · Concentric Geometry
-   ========================================================================== */
+/* -- PetSupper Design System ------ */
 
 :root {
     color-scheme: light dark;
 
-    /* ----------------------------------------------------------------------
-       Semantic System Surfaces & Labels (Light Mode)
-       ---------------------------------------------------------------------- */
+/* -- Semantic Surfaces & Labels ---------------- */
     --hig-bg: #FFFFFF;
     --hig-bg-secondary: #F5F5F7;
     --hig-bg-tertiary: #EBEBF0;
@@ -28,7 +22,7 @@
     --hig-fill-secondary: rgba(120, 120, 128, 0.12);
     --hig-fill-tertiary: rgba(118, 118, 128, 0.08);
 
-    /* Brand Accent (Warm Terracotta) & Semantic Feedback */
+/* -- Brand Accent & Feedback -------------- */
     --hig-accent: #9E4731;
     --hig-accent-hover: #873B28;
     --hig-accent-active: #733121;
@@ -43,7 +37,7 @@
     --hig-red: #D70015;
     --hig-red-tint: rgba(255, 59, 48, 0.12);
 
-    /* Liquid Glass Layer (Controls & Navigation Floating Above Content) */
+/* -- Liquid Glass Tokens --------------------------------------------------------- */
     --hig-glass-bg: rgba(255, 255, 255, 0.76);
     --hig-glass-bg-strong: rgba(255, 255, 255, 0.88);
     --hig-glass-border: rgba(255, 255, 255, 0.65);
@@ -51,27 +45,24 @@
     --hig-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
     --hig-scrim: rgba(0, 0, 0, 0.36);
 
-    /* ----------------------------------------------------------------------
-       System Typography & Concentric Geometry
-       ---------------------------------------------------------------------- */
+/* -- Typography & Geometry ---------------------------------------------------------------------------------------------------------------- */
     --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Helvetica Neue", system-ui, sans-serif;
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", -apple-system, "PingFang TC", "Helvetica Neue", system-ui, sans-serif;
     --font-serif: var(--font-display);
     --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
 
-    --radius-xs: 0px;
-    --radius-sm: 0px;
-    --radius-md: 0px;
-    --radius-lg: 0px;
-    --radius-xl: 0px;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-control: 6px;
     --radius-pill: 9999px;
 
     --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
 
-    /* ----------------------------------------------------------------------
-       Semantic Alias Map (Preserves Subpage & Inline JS Token Compatibility)
-       ---------------------------------------------------------------------- */
+/* -- Semantic Aliases ------------------------ */
     --bg-page: var(--hig-bg);
     --nav-background-color: var(--hig-glass-bg);
     --surface-warm: var(--hig-bg-secondary);
@@ -94,7 +85,7 @@
     --global-padding-value: 3%;
 }
 
-/* Automatic Dark Mode Adaptation (HIG Semantic System Colors) */
+/* -- Dark Mode Colors ----------------------------------------------------------------- */
 @media (prefers-color-scheme: dark) {
     :root {
         --hig-bg: #000000;
@@ -138,7 +129,7 @@
     }
 }
 
-/* Accessibility: Increase Contrast */
+/* -- High Contrast Mode --------------------------------- */
 @media (prefers-contrast: more) {
     :root {
         --hig-separator: rgba(60, 60, 67, 0.42);
@@ -165,7 +156,7 @@
     }
 }
 
-/* Accessibility: Reduce Transparency */
+/* -- Reduced Transparency -------------------- */
 @media (prefers-reduced-transparency: reduce) {
     :root {
         --hig-glass-bg: var(--hig-surface);
@@ -173,7 +164,7 @@
     }
 
     .global-nav,
-    .pawone-toast,
+    .petsupper-toast,
     .flowProductBadge,
     .flowProductFavoriteBtn,
     .flowProductQuickAddBtn,
@@ -188,9 +179,7 @@
     }
 }
 
-/* ==========================================================================
-   Base Reset & System Typography
-   ========================================================================== */
+/* -- Base Reset & Typography -------------------------- */
 *, *::after, *::before {
     box-sizing: border-box;
     margin: 0;
@@ -262,9 +251,7 @@ button {
     font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   Utility Classes
-   ========================================================================== */
+/* -- Utility Classes ---------------------- */
 .eyebrow-tag {
     display: inline-block;
     font-size: 0.75rem;
@@ -288,7 +275,7 @@ button {
     background-color: var(--hig-accent);
     color: #FFFFFF;
     padding: 10px 18px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     font-weight: 600;
     font-size: 0.875rem;
     text-decoration: none;
@@ -311,9 +298,7 @@ button {
     border: 0;
 }
 
-/* ==========================================================================
-   Top Store Ribbon & Liquid Glass Global Navigation
-   ========================================================================== */
+/* -- Store Ribbon & Navigation ------------------------------------------------------------------------------------------------ */
 .site-header {
     position: sticky;
     top: 0;
@@ -378,7 +363,7 @@ button {
     height: 44px;
     padding: 10px;
     color: var(--hig-label);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     transition: background-color 0.2s var(--ease-apple);
 }
 
@@ -422,7 +407,7 @@ button {
     min-height: 36px;
     padding: 7px 12px;
     margin: 0;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     font-weight: 500;
     font-size: 0.8125rem;
     letter-spacing: -0.006em;
@@ -497,9 +482,7 @@ button {
     transform: scale(1.22);
 }
 
-/* ==========================================================================
-   Mobile Navigation Sheet (Max Width 860px)
-   ========================================================================== */
+/* -- Mobile Nav Sheet -------------------------------------------------------------- */
 .mobile-menu-drawer {
     position: fixed;
     top: 10px;
@@ -609,9 +592,7 @@ button {
     color: var(--hig-label-secondary);
 }
 
-/* ==========================================================================
-   Apple HIG Button Hierarchy & Segmented Controls
-   ========================================================================== */
+/* -- Buttons & Segmented Controls -------------------------------------------------------------------------------------- */
 .button,
 .btn-primary {
     display: inline-flex;
@@ -625,7 +606,7 @@ button {
     letter-spacing: -0.01em;
     min-height: 44px;
     padding: 11px 24px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     cursor: pointer;
     transition: background-color 0.2s var(--ease-apple), transform 0.18s var(--ease-spring), opacity 0.2s var(--ease-apple);
     user-select: none;
@@ -660,7 +641,7 @@ button {
     letter-spacing: -0.01em;
     min-height: 44px;
     padding: 11px 24px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     cursor: pointer;
     transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple), transform 0.18s var(--ease-spring);
     user-select: none;
@@ -701,14 +682,14 @@ button {
     font-size: 1rem;
 }
 
-/* Reusable Apple Segmented Control */
+/* -- Segmented Control -------------------------------------------------------------------------------------------------- */
 .hig-segmented-control {
     display: inline-flex;
     align-items: center;
     flex-wrap: nowrap;
     padding: 4px;
     background-color: var(--hig-fill-tertiary);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-lg);
     gap: 2px;
     max-width: 100%;
     overflow-x: auto;
@@ -722,7 +703,7 @@ button {
 .hig-segment {
     min-height: 36px;
     padding: 7px 16px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     border: none;
     background-color: transparent;
     color: var(--hig-label-secondary);
@@ -745,10 +726,110 @@ button {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
 }
 
-/* ==========================================================================
-   Floating Liquid Glass Toast Notification
-   ========================================================================== */
-.pawone-toast {
+/* -- Unified Quantity Stepper ------------------------ */
+.quantity-stepper,
+.qty-stepper,
+.cart-item-stepper {
+    display: inline-grid;
+    align-items: stretch;
+    border: 1px solid var(--hig-separator-opaque);
+    border-radius: var(--radius-control);
+    background-color: var(--hig-surface);
+    padding: 0;
+    overflow: hidden;
+}
+
+.quantity-stepper > button,
+.qty-stepper > button,
+.cart-item-stepper > button {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    color: var(--hig-label);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s var(--ease-apple);
+}
+
+.quantity-stepper > button:first-child,
+.qty-stepper > button:first-child,
+.cart-item-stepper > button:first-child {
+    border-right: 1px solid var(--hig-separator);
+}
+
+.quantity-stepper > button:last-child,
+.qty-stepper > button:last-child,
+.cart-item-stepper > button:last-child {
+    border-left: 1px solid var(--hig-separator);
+}
+
+.quantity-stepper > button:hover,
+.qty-stepper > button:hover,
+.cart-item-stepper > button:hover {
+    background-color: var(--hig-bg-secondary);
+}
+
+.quantity-stepper > span,
+.qty-stepper > span,
+.cart-item-stepper > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--hig-label);
+    user-select: none;
+}
+
+.quantity-stepper {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    min-height: 44px;
+}
+
+.quantity-stepper > button {
+    font-size: 1.0625rem;
+}
+
+.quantity-stepper > span {
+    font-size: 0.9375rem;
+}
+
+.qty-stepper {
+    grid-template-columns: 36px minmax(40px, auto) 36px;
+    height: 38px;
+}
+
+.qty-stepper > button {
+    font-size: 1rem;
+}
+
+.qty-stepper > span {
+    padding: 0 10px;
+    font-size: 0.875rem;
+}
+
+.cart-item-stepper {
+    grid-template-columns: 30px minmax(34px, auto) 30px;
+    height: 32px;
+}
+
+.cart-item-stepper > button {
+    font-size: 0.9375rem;
+}
+
+.cart-item-stepper > span {
+    padding: 0 8px;
+    font-size: 0.8125rem;
+}
+
+/* -- Toast Notification -------------------------------------------------------- */
+.petsupper-toast {
     position: fixed;
     bottom: max(24px, env(safe-area-inset-bottom));
     left: 50%;
@@ -758,7 +839,7 @@ button {
     color: var(--hig-label);
     border: 1px solid var(--hig-separator);
     padding: 10px 20px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: -0.008em;
@@ -773,14 +854,12 @@ button {
     line-height: 1.4;
 }
 
-.pawone-toast.is-visible {
+.petsupper-toast.is-visible {
     opacity: 1;
     transform: translate(-50%, 0);
 }
 
-/* ==========================================================================
-   Floating Side Inspector Shopping Bag Sheet
-   ========================================================================== */
+/* -- Shopping Bag Sheet ---------------------------------------------------------------- */
 .cart-overlay {
     position: fixed;
     inset: 0;
@@ -975,40 +1054,6 @@ button {
     margin-top: 8px;
 }
 
-.cart-item-stepper {
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid var(--hig-separator);
-    border-radius: var(--radius-pill);
-    background-color: var(--hig-bg-secondary);
-    padding: 2px;
-}
-
-.cart-item-stepper button {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    font-size: 0.9375rem;
-    color: var(--hig-label);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.15s var(--ease-apple);
-}
-
-.cart-item-stepper button:hover {
-    background-color: var(--hig-surface-elevated);
-}
-
-.cart-item-stepper span {
-    padding: 0 10px;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    min-width: 24px;
-    text-align: center;
-}
-
 .cart-item-remove-btn {
     font-size: 0.8125rem;
     color: var(--hig-label-secondary);
@@ -1057,7 +1102,7 @@ button {
     color: #FFFFFF;
     font-weight: 600;
     font-size: 0.9375rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     text-align: center;
     cursor: pointer;
     margin-top: 4px;
@@ -1072,7 +1117,7 @@ button {
     transform: scale(0.98);
 }
 
-/* Promo Code Input & Discount Row */
+/* -- Promo Code Row ---------------------------------------------------------------- */
 .cart-promo-row {
     display: flex;
     gap: 8px;
@@ -1087,7 +1132,7 @@ button {
     font-size: 0.8125rem;
     font-family: inherit;
     border: 1px solid var(--hig-separator-opaque);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     background-color: var(--hig-surface);
     color: var(--hig-label);
     text-transform: uppercase;
@@ -1113,7 +1158,7 @@ button {
     color: var(--hig-accent);
     background: var(--hig-accent-tint);
     border: 1px solid transparent;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     cursor: pointer;
     transition: background-color 0.15s var(--ease-apple), color 0.15s var(--ease-apple);
 }
@@ -1150,9 +1195,7 @@ button {
     background-color: var(--hig-red-tint);
 }
 
-/* ==========================================================================
-   Global App Modals, Sheets, Spotlight Search & Member Pass
-   ========================================================================== */
+/* -- Modals, Search & Pass ----------------------------------------------------- */
 .app-modal {
     position: fixed;
     inset: 0;
@@ -1260,7 +1303,7 @@ button {
     }
 }
 
-/* Policy Dialog */
+/* -- Policy Dialog --------------------------- */
 .policy-dialog {
     max-width: 540px;
     width: 92vw;
@@ -1314,7 +1357,7 @@ button {
     line-height: 1.65;
 }
 
-/* Checkout Confirmation Sheet */
+/* -- Checkout Sheet -------------------------- */
 .checkout-dialog {
     max-width: 480px;
     width: 92vw;
@@ -1354,7 +1397,7 @@ button {
     color: var(--hig-label);
     background-color: var(--hig-bg-secondary);
     padding: 6px 14px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-xs);
 }
 
 .checkout-msg {
@@ -1403,7 +1446,7 @@ button {
     color: var(--hig-label);
 }
 
-/* Spotlight Search Sheet (Shared Across All 5 Pages) */
+/* -- Spotlight Search -------------------------------------------------------------- */
 .search-dialog {
     max-width: 600px;
     width: 92vw;
@@ -1416,7 +1459,7 @@ button {
     gap: 12px;
     background-color: var(--hig-bg-secondary);
     border: 1px solid var(--hig-separator);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     padding: 8px 14px 8px 16px;
     margin-right: 42px;
     transition: border-color 0.2s var(--ease-apple);
@@ -1456,7 +1499,7 @@ button {
 
 .search-tag-chip {
     padding: 6px 14px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     border: 1px solid transparent;
     background: var(--hig-fill-tertiary);
     font-size: 0.8125rem;
@@ -1530,7 +1573,7 @@ button {
     color: var(--hig-label);
 }
 
-/* Member Profile Pass Sheet (Apple Wallet Pass + Grouped Account Sheet) */
+/* -- Member Profile Pass --------------------------------------------------------------- */
 .profile-dialog {
     max-width: 500px;
     width: 92vw;
@@ -1601,7 +1644,7 @@ button {
     background-color: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.24);
     padding: 4px 10px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-xs);
 }
 
 .wallet-identity-row {
@@ -1683,7 +1726,7 @@ button {
 .wallet-copy-btn {
     min-height: 36px;
     padding: 7px 14px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     background-color: rgba(255, 255, 255, 0.20);
     border: 1px solid rgba(255, 255, 255, 0.30);
     color: #FFFFFF;
@@ -1765,7 +1808,7 @@ button {
     background-color: var(--hig-surface);
     border: 1px solid var(--hig-separator);
     padding: 2px 9px;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-xs);
     white-space: nowrap;
 }
 
@@ -1799,9 +1842,7 @@ button {
     letter-spacing: -0.015em;
 }
 
-/* ==========================================================================
-   Global Footer (Adaptive HIG Surface Directory)
-   ========================================================================== */
+/* -- Global Footer -------------------------------------------- */
 footer {
     width: 100%;
     background-color: var(--hig-bg-secondary);
@@ -1874,14 +1915,16 @@ footer {
 
 .footerNewsletterForm {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
     max-width: 310px;
+    min-height: 40px;
     margin-top: 6px;
     background-color: var(--hig-surface);
     border: 1px solid var(--hig-separator-opaque);
-    border-radius: var(--radius-pill);
-    padding: 3px 3px 3px 14px;
+    border-radius: var(--radius-control);
+    padding: 0;
+    overflow: hidden;
     transition: border-color 0.2s var(--ease-apple);
 }
 
@@ -1897,7 +1940,7 @@ footer {
     font-family: inherit;
     font-size: 0.8125rem;
     color: var(--hig-label);
-    padding: 6px 8px 6px 0;
+    padding: 9px 12px;
 }
 
 .footerNewsletterInput:focus {
@@ -1909,11 +1952,12 @@ footer {
 }
 
 .footerNewsletterBtn {
-    min-height: 36px;
-    padding: 7px 18px;
+    min-height: 100%;
+    padding: 0 18px;
     background-color: var(--hig-accent-fill);
     color: #FFFFFF;
-    border-radius: var(--radius-pill);
+    border: none;
+    border-radius: 0;
     font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
@@ -1960,9 +2004,7 @@ footer {
     text-underline-offset: 3px;
 }
 
-/* ==========================================================================
-   Responsive Navigation & Footer
-   ========================================================================== */
+/* -- Responsive Layout --------------------- */
 @media (max-width: 860px) {
     .global-nav {
         display: grid;

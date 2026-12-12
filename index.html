@@ -4,15 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
-    <title>PawOne · Everyday Gear for Dogs, Cats &amp; Small Companions</title>
+    <title>PetSupper · Everyday Gear for Dogs, Cats &amp; Small Companions</title>
     <link rel="stylesheet" href="universalStyle.css">
     <link rel="stylesheet" href="home/home.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <!-- ======================================================================
-         Global Navigation (Announcement Bar + Primary Nav)
-         ====================================================================== -->
+<!-- -- Global Navigation ---------------------------------------------------------------------------------------------------------------------------------- -->
     <header class="site-header">
         <nav class="global-nav" aria-label="Primary navigation">
             <div class="nav-left">
@@ -25,7 +23,7 @@
                 <a href="retail/retail.html" class="nav-link" data-nav="retail">Studios</a>
             </div>
 
-            <a href="index.html" class="storeName">PawOne</a>
+            <a href="index.html" class="storeName">PetSupper</a>
 
             <div class="nav-right">
                 <button type="button" class="nav-btn" id="nav-search-btn" aria-label="Search">
@@ -52,12 +50,10 @@
 
     <main id="main-content">
 
-        <!-- ==================================================================
-             Full-Bleed Editorial Hero Poster
-             ================================================================== -->
+<!-- -- Hero Poster ------------------------------------------------------------------------------------------------------------------------------------- -->
         <section class="hero-banner">
             <div class="hero-banner-visual">
-                <img src="img/hero-dog.jpg" alt="Golden retriever sitting beside the PawOne Convertible Dog Travel Carrier on a sunlit coastal promenade">
+                <img src="img/hero-dog.jpg" alt="Golden retriever sitting beside the PetSupper Convertible Dog Travel Carrier on a sunlit coastal promenade">
             </div>
             <div class="hero-banner-content">
                 <span class="hero-eyebrow">New Release · Travel</span>
@@ -70,9 +66,7 @@
             </div>
         </section>
 
-        <!-- ==================================================================
-             Category Cross-Filter Bar (Walk Kits, Harnesses, Poop & Care, Furniture)
-             ================================================================== -->
+<!-- -- Category Filter Bar --------------------------------------------------------------------------- -->
         <section class="categoryProductContainer" aria-label="Filter by product category">
             <button type="button" class="categoryProduct" data-filter-cat="walk-kits" aria-pressed="false">
                 <div class="catIconCircle">
@@ -100,9 +94,7 @@
             </button>
         </section>
 
-        <!-- ==================================================================
-             Curated Product Sections (Companion Switch + Dynamic Grid)
-             ================================================================== -->
+<!-- -- Product Sections ----------------------------------------------------------------------------------------------------------------------------------- -->
         <section class="flowProductContainer" id="shop-favorites">
             <div class="catalog-controls-row">
                 <div class="companion-switch-bar hig-segmented-control" role="group" aria-label="Filter by companion">
@@ -118,7 +110,7 @@
             </div>
             <div id="catalog-live-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-            <!-- Dog Essentials -->
+<!-- -- Dog Essentials ------------------------------------------------------------------------------------------------------------ -->
             <div class="specificFlowProductContainer" id="dog-favorites" data-pet-section="dog">
                 <div class="flowSectionHeader">
                     <h2 class="flowProductSectionTitle">Dog Essentials</h2>
@@ -128,11 +120,11 @@
                 </div>
 
                 <div class="flowProductGrid" id="grid-dog">
-                    <!-- Dynamically populated by home.js (4 by default, expands to 12) -->
+                    <!-- Product cards rendered by home.js -->
                 </div>
             </div>
 
-            <!-- Cat Collection -->
+<!-- -- Cat Collection ------------------------------------------------------------------------------------------------------------ -->
             <div class="specificFlowProductContainer" id="cat-favorites" data-pet-section="cat">
                 <div class="flowSectionHeader">
                     <h2 class="flowProductSectionTitle">Cat Collection</h2>
@@ -142,11 +134,11 @@
                 </div>
 
                 <div class="flowProductGrid" id="grid-cat">
-                    <!-- Dynamically populated by home.js (4 by default, expands to 12) -->
+                    <!-- Product cards rendered by home.js -->
                 </div>
             </div>
 
-            <!-- Exotic Pet Habitats -->
+<!-- -- Exotic Pet Habitats ---------------------------------------------------------------------------------------------------------- -->
             <div class="specificFlowProductContainer" id="exotic-favorites" data-pet-section="exotic">
                 <div class="flowSectionHeader">
                     <h2 class="flowProductSectionTitle">Exotic Habitats</h2>
@@ -156,19 +148,17 @@
                 </div>
 
                 <div class="flowProductGrid" id="grid-exotic">
-                    <!-- Dynamically populated by home.js (4 by default, expands to 12) -->
+                    <!-- Product cards rendered by home.js -->
                 </div>
             </div>
 
         </section>
 
-        <!-- ==================================================================
-             Asymmetric Butter-Sand Studio Feature Band
-             ================================================================== -->
+<!-- -- Studio Feature Band ------------------------------------------------------------------------------------------------------------------------- -->
         <section class="studio-feature-band" id="retail">
             <div class="studio-feature-inner">
                 <div class="studio-feature-visual">
-                    <img src="img/retail-store.jpg" alt="Bright PawOne retail studio interior with natural oak displays and a corgi">
+                    <img src="img/retail-store.jpg" alt="Bright PetSupper retail studio interior with natural oak displays and a corgi">
                 </div>
                 <div class="studio-feature-content">
                     <span class="eyebrow-tag">Hong Kong Studios</span>
@@ -182,9 +172,7 @@
             </div>
         </section>
 
-        <!-- ==================================================================
-             Workshops & Community Events (Clean Architectural Stone Band)
-             ================================================================== -->
+<!-- -- Workshops & Events -------------------------------------------------------------------------- -->
         <section class="activitySectionBand" id="events">
             <div class="activitySection">
                 <div class="activitySectionHeader">
@@ -193,7 +181,7 @@
                 </div>
 
                 <div class="activityContainer">
-                    <!-- 1. Puppy Socialization -->
+<!-- -- Puppy Socialization ---------------------------------------------------------------------------------------------------------------- -->
                     <article class="activity" data-activity-id="puppy-socialization">
                         <div class="activityVisualArea">
                             <img src="img/activity-puppy.jpg" alt="Puppy Socialization Workshop">
@@ -213,7 +201,7 @@
                         </div>
                     </article>
 
-                    <!-- 2. Feline Enrichment -->
+<!-- -- Feline Enrichment ---------------------------------------------------------------------------------------------------------------- -->
                     <article class="activity" data-activity-id="feline-enrichment">
                         <div class="activityVisualArea">
                             <img src="img/activity-cat.jpg" alt="Feline Enrichment Workshop">
@@ -233,7 +221,7 @@
                         </div>
                     </article>
 
-                    <!-- 3. Exotic Terrarium -->
+<!-- -- Exotic Terrarium ---------------------------------------------------------------------------------------------------------------- -->
                     <article class="activity" data-activity-id="exotic-terrarium">
                         <div class="activityVisualArea">
                             <img src="img/activity-terrarium.jpg" alt="Bioactive Terrarium Workshop">
@@ -253,7 +241,7 @@
                         </div>
                     </article>
 
-                    <!-- 4. Autumn Portrait -->
+<!-- -- Autumn Portrait ---------------------------------------------------------------------------------------------------------------- -->
                     <article class="activity" data-activity-id="autumn-portrait">
                         <div class="activityVisualArea">
                             <img src="img/activity-autumn.jpg" alt="Pet parent and golden retriever outdoors at waterfront lawn">
@@ -276,9 +264,7 @@
             </div>
         </section>
 
-        <!-- ==================================================================
-             Give Back Editorial Band (Soft Sage + Shelter Photography)
-             ================================================================== -->
+<!-- -- Give Back Band ------------------------------------------------------------------------------------------------------------------------------------- -->
         <section class="giveback-impact-band" id="give-back">
             <div class="giveback-impact-inner">
                 <div class="giveback-impact-content">
@@ -300,9 +286,7 @@
 
     </main>
 
-    <!-- ======================================================================
-         Global Footer (Brand Alignment & Pure English)
-         ====================================================================== -->
+<!-- -- Global Footer ------------------------------------------------------------------ -->
     <footer>
         <div class="footer-grid">
             <div class="footerColumn">
@@ -337,9 +321,9 @@
 
             <div class="footerBrandColumn">
                 <div class="footerLogoSlot">
-                    <!-- Adaptive PawOne Wordmark SVG -->
-                    <svg width="120" height="28" viewBox="0 0 120 28" fill="currentColor" role="img" aria-label="PawOne">
-                        <text x="0" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.03em" fill="currentColor">PawOne</text>
+<!-- -- Wordmark SVG --------------------------------------------------------------------------------------------------------------------------------------- -->
+                    <svg width="150" height="28" viewBox="0 0 150 28" fill="currentColor" role="img" aria-label="PetSupper">
+                        <text x="0" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.03em" fill="currentColor">PetSupper</text>
                     </svg>
                     <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
                 </div>
@@ -351,7 +335,7 @@
         </div>
 
         <div class="footerSubBar">
-            <p class="footerCopyright">© 2026 PawOne Studio Limited. Hong Kong.</p>
+            <p class="footerCopyright">© 2026 PetSupper Studio Limited. Hong Kong.</p>
             <div class="footerLegalLinks">
                 <a href="#refund">Refund Policy</a>
                 <a href="#privacy">Privacy Policy</a>
@@ -361,13 +345,10 @@
         </div>
     </footer>
 
-    <!-- ======================================================================
-         Page Modals (Search, Profile, QuickView)
-         Note: Cart Drawer & Order Confirmation Modal are auto-injected by global-ui.js
-         ====================================================================== -->
+<!-- -- Page Modals ------ -->
 
-    <!-- Quick Search Modal -->
-    <div id="search-modal" class="app-modal" role="dialog" aria-modal="true" aria-label="Search PawOne catalog" aria-hidden="true" inert>
+<!-- -- Search Modal --------------------------------------------------------------------------------------------------------------------------------------- -->
+    <div id="search-modal" class="app-modal" role="dialog" aria-modal="true" aria-label="Search PetSupper catalog" aria-hidden="true" inert>
         <div class="modal-backdrop" id="search-backdrop"></div>
         <div class="modal-dialog search-dialog">
             <div class="search-header">
@@ -390,7 +371,7 @@
         </div>
     </div>
 
-    <!-- Member Profile Modal (Apple Wallet Pass + Grouped Account Sheet) -->
+<!-- -- Member Profile Modal ------------------------------------------------------------------------------------------------------------------------------- -->
     <div id="profile-modal" class="app-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" aria-hidden="true" inert>
         <div class="modal-backdrop" id="profile-backdrop"></div>
         <div class="modal-dialog profile-dialog">
@@ -404,7 +385,7 @@
             <div class="profile-sheet-body">
                 <div class="profile-wallet-card">
                     <div class="wallet-top-row">
-                        <span class="wallet-brand">PawOne Studio</span>
+                        <span class="wallet-brand">PetSupper Studio</span>
                         <span class="wallet-tier-pill">VIP Gold Member</span>
                     </div>
 
@@ -468,7 +449,7 @@
         </div>
     </div>
 
-    <!-- Quick View Product Modal -->
+<!-- -- Quick View Modal ----------------------------------------------------------------------------------------------------------------------------------- -->
     <div id="quickview-modal" class="app-modal" role="dialog" aria-modal="true" aria-labelledby="quickview-title" aria-hidden="true" inert>
         <div class="modal-backdrop" id="quickview-backdrop"></div>
         <div class="modal-dialog quickview-dialog">
@@ -513,7 +494,7 @@
         </div>
     </div>
 
-    <!-- Give Back Partner Shelters Modal -->
+<!-- -- Give Back Modal ------------------------------------------------------------------------------------------------------------------------------------ -->
     <div id="giveback-modal" class="app-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giveback-modal-title" inert>
         <div class="modal-backdrop" id="giveback-backdrop"></div>
         <div class="modal-dialog policy-dialog">
@@ -524,7 +505,7 @@
                 </button>
             </div>
             <div class="policy-dialog-body">
-                <p><strong>Every Purchase Gives Back</strong><br>At PawOne, 2% of every order proceeds is donated directly to vetted animal rescue shelters and stray welfare charities across Hong Kong.</p>
+                <p><strong>Every Purchase Gives Back</strong><br>At PetSupper, 2% of every order proceeds is donated directly to vetted animal rescue shelters and stray welfare charities across Hong Kong.</p>
                 <p><strong>Verified Partner Shelters (2026)</strong></p>
                 <ul class="policy-list">
                     <li>Hong Kong Dog Rescue (HKDR · Tai Po & Ap Lei Chau)</li>
@@ -540,7 +521,7 @@
         </div>
     </div>
 
-    <!-- Scripts: Shared Data Layer -> Shared Global UI -> Page Specific Logic -->
+<!-- -- Scripts --------------------------- -->
     <script src="shared/site-data.js"></script>
     <script src="shared/global-ui.js"></script>
     <script src="home/home.js"></script>

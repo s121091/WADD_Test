@@ -4,7 +4,7 @@ import glob
 import subprocess
 
 print("==================================================")
-print("     PAWONE FULL SITE AUDIT & VERIFICATION       ")
+print("     PETSUPPER FULL SITE AUDIT & VERIFICATION       ")
 print("==================================================")
 
 # 1. JS Syntax Check
@@ -58,8 +58,8 @@ if emoji_hits:
 else:
     print(f"  ✓ Scanned {len(code_files)} files: 0 system emojis detected.")
 
-# 3. Old Tags & PetSupper Check
-forbidden_strings = ["PetSupper", "theUltimateBanner", "meddianBanner", "<dictionary", "dictionary>"]
+# 3. Old Tags & Legacy PawOne Check
+forbidden_strings = ["PawOne", "theUltimateBanner", "meddianBanner", "<dictionary", "dictionary>"]
 string_hits = []
 for path in sorted(code_files):
     with open(path, "r", encoding="utf-8", errors="ignore") as f:
@@ -73,7 +73,7 @@ if string_hits:
     for h in string_hits:
         print(f"  ❌ {h[0]}:{h[1]} -> Found '{h[2]}' in: {h[3]}")
 else:
-    print(f"  ✓ Zero occurrences of PetSupper, theUltimateBanner, meddianBanner, or dictionary tags.")
+    print(f"  ✓ Zero occurrences of PawOne, theUltimateBanner, meddianBanner, or dictionary tags.")
 
 # 4. Nav & Footer Structure & stroke-width=18
 bubble_hits = []
