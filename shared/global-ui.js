@@ -3,7 +3,7 @@
 (function () {
     'use strict';
 
-// -- Path Resolver ----------------------------------------------------------------------------------------------------
+// -- Path Resolver -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function getPathPrefix() {
         const linkEl = document.querySelector('link[href*="universalStyle.css"]');
         if (linkEl) {
@@ -46,7 +46,7 @@
             .replace(/'/g, '&#39;');
     }
 
-// -- UI Icons -------------------------------------------------------------------------------------------------------------------------------------------------
+// -- UI Icons ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     const ICONS = {
         menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>',
         close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
@@ -57,7 +57,7 @@
         moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
     };
 
-// -- UI & DOM Helpers -----------------------------------------------------------------------------------------------------------------------------------------
+// -- UI & DOM Helpers -----------------------------------------------------
     function findParent(el, cls) {
         let node = el;
         while (node && node !== document) {
@@ -74,7 +74,7 @@
         window.scrollTo(0, top);
     }
 
-// -- Color Theme Toggle ---------------------------------------------------------------------------------------------------------------------------------------
+// -- Color Theme Toggle -----------------------------------------------------------------------------
     const THEME_STORAGE_KEY = 'petsupper_theme';
 
     function getActiveTheme() {
@@ -95,9 +95,10 @@
         const btn = document.getElementById('nav-theme-btn');
         if (btn) {
             const isDark = theme === 'dark';
+            const label = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
             btn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
-            btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
-            btn.setAttribute('data-tooltip', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            btn.setAttribute('aria-label', label);
+            btn.title = label;
         }
     }
 
@@ -108,7 +109,7 @@
         }
     } catch (e) {}
 
-// -- Dialog Manager -------------------------------------------------------------------------------------------------------------------------------------------
+// -- Dialog Manager --------------------------------------
     function openDialog(el, focusSelector) {
         if (!el) return;
         el.classList.add('is-open');
@@ -153,7 +154,7 @@
         }, 2600);
     }
 
-// -- Cart Manager ---------------------------------------------------------------------------------------------------------------------------------------------
+// -- Cart Manager ---------------------------------------------------------------------------------------------------------------------------------------------------------
     const CART_STORAGE_KEY = 'petsupper_cart';
     const PROMO_STORAGE_KEY = 'petsupper_promo';
     const ORDERS_STORAGE_KEY = 'petsupper_orders';
@@ -408,7 +409,7 @@
 
     window.PETSUPPER_CART = CartManager;
 
-// -- Shared Modals Injection ----------------------------------------------------------------------------------------------------------------------------------
+// -- Shared Modals Injection -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function ensureCartDrawerMarkup() {
         if (document.getElementById('cart-drawer')) return;
 
@@ -716,7 +717,7 @@
         }
     }
 
-// -- Spotlight Search -----------------------------------------------------------------------------------------------------------------------------------------
+// -- Spotlight Search ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function renderSharedSearchResults(query) {
         const searchResults = document.getElementById('search-results-list');
         const searchStatusLive = document.getElementById('search-status-live');
@@ -844,7 +845,7 @@
         }
     }
 
-// -- Member Profile Pass --------------------------------------------------------------------------------------------------------------------------------------
+// -- Member Profile Pass --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function syncSharedProfileState() {
         const wishlistEl = document.getElementById('profile-wishlist-count');
         if (wishlistEl) {
@@ -1023,7 +1024,7 @@
         }
     }
 
-// -- Navigation & Scroll State --------------------------------------------------------------------------------------------------------------------------------
+// -- Navigation & Scroll State ------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function initGlobalNavbar() {
         const nav = document.querySelector('.global-nav') || document.querySelector('nav');
         if (!nav) return;
@@ -1048,7 +1049,7 @@
         }
         hamburgerBtn.addEventListener('click', openMobileMenu);
 
-        // Highlight active route in navigation
+        // Active nav link
         const path = (window.location.pathname || '').toLowerCase();
         if (path.includes('/retail/')) {
             const studioLink = nav.querySelector('.nav-link[data-nav="retail"]');
@@ -1064,7 +1065,7 @@
             }
         }
 
-        // Scroll-edge Liquid Glass header elevation
+        // Header shadow on scroll
         const headerEl = document.querySelector('.site-header');
         if (headerEl) {
             const onScroll = () => {
@@ -1078,7 +1079,7 @@
             onScroll();
         }
 
-        // Store Name / Logo click (non-anchor fallback)
+        // Logo click
         const storeNameEl = nav.querySelector('.storeName');
         if (storeNameEl && storeNameEl.tagName !== 'A') {
             storeNameEl.style.cursor = 'pointer';
@@ -1161,7 +1162,7 @@
         }
     }
 
-// -- Scroll Reveal --------------------------------------------------------------------------------------------------------------------------------------------
+// -- Scroll Reveal -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function initScrollReveal() {
         const selector = '.categoryProductContainer, .specificFlowProductContainer, .studio-feature-band, .activitySectionBand, .giveback-impact-band, .product-features-section, .lifestyle-spotlight-section, .reviews-section, .related-products-section, .store-list-section, .store-services-section, .store-workshops-banner, .store-directory-section, .studio-info-section, .studio-sessions-section, .studio-siblings-section, .giveback-mission, .giveback-partners, .account-section, .event-highlights-section, .event-agenda-section, .event-prep-section, .reserve-info-section, .policy-body';
         const targets = document.querySelectorAll(selector);
@@ -1188,7 +1189,7 @@
         window.addEventListener('scroll', checkReveal);
     }
 
-// -- DOM Initialization ---------------------------------------------------------------------------------------------------------------------------------------
+// -- DOM Initialization -------------------------------------------------------------------------------------
     function mount() {
         ensureCartDrawerMarkup();
         ensureMobileMenuMarkup();

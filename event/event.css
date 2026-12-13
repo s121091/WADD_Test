@@ -36,7 +36,6 @@
 
 .subpage-back-btn:hover {
     text-decoration: underline;
-    text-underline-offset: 4px;
 }
 
 .subpage-breadcrumb {
@@ -49,7 +48,7 @@
     font-weight: 500;
 }
 
-/* -- Event Hero ----------------------------------- */
+/* -- Event Hero ------------------------------- */
 .detail-hero-card {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
@@ -86,8 +85,6 @@
     top: 14px;
     left: 14px;
     background: var(--hig-glass-bg-strong);
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
     color: var(--hig-label);
     padding: 5px 12px;
     border-radius: var(--radius-xs);
@@ -112,7 +109,7 @@
 
 .detail-title {
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-size: 3.25rem;
     font-weight: 600;
     letter-spacing: -0.028em;
     line-height: 1.08;
@@ -161,7 +158,6 @@
 .meta-value {
     font-size: 0.875rem;
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label);
     line-height: 1.4;
 }
@@ -301,7 +297,6 @@
 .timeline-time {
     font-size: 0.75rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
     color: var(--hig-accent);
     margin-bottom: 2px;
@@ -383,7 +378,6 @@
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-accent);
     flex-shrink: 0;
 }

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Details - PetSupper</title>
+    <link rel="stylesheet" href="../universalStyle.css">
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- -- Global Navigation ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+    <header class="site-header">
+        <nav class="global-nav" aria-label="Primary navigation">
+            <div class="nav-left">
+                <button type="button" class="nav-hamburger" id="nav-hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                </button>
+                <a href="../index.html#dog-favorites" class="nav-link" data-nav="dog">Dog</a>
+                <a href="../index.html#cat-favorites" class="nav-link" data-nav="cat">Cat</a>
+                <a href="../index.html#exotic-favorites" class="nav-link" data-nav="exotic">Exotic</a>
+                <a href="retail.html" class="nav-link" data-nav="retail">Studios</a>
+            </div>
+
+            <a href="../index.html" class="storeName">PetSupper</a>
+
+            <div class="nav-right">
+                <button type="button" class="nav-btn" id="nav-search-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <span class="nav-btn-label">Search</span>
+                </button>
+                <a href="../index.html#give-back" class="nav-link" data-nav="about">About</a>
+                <button type="button" class="nav-btn nav-cart-btn" id="nav-cart-btn" aria-label="Shopping Bag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="nav-btn-label">Cart</span>
+                    <span class="cart-nav-badge" id="cart-nav-badge" style="display:none;">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="studio-detail-page">
+<!-- -- Studio Title Header -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+        <section class="studio-header-band">
+            <a href="retail.html" class="studio-back-link" aria-label="Back to all studios">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </a>
+            <div class="studio-header-center">
+                <h1 class="studio-title" id="store-title">PetSupper Tsim Sha Tsui</h1>
+                <p class="studio-live-status" id="store-live-status">Checking hours...</p>
+            </div>
+            <span class="studio-header-spacer" aria-hidden="true"></span>
+        </section>
+
+<!-- -- Studio Hero Gallery ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+        <section class="studio-hero-stage" aria-label="Studio photo gallery">
+            <img id="store-hero-img" src="../img/store-tst-exterior.jpg" alt="PetSupper Flagship Studio storefront">
+            <button type="button" class="studio-carousel-btn studio-carousel-btn--prev" id="store-hero-prev" aria-label="Previous photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="studio-carousel-btn studio-carousel-btn--next" id="store-hero-next" aria-label="Next photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="studio-hero-caption" id="store-hero-caption">Studio Interior</div>
+            <div class="studio-carousel-dots" id="store-hero-dots" aria-label="Photo slides"></div>
+        </section>
+
+<!-- -- Three-Column Studio Info ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+        <section class="studio-info-section">
+            <div class="studio-info-col">
+                <h2>Address</h2>
+                <div class="studio-address-lines" id="store-address-lines">
+                    <p>Flagship Studio</p>
+                    <p>100 Canton Road</p>
+                    <p>Tsim Sha Tsui, Kowloon</p>
+                </div>
+                <p class="studio-transit-note" id="store-transit-note"></p>
+                <p class="studio-phone-row">
+                    <a href="tel:+85228128820" id="store-phone-link" class="studio-inline-link">2812 8820</a>
+                </p>
+                <div class="studio-address-actions">
+                    <a href="https://maps.apple.com/?q=100+Canton+Road+Tsim+Sha+Tsui+Hong+Kong" id="store-maps-link" class="studio-inline-link" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
+                </div>
+            </div>
+
+            <div class="studio-info-col">
+                <h2>Store Hours</h2>
+                <div class="studio-hours-list" id="store-hours-list" aria-label="Upcoming 7-day store hours"></div>
+            </div>
+
+            <div class="studio-info-col">
+                <h2>How can we help you?</h2>
+                <p class="studio-help-text" id="store-help-primary"></p>
+                <a href="../index.html#events" id="store-book-link" class="studio-inline-link">Book a studio session ›</a>
+                <p class="studio-help-text studio-help-secondary" id="store-help-secondary"></p>
+                <div class="studio-help-links">
+                    <a href="../index.html#give-back" class="studio-inline-link">Give Back ›</a>
+                    <a href="../index.html#shop-favorites" class="studio-inline-link">Pickup, Shipping &amp; Trade-In ›</a>
+                </div>
+            </div>
+        </section>
+
+<!-- -- Studio Workshops ------------------------------------------------------------------------------------------------------------ -->
+        <section class="studio-sessions-section">
+            <div class="studio-sessions-header">
+                <div>
+                    <h2>Weekend Studio Sessions</h2>
+                    <p class="studio-sessions-sub">Join small-group workshops and fittings across Hong Kong.</p>
+                </div>
+                <a href="../index.html#events" id="store-all-sessions-link" class="studio-inline-link">Reserve a session ›</a>
+            </div>
+            <div class="studio-sessions-grid" id="store-sessions-grid"></div>
+        </section>
+
+<!-- -- Other Studios ------------------------------------------------------------------ -->
+        <section class="studio-siblings-section">
+            <div class="studio-siblings-header">
+                <h2>Other Hong Kong Studios</h2>
+                <a href="retail.html" class="studio-inline-link">Compare all 4 studios ›</a>
+            </div>
+            <div class="studio-siblings-grid" id="store-siblings-grid"></div>
+        </section>
+    </main>
+
+<!-- -- Global Footer --------------------------------------------------------------------------------------------------------------- -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Shop</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../index.html#dog-favorites">Dog Essentials</a></li>
+                    <li><a href="../index.html#cat-favorites">Cat Collection</a></li>
+                    <li><a href="../index.html#exotic-favorites">Exotic Pet Habitats</a></li>
+                    <li><a href="../index.html#shop-favorites">All Essentials</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Studios &amp; Events</h2>
+                <ul class="footerLinkList">
+                    <li><a href="retail.html">Studio Locator</a></li>
+                    <li><a href="../index.html#events">Workshops &amp; Events</a></li>
+                    <li><a href="../index.html#events">Book Fitting Session</a></li>
+                    <li><a href="../index.html#give-back">Give Back Mission</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Support</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../index.html#shop-favorites">Member Center</a></li>
+                    <li><a href="store.html?id=tst">Flagship Canton Road</a></li>
+                    <li><a href="store.html?id=cwb">Causeway Bay Lounge</a></li>
+                    <li><a href="store.html?id=mk">Mong Kok Exotic Lab</a></li>
+                </ul>
+            </div>
+
+            <div class="footerBrandColumn">
+                <div class="footerLogoSlot">
+                    <span class=\"footerBrandWordmark\">PetSupper</span>
+                    <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
+                </div>
+                <form class="footerNewsletterForm">
+                    <input type="email" class="footerNewsletterInput" placeholder="Enter your email" required aria-label="Email Address">
+                    <button type="submit" class="footerNewsletterBtn">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footerSubBar">
+            <p class="footerCopyright">© 2026 PetSupper Studio Limited. Hong Kong.</p>
+            <div class="footerLegalLinks">
+                <a href="../index.html#shop-favorites">Refund Policy</a>
+                <a href="../index.html#shop-favorites">Privacy Policy</a>
+                <a href="../index.html#shop-favorites">Terms of Service</a>
+                <a href="../index.html#shop-favorites">Shipping Policy</a>
+            </div>
+        </div>
+    </footer>
+
+<!-- -- Scripts ------------------------------ -->
+    <script src="../shared/site-data.js"></script>
+    <script src="../shared/global-ui.js"></script>
+    <script src="store.js"></script>
+</body>
+</html>

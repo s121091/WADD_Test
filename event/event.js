@@ -1,4 +1,4 @@
-// -- PetSupper Event Details ----------------------------------------------------------------------------------------------------------------------------------
+// -- PetSupper Event Details -----------------------------------------------------------------------------------
 
 (function () {
     'use strict';
@@ -8,12 +8,12 @@
     const escapeHtml = UI.escapeHtml;
     const resolveImg = UI.resolveAssetPath;
 
-    // Determine Activity from URL Query (?event=...)
+    // Load event from URL
     const urlParams = new URLSearchParams(window.location.search);
     const eventId = urlParams.get('event') || 'puppy-socialization';
     const activity = DATA.getActivity(eventId) || DATA.getActivity('puppy-socialization');
 
-    // Update Meta Title & Breadcrumb
+    // Title & breadcrumb
     document.title = `${activity.title} - PetSupper Workshops`;
     const breadcrumbTitle = document.getElementById('detail-breadcrumb-title');
     if (breadcrumbTitle) breadcrumbTitle.textContent = activity.title;
@@ -97,7 +97,7 @@
         `).join('');
     }
 
-    // Preparation Checklist & Good to Know
+    // Checklist
     const prepNote = document.getElementById('detail-prep-note');
     if (prepNote) prepNote.textContent = activity.prepNote || 'Please arrive 10 minutes prior to session start.';
 

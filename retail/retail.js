@@ -7,12 +7,11 @@
     const showToast = UI.showToast;
     const searchInput = document.getElementById('studio-search-input');
     const searchBtn = document.getElementById('studio-search-btn');
-    const locationBtn = document.getElementById('use-location-btn');
     const studioCards = document.querySelectorAll('.store-card');
     const countBadge = document.getElementById('studio-count-badge');
     const cardsGrid = document.getElementById('studio-cards-grid');
 
-// -- Hong Kong Store Hours ------------------------------------------------------------------
+// -- Hong Kong Store Hours ------------------------------------------------------------------------------
     function getHKTime() {
         const now = new Date();
         const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
@@ -96,7 +95,7 @@
 
     updateAllStoreStatuses();
 
-// -- Search Filtering ----------------------------------------------------------------------------------
+// -- Search Filtering ---------------------------------------------------------------------------------------
     let searchQuery = '';
 
     function applyFilters() {
@@ -170,83 +169,6 @@
         searchBtn.addEventListener('click', () => {
             if (searchInput) searchQuery = searchInput.value;
             applyFilters();
-        });
-    }
-
-// -- Geolocation Distance ---------------------------------------------------------------------------------------
-    const STORE_COORDS = {
-        tst: { lat: 22.2974, lng: 114.1688, name: 'Tsim Sha Tsui Flagship' },
-        cwb: { lat: 22.2804, lng: 114.1856, name: 'Causeway Bay Feline Lounge' },
-        mk: { lat: 22.3182, lng: 114.1685, name: 'Mong Kok Exotic Studio' },
-        saikung: { lat: 22.3818, lng: 114.2736, name: 'Sai Kung Waterfront Lawn Pop-Up' }
-    };
-
-    function calculateDistanceKm(lat1, lon1, lat2, lon2) {
-        const R = 6371;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return R * c;
-    }
-
-    if (locationBtn) {
-        locationBtn.addEventListener('click', () => {
-            if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
-                showToast('Location access unavailable — please select a district below.');
-                if (searchInput) searchInput.focus();
-                return;
-            }
-
-            showToast('Detecting your location in Hong Kong...');
-
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    const userLat = position.coords.latitude;
-                    const userLng = position.coords.longitude;
-
-                    let closestId = null;
-                    let minDistance = Infinity;
-                    const coordKeys = Object.keys(STORE_COORDS);
-
-                    for (let i = 0; i < coordKeys.length; i++) {
-                        const storeId = coordKeys[i];
-                        const coords = STORE_COORDS[storeId];
-                        const dist = calculateDistanceKm(userLat, userLng, coords.lat, coords.lng);
-                        if (dist < minDistance) {
-                            minDistance = dist;
-                            closestId = storeId;
-                        }
-                    }
-
-                    if (closestId) {
-                        const closestStore = STORE_COORDS[closestId];
-                        const formattedDist = minDistance < 10 ? minDistance.toFixed(1) : Math.round(minDistance);
-
-                        searchQuery = '';
-                        if (searchInput) searchInput.value = '';
-                        applyFilters();
-
-                        const targetCard = document.querySelector(`.store-card[data-store-id="${closestId}"]`);
-                        if (targetCard) {
-                            UI.scrollToElement(targetCard);
-                            targetCard.classList.add('is-nearest-highlight');
-                            setTimeout(() => {
-                                targetCard.classList.remove('is-nearest-highlight');
-                            }, 3200);
-                        }
-
-                        showToast(`Nearest studio: ${closestStore.name} (${formattedDist} km away)`);
-                    }
-                },
-                () => {
-                    showToast('Location access unavailable — please select a district below.');
-                    if (searchInput) searchInput.focus();
-                },
-                { timeout: 8000, enableHighAccuracy: true }
-            );
         });
     }
 })();

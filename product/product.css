@@ -24,7 +24,6 @@
 
 .crumb-separator {
     color: var(--hig-label-tertiary);
-    user-select: none;
 }
 
 .crumb-active {
@@ -92,8 +91,6 @@
     height: 40px;
     border-radius: 50%;
     background-color: var(--hig-glass-bg-strong);
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
     border: 1px solid var(--hig-glass-stroke);
     display: flex;
     align-items: center;
@@ -153,7 +150,6 @@
 
 .perk-link:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 /* -- Step Configurator ----------------------- */
@@ -206,7 +202,7 @@
 
 .product-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-size: 2.75rem;
     font-weight: 600;
     letter-spacing: -0.028em;
     line-height: 1.08;
@@ -241,13 +237,11 @@
 .rating-score {
     font-size: 0.875rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label);
 }
 
 .rating-count {
     font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label-secondary);
 }
 
@@ -262,7 +256,7 @@
     color: var(--hig-accent);
 }
 
-/* -- Price Block ------------------ */
+/* -- Price Block ----------------- */
 .product-price-block {
     display: flex;
     align-items: baseline;
@@ -273,7 +267,6 @@
 .product-current-price {
     font-size: 1.75rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
     color: var(--hig-label);
 }
@@ -288,7 +281,6 @@
 .product-installment-note {
     font-size: 0.8125rem;
     color: var(--hig-label-secondary);
-    font-variant-numeric: tabular-nums;
     margin: 0;
 }
 
@@ -385,7 +377,6 @@
 
 .size-guide-btn:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 /* -- Wearable Size Tiles ------------------------------------------------------------------------------------------------------ */
@@ -483,7 +474,6 @@
 .dimension-chip-size {
     font-size: 0.8125rem;
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label);
 }
 
@@ -533,7 +523,7 @@
     font-weight: 600;
 }
 
-/* -- Quantity & Bag CTA ----------------------- */
+/* -- Quantity & Bag CTA ------------------- */
 .add-to-bag-actions-row {
     display: grid;
     grid-template-columns: 128px 1fr;
@@ -550,7 +540,6 @@
     padding: 12px 26px;
     font-size: 0.9375rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
 }
 
 .purchase-guarantees-list {
@@ -570,7 +559,7 @@
     align-items: center;
 }
 
-/* -- Specs Bento -------------------------- */
+/* -- Specs Bento ----------------------------------- */
 .product-specs-band {
     display: flex;
     flex-direction: column;
@@ -596,7 +585,7 @@
 
 .key-features-title {
     font-family: var(--font-display);
-    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    font-size: 2.25rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--hig-label);
@@ -633,10 +622,8 @@
     font-family: var(--font-display);
     font-size: 2rem;
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     line-height: 1;
     letter-spacing: -0.03em;
-    user-select: none;
 }
 
 .feature-body {
@@ -680,7 +667,7 @@
 
 .specs-intro-title {
     font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.2vw, 1.85rem);
+    font-size: 1.85rem;
     font-weight: 600;
     letter-spacing: -0.022em;
     line-height: 1.15;
@@ -749,12 +736,7 @@
     font-weight: 600;
     letter-spacing: -0.012em;
     color: var(--hig-label);
-    user-select: none;
     list-style: none;
-}
-
-.accordion-summary::-webkit-details-marker {
-    display: none;
 }
 
 .accordion-chevron {
@@ -809,7 +791,7 @@
 
 .spotlight-title {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+    font-size: 2.25rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.12;
@@ -896,7 +878,7 @@
 
 .reviews-section-title {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    font-size: 2.25rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--hig-label);
@@ -931,7 +913,6 @@
     font-family: var(--font-display);
     font-size: 3.25rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     letter-spacing: -0.03em;
     line-height: 1;
     color: var(--hig-label);
@@ -972,7 +953,6 @@
     align-items: center;
     gap: 12px;
     font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label-secondary);
 }
 
@@ -1094,7 +1074,6 @@
     color: var(--hig-label-secondary);
     max-width: 88px;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
@@ -1286,7 +1265,6 @@
     background: transparent;
     font-size: 0.8125rem;
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label-secondary);
     cursor: pointer;
     transition: background-color 0.15s var(--ease-apple), border-color 0.15s var(--ease-apple), color 0.15s var(--ease-apple);
@@ -1365,7 +1343,6 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
     text-align: left;
 }
 
@@ -1467,7 +1444,6 @@
     color: var(--hig-fill);
     cursor: pointer;
     transition: color 0.15s var(--ease-apple), transform 0.15s var(--ease-spring);
-    user-select: none;
     border-radius: var(--radius-xs);
 }
 
@@ -1497,7 +1473,7 @@
 
 .related-section-title {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-size: 2rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--hig-label);
@@ -1518,7 +1494,6 @@
 
 .related-browse-link:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .related-products-grid {
@@ -1571,35 +1546,30 @@
 .related-card-price {
     font-size: 0.875rem;
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label-secondary);
     white-space: nowrap;
 }
 
 .sticky-buy-bar {
     position: fixed;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%) translateY(24px);
     width: calc(100% - 32px);
     max-width: 720px;
     z-index: 90;
     background-color: var(--hig-glass-bg-strong);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
     border: 1px solid var(--hig-separator);
     border-radius: var(--radius-lg);
     box-shadow: var(--hig-glass-shadow);
     padding: 8px 10px 8px 20px;
     opacity: 0;
-    pointer-events: none;
     transition: opacity 0.22s var(--ease-apple), transform 0.3s var(--ease-spring);
 }
 
 .sticky-buy-bar.is-visible {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
-    pointer-events: auto;
 }
 
 .sticky-buy-inner {
@@ -1621,7 +1591,6 @@
     color: var(--hig-label);
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .sticky-buy-variant {
@@ -1629,7 +1598,6 @@
     color: var(--hig-label-secondary);
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .sticky-buy-actions {
@@ -1645,7 +1613,7 @@
     color: var(--hig-label);
 }
 
-/* -- Responsive Layout ------------------- */
+/* -- Responsive Layout ------------------------ */
 @media (max-width: 960px) {
     .product-order-layout {
         grid-template-columns: minmax(0, 1fr);

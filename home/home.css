@@ -1,10 +1,10 @@
 /* -- PetSupper Home Styles ------ */
 
-/* -- Hero Poster ------------------------------------------------------------------------------------------------------------ */
+/* -- Hero Poster ----------------------------------------------------------------------- */
 .hero-banner {
     position: relative;
     width: 100%;
-    min-height: clamp(500px, 64vh, 660px);
+    min-height: 660px;
     max-height: 680px;
     display: flex;
     align-items: flex-end;
@@ -14,7 +14,10 @@
 
 .hero-banner-visual {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     z-index: 1;
@@ -23,8 +26,11 @@
 .hero-banner-visual::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(16, 16, 18, 0.82) 0%, rgba(16, 16, 18, 0.46) 48%, rgba(16, 16, 18, 0.08) 100%);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(16, 16, 18, 0.42);
     z-index: 2;
 }
 
@@ -58,8 +64,6 @@
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.92);
     background-color: rgba(255, 255, 255, 0.16);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.24);
     padding: 5px 12px;
     border-radius: var(--radius-xs);
@@ -67,7 +71,7 @@
 
 .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+    font-size: 4.25rem;
     font-weight: 600;
     color: #FFFFFF;
     letter-spacing: -0.032em;
@@ -125,13 +129,10 @@
     color: #FFFFFF;
     font-weight: 500;
     font-size: 0.9375rem;
-    font-variant-numeric: tabular-nums;
     padding: 11px 24px;
     border-radius: var(--radius-control);
     border: none;
     cursor: pointer;
-    backdrop-filter: saturate(160%) blur(16px);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
     transition: background-color 0.2s var(--ease-apple), transform 0.18s var(--ease-spring);
 }
 
@@ -143,7 +144,7 @@
     transform: scale(0.98);
 }
 
-/* -- Category Filter Shelf --------------------------------------------------------- */
+/* -- Category Filter Shelf --------------------------------------------------- */
 .categoryProductContainer {
     max-width: 1280px;
     margin: 56px auto;
@@ -158,7 +159,6 @@
     flex-direction: column;
     align-items: stretch;
     cursor: pointer;
-    user-select: none;
     background: transparent;
     padding: 0;
     border: none;
@@ -278,7 +278,7 @@
 
 .flowProductSectionTitle {
     font-family: var(--font-display);
-    font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+    font-size: 2.125rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--hig-label);
@@ -327,7 +327,7 @@
     transform: scale(1.03);
 }
 
-/* -- Product Badges ------------------------------- */
+/* -- Product Badges ------------------------- */
 .flowProductBadge {
     position: absolute;
     top: 12px;
@@ -335,10 +335,7 @@
     max-width: calc(100% - 64px);
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
     background-color: var(--hig-glass-bg-strong);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
     color: var(--hig-label);
     border: 1px solid var(--hig-glass-stroke);
     font-size: 0.75rem;
@@ -348,7 +345,6 @@
     padding: 4px 10px;
     border-radius: var(--radius-xs);
     z-index: 2;
-    pointer-events: none;
 }
 
 /* -- Wishlist Button ------------------------------------------------------------------- */
@@ -360,8 +356,6 @@
     height: 38px;
     border-radius: 50%;
     background-color: var(--hig-glass-bg-strong);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
     border: 1px solid var(--hig-glass-stroke);
     display: flex;
     align-items: center;
@@ -394,8 +388,6 @@
     right: 12px;
     min-height: 38px;
     background-color: var(--hig-glass-bg-strong);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
     color: var(--hig-label);
     border: 1px solid var(--hig-glass-stroke);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
@@ -403,7 +395,6 @@
     padding: 8px 14px;
     font-size: 0.8125rem;
     font-weight: 600;
-    font-variant-numeric: tabular-nums;
     text-align: center;
     cursor: pointer;
     opacity: 0;
@@ -413,7 +404,7 @@
 }
 
 .flowProductCard:hover .flowProductQuickAddBtn,
-.flowProductCard:focus-within .flowProductQuickAddBtn {
+.flowProductCard:focus .flowProductQuickAddBtn {
     opacity: 1;
     transform: translateY(0);
 }
@@ -459,7 +450,6 @@
 .flowProductPrice {
     font-size: 0.9375rem;
     font-weight: 500;
-    font-variant-numeric: tabular-nums;
     color: var(--hig-label);
     white-space: nowrap;
     flex-shrink: 0;
@@ -469,9 +459,7 @@
     font-size: 0.8125rem;
     color: var(--hig-label-secondary);
     line-height: 1.42;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    display: block;
     overflow: hidden;
 }
 
@@ -488,7 +476,6 @@
     height: 30px;
     padding: 5px;
     background-clip: content-box;
-    background-origin: content-box;
     border-radius: 50%;
     cursor: pointer;
     border: 1.5px solid transparent;
@@ -565,7 +552,7 @@
 
 .studio-feature-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-size: 2.85rem;
     font-weight: 600;
     letter-spacing: -0.028em;
     color: var(--hig-label);
@@ -590,7 +577,7 @@
     margin-top: 8px;
 }
 
-/* -- Weekend Sessions ------------------------ */
+/* -- Weekend Sessions ------------------------------------------------------------------------------------------------- */
 .activitySectionBand {
     width: 100%;
     background-color: var(--hig-bg);
@@ -616,7 +603,7 @@
 
 .activitySectionTitle {
     font-family: var(--font-display);
-    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    font-size: 2.25rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--hig-label);
@@ -631,7 +618,6 @@
 
 .activityViewStudiosLink:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .activityContainer {
@@ -641,26 +627,162 @@
     padding: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 44px 28px;
+    gap: 16px;
 }
 
 .activity {
+    min-height: 580px;
+    background-color: var(--hig-bg-secondary);
+    border-radius: var(--radius-xl);
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    text-align: left;
-    justify-content: flex-start;
-    padding: 0;
-    background-color: transparent;
-    border: none;
-    overflow: visible;
+    align-items: center;
+    text-align: center;
+    padding-top: 44px;
+    overflow: hidden;
     position: relative;
 }
 
-.activityVisualArea {
+.activity.activityDarkTheme {
+    background-color: #0B0B0D;
+    color: #F5F5F7;
+    border: 1px solid var(--hig-separator);
+}
+
+.activityHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding: 0 28px;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius-lg);
+    z-index: 2;
+}
+
+.activityEyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--hig-label-secondary);
+}
+
+.activityDarkTheme .activityEyebrow,
+.activityDarkTheme .activitySlogan,
+.activityDarkTheme .activityStatusBadge {
+    color: #A1A1A6;
+}
+
+.activityTitle {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--hig-label);
+    margin: 2px 0 0 0;
+}
+
+.activityDarkTheme .activityTitle {
+    color: #F5F5F7;
+}
+
+.activitySlogan {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--hig-label-secondary);
+    max-width: 380px;
+    margin-bottom: 10px;
+}
+
+.activityButtonGroup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.activityBtnPrimary {
+    background-color: var(--hig-accent-fill);
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 9px 20px;
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s var(--ease-apple);
+}
+
+.activityBtnPrimary:hover {
+    background-color: var(--hig-accent-fill-hover);
+}
+
+.activityBtnSecondary {
+    background-color: transparent;
+    color: var(--hig-accent);
+    border: 1px solid var(--hig-accent);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: var(--radius-control);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple), border-color 0.2s var(--ease-apple);
+}
+
+.activityBtnSecondary:hover {
+    background-color: var(--hig-accent-fill);
+    border-color: var(--hig-accent-fill);
+    color: #FFFFFF;
+}
+
+.activityDarkTheme .activityBtnSecondary {
+    color: #E8846B;
+    border-color: #E8846B;
+}
+
+.activityDarkTheme .activityBtnSecondary:hover {
+    background-color: #E8846B;
+    border-color: #E8846B;
+    color: #0B0B0D;
+}
+
+.activityStatusBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--hig-label-secondary);
+}
+
+.activityStatusDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--hig-green);
+}
+
+.activityStatusDot.isWarning {
+    background-color: var(--hig-orange);
+}
+
+.activityVisualArea {
+    width: calc(100% - 32px);
+    flex: 1;
+    min-height: 290px;
+    margin: 28px auto 0 auto;
+    border-radius: 24px 24px 0 0;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -679,97 +801,6 @@
 
 .activity:hover .activityVisualArea img {
     transform: scale(1.025);
-}
-
-.activityHeader {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 6px;
-    padding: 16px 0 0 0;
-    width: 100%;
-}
-
-.activityMetaRow {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    width: 100%;
-    margin-bottom: 2px;
-    gap: 6px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    color: var(--hig-label-secondary);
-}
-
-.activityMetaSep {
-    color: var(--hig-label-tertiary);
-}
-
-.spots-left-text {
-    color: var(--hig-accent);
-    font-weight: 500;
-}
-
-.activityTitle {
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.1vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -0.022em;
-    line-height: 1.15;
-    color: var(--hig-label);
-    margin: 2px 0 0 0;
-}
-
-.activitySlogan {
-    font-size: 0.9375rem;
-    font-weight: 400;
-    margin-bottom: 4px;
-    color: var(--hig-label-secondary);
-}
-
-.activityButtonGroup {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 20px;
-    margin-top: 6px;
-    flex-wrap: wrap;
-}
-
-.activityBtnPrimary {
-    padding: 4px 0;
-    color: var(--hig-accent);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    transition: opacity 0.15s var(--ease-apple);
-}
-
-.activityBtnPrimary:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.activityBtnSecondary {
-    padding: 4px 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--hig-label-secondary);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    background-color: transparent;
-    transition: color 0.15s var(--ease-apple);
-}
-
-.activityBtnSecondary:hover {
-    color: var(--hig-label);
-    text-decoration: underline;
-    text-underline-offset: 4px;
 }
 
 /* -- Give Back Band ---------------------- */
@@ -814,7 +845,7 @@
 
 .giveback-impact-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-size: 2.75rem;
     font-weight: 600;
     letter-spacing: -0.028em;
     line-height: 1.08;
@@ -842,7 +873,7 @@
     display: block;
 }
 
-/* -- Responsive Layout ----------------------------------------------------------------------------------------------------- */
+/* -- Responsive Layout ------------------------ */
 @media (max-width: 860px) {
     .flowProductGrid {
         grid-template-columns: repeat(2, 1fr);
@@ -875,7 +906,7 @@
     }
 
     .hero-banner-visual::after {
-        background: linear-gradient(180deg, rgba(16, 16, 18, 0.16) 0%, rgba(16, 16, 18, 0.72) 56%, rgba(16, 16, 18, 0.90) 100%);
+        background-color: rgba(16, 16, 18, 0.52);
     }
 
     .hero-banner-visual img {
@@ -965,8 +996,6 @@
         font-size: 0.8125rem;
         white-space: nowrap;
         box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
     }
 
     .categoryProductContainer {
@@ -979,7 +1008,26 @@
         padding: 40px 20px 36px 20px;
     }
 
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .studio-feature-title,
+    .giveback-impact-title {
+        font-size: 2rem;
+    }
+
+    .activity {
+        min-height: 480px;
+        padding-top: 32px;
+    }
+
+    .activityVisualArea {
+        min-height: 230px;
+        width: calc(100% - 20px);
+    }
+
     .activityTitle {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
     }
 }

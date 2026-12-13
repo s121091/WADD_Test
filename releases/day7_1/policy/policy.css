@@ -1,0 +1,79 @@
+/* -- PetSupper Policy Styles ------ */
+
+.policy-page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 64px 24px 96px 24px;
+}
+
+.policy-page-title {
+    font-family: var(--font-display);
+    font-size: 2.375rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--hig-label);
+    margin-bottom: 48px;
+}
+
+.policy-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid black;
+}
+
+.policy-body h2 {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--hig-label);
+    margin-top: 16px;
+    margin-bottom: -8px;
+}
+
+.policy-body a {
+    color: var(--hig-accent);
+    text-decoration: none;
+}
+
+.policy-body a:hover {
+    text-decoration: underline;
+}
+
+.policy-body p {
+    font-size: 0.9375rem;
+    line-height: 1.72;
+    color: var(--hig-label-secondary);
+    margin: 0;
+}
+
+.policy-body ul {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.68;
+    color: var(--hig-label-secondary);
+    margin: 0;
+}
+
+.policy-body strong {
+    color: var(--hig-label);
+    font-weight: 600;
+}
+
+/* -- Responsive Layout ---------- */
+@media (max-width: 640px) {
+    .policy-page {
+        padding: 44px 20px 72px 20px;
+    }
+
+    .policy-page-title {
+        margin-bottom: 32px;
+    }
+}

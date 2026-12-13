@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshops &amp; Events - PetSupper</title>
+    <link rel="stylesheet" href="../universalStyle.css">
+    <link rel="stylesheet" href="event.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- -- Global Navigation ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+    <header class="site-header">
+        <nav class="global-nav" aria-label="Primary navigation">
+            <div class="nav-left">
+                <button type="button" class="nav-hamburger" id="nav-hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line></svg>
+                </button>
+                <a href="../index.html#dog-favorites" class="nav-link" data-nav="dog">Dog</a>
+                <a href="../index.html#cat-favorites" class="nav-link" data-nav="cat">Cat</a>
+                <a href="../index.html#exotic-favorites" class="nav-link" data-nav="exotic">Exotic</a>
+                <a href="../retail/retail.html" class="nav-link" data-nav="retail">Studios</a>
+            </div>
+
+            <a href="../index.html" class="storeName">PetSupper</a>
+
+            <div class="nav-right">
+                <button type="button" class="nav-btn" id="nav-search-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <span class="nav-btn-label">Search</span>
+                </button>
+                <a href="../index.html#give-back" class="nav-link" data-nav="about">About</a>
+                <button type="button" class="nav-btn nav-cart-btn" id="nav-cart-btn" aria-label="Shopping Bag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="nav-btn-label">Cart</span>
+                    <span class="cart-nav-badge" id="cart-nav-badge" style="display:none;">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="subpage-view">
+        <div class="subpage-container">
+            <div class="subpage-topbar">
+                <button type="button" class="subpage-back-btn" id="btn-back-from-detail">
+                    ‹ Back to Workshops
+                </button>
+                <div class="subpage-breadcrumb">
+                    <span>Events &amp; Workshops</span> › <strong id="detail-breadcrumb-title">Workshop Details</strong>
+                </div>
+            </div>
+
+<!-- -- Event Hero ------------------------------------------------------------------------------------------------------------------------------------ -->
+            <section class="detail-hero-card">
+                <div class="detail-hero-visual">
+                    <img id="detail-hero-img" src="../img/activity-puppy.jpg" alt="Event Banner">
+                    <div class="detail-spots-pill" id="detail-spots-badge">Limited Slots</div>
+                </div>
+                <div class="detail-hero-content">
+                    <span class="detail-eyebrow" id="detail-eyebrow">Sat, Dec 12 · Tsim Sha Tsui</span>
+                    <h1 class="detail-title" id="detail-title">Workshop Title</h1>
+                    <p class="detail-slogan" id="detail-slogan">Step into perfect fit.</p>
+                    <p class="detail-summary" id="detail-summary">
+                        Hands-on studio workshop covering fit, handling, and everyday care.
+                    </p>
+                    <div class="detail-meta-grid">
+                        <div class="detail-meta-item">
+                            <span class="meta-label">Date & Time</span>
+                            <strong class="meta-value" id="detail-time">Sat, Dec 12, 2026</strong>
+                        </div>
+                        <div class="detail-meta-item">
+                            <span class="meta-label">Studio Location</span>
+                            <strong class="meta-value" id="detail-location">PetSupper Studio</strong>
+                        </div>
+                        <div class="detail-meta-item">
+                            <span class="meta-label">Suitable For</span>
+                            <strong class="meta-value" id="detail-pet-type">Companions & Pet Parents</strong>
+                        </div>
+                        <div class="detail-meta-item">
+                            <span class="meta-label">Entry Fee</span>
+                            <strong class="meta-value" id="detail-fee">Complimentary</strong>
+                        </div>
+                    </div>
+                    <div class="detail-cta-row">
+                        <a href="../reservation/reservation.html?event=puppy-socialization" class="button" id="detail-go-reserve-btn">Reserve Your Spot</a>
+                        <button type="button" class="buttonStroke" id="detail-back-home-btn">Explore Other Sessions</button>
+                    </div>
+                </div>
+            </section>
+
+<!-- -- Event Details Grid ------------------------------------------------------------------------------------------------------ -->
+            <div class="detail-sections-grid">
+                <div class="detail-card">
+                    <h2 class="detail-section-heading">What You'll Learn & Take Home</h2>
+                    <ul class="detail-highlights-list" id="detail-highlights-list"></ul>
+
+                    <div class="detail-instructor-box">
+                        <span class="instructor-badge">Lead Specialist</span>
+                        <strong id="detail-instructor-name">Specialist Name</strong>
+                        <p id="detail-instructor-bio">Certified behaviorist leading fear-free workshops across Hong Kong studios.</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <h2 class="detail-section-heading">Workshop Agenda & Schedule</h2>
+                    <ul class="detail-timeline" id="detail-agenda-list"></ul>
+                </div>
+            </div>
+
+<!-- -- Safety Checklist ----------------------------------------------------------------------------------------------------------------------------------- -->
+            <section class="detail-card detail-prep-banner">
+                <div class="prep-header-block">
+                    <h2 class="detail-section-heading">Preparation & Studio Safety</h2>
+                    <p id="detail-prep-note">Please bring your companion's health card and arrive 10 minutes prior to session start.</p>
+                </div>
+
+                <div class="prep-grid-columns">
+                    <div class="prep-col">
+                        <h3 class="prep-col-title">Required Items</h3>
+                        <ul class="prep-items-list" id="detail-prep-items"></ul>
+                    </div>
+                    <div class="prep-col">
+                        <h3 class="prep-col-title">Good to Know</h3>
+                        <ul class="prep-items-list" id="detail-good-to-know"></ul>
+                    </div>
+                </div>
+
+                <div class="prep-action-row">
+                    <a href="../reservation/reservation.html?event=puppy-socialization" class="button" id="detail-bottom-reserve-btn">Proceed to Reservation</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+<!-- -- Global Footer --------------------------------------------------------------------------------------------------------------- -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Shop</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../index.html#dog-favorites">Dog Essentials</a></li>
+                    <li><a href="../index.html#cat-favorites">Cat Collection</a></li>
+                    <li><a href="../index.html#exotic-favorites">Exotic Pet Habitats</a></li>
+                    <li><a href="../index.html#shop-favorites">All Essentials</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Studios & Events</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../retail/retail.html">Studio Locator</a></li>
+                    <li><a href="../index.html#events">Workshops & Events</a></li>
+                    <li><a href="../reservation/reservation.html">Book Fitting Session</a></li>
+                    <li><a href="../index.html#give-back">Give Back Mission</a></li>
+                </ul>
+            </div>
+
+            <div class="footerColumn">
+                <h2 class="footerColumnTitle">Support</h2>
+                <ul class="footerLinkList">
+                    <li><a href="../index.html#shop-favorites">Member Center</a></li>
+                    <li><a href="../retail/store.html?id=tst">Flagship Canton Road</a></li>
+                    <li><a href="../retail/store.html?id=cwb">Causeway Bay Lounge</a></li>
+                    <li><a href="../retail/store.html?id=mk">Mong Kok Exotic Lab</a></li>
+                </ul>
+            </div>
+
+            <div class="footerBrandColumn">
+                <div class="footerLogoSlot">
+                    <span class=\"footerBrandWordmark\">PetSupper</span>
+                    <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
+                </div>
+                <form class="footerNewsletterForm">
+                    <input type="email" class="footerNewsletterInput" placeholder="Enter your email" required aria-label="Email Address">
+                    <button type="submit" class="footerNewsletterBtn">Join</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footerSubBar">
+            <p class="footerCopyright">© 2026 PetSupper Studio Limited. Hong Kong.</p>
+            <div class="footerLegalLinks">
+                <a href="../index.html#shop-favorites">Refund Policy</a>
+                <a href="../index.html#shop-favorites">Privacy Policy</a>
+                <a href="../index.html#shop-favorites">Terms of Service</a>
+                <a href="../index.html#shop-favorites">Shipping Policy</a>
+            </div>
+        </div>
+    </footer>
+
+<!-- -- Scripts ------------------------------ -->
+    <script src="../shared/site-data.js"></script>
+    <script src="../shared/global-ui.js"></script>
+    <script src="event.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// -- PetSupper Reservation Logic ------------------------------------------------------------------------------------------------------------------------------
+// -- PetSupper Reservation Logic ---------
 
 (function () {
     'use strict';
@@ -52,7 +52,7 @@
         `).join('');
     }
 
-// -- Bookings & Mode Switch -----------------------------------------------------------------------------------------------------------------------------------
+// -- Bookings & Mode Switch --------------------------------------------------------------------------------------------------------------------------------------------
     const BOOKINGS_STORAGE_KEY = 'petsupper_bookings';
 
     function getStoredBookings() {
@@ -314,15 +314,19 @@
         if (modeWorkshopBtn) {
             if (mode === 'workshop') {
                 modeWorkshopBtn.classList.add('is-active');
+                modeWorkshopBtn.setAttribute('aria-checked', 'true');
             } else {
                 modeWorkshopBtn.classList.remove('is-active');
+                modeWorkshopBtn.setAttribute('aria-checked', 'false');
             }
         }
         if (modeFittingBtn) {
             if (mode === 'fitting') {
                 modeFittingBtn.classList.add('is-active');
+                modeFittingBtn.setAttribute('aria-checked', 'true');
             } else {
                 modeFittingBtn.classList.remove('is-active');
+                modeFittingBtn.setAttribute('aria-checked', 'false');
             }
         }
 
@@ -347,7 +351,7 @@
 
     setMode('workshop');
 
-// -- Form Submit & Pass ---------------------------------------------------------------------------------------------------
+// -- Form Submit & Pass -----------------------------------------------------------------------------------------------
     const form = document.getElementById('reserve-form');
     const confirmPanel = document.getElementById('confirmation-panel');
     const confirmDetails = document.getElementById('confirm-details');

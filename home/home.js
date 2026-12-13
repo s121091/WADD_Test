@@ -1,4 +1,4 @@
-// -- PetSupper Home Logic -------------------------------------------------------------------------------------------------------------------------------------
+// -- PetSupper Home Logic ----------------------------------------------------
 
 (function () {
     'use strict';
@@ -26,7 +26,7 @@
         return false;
     }
 
-// -- Wishlist State --------------------------------------------------------------------------
+// -- Wishlist State ------------------------------------------------------------------------
     let favorites = new Set();
     try {
         favorites = new Set(JSON.parse(localStorage.getItem('petsupper_favorites') || '[]'));
@@ -73,7 +73,7 @@
         }
     }
 
-// -- Product Grid ---------------------------------------------------------------------------------------------------------------------------------------------
+// -- Product Grid ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     const sectionExpanded = {
         dog: false,
         cat: false,
@@ -272,7 +272,7 @@
 
     renderProducts();
 
-// -- View All Toggles -------------------------------------------------
+// -- View All Toggles -----------------------------------------------------
     const viewAllBtns = document.querySelectorAll('.flowProductViewAllBtn');
     for (let i = 0; i < viewAllBtns.length; i++) {
         const btn = viewAllBtns[i];
@@ -285,7 +285,7 @@
         });
     }
 
-// -- Companion Filter --------------------------------------------------------------------------------------------------------------
+// -- Companion Filter ----------------------------------------------------------------------------------------------------------------
     function setCompanionFilter(companion) {
         activeCompanionFilter = companion || 'all';
         const compBtns = document.querySelectorAll('.companion-switch-btn');
@@ -386,7 +386,7 @@
         });
     }
 
-// -- Hero Quick Add ---------------------------------------------------------------
+// -- Hero Quick Add ------------------------------------------------------------------------------------------------------
     const heroQuickAddBtn = document.getElementById('hero-quick-add-btn');
     if (heroQuickAddBtn) {
         heroQuickAddBtn.addEventListener('click', () => {
@@ -407,7 +407,7 @@
         });
     }
 
-// -- Modal Helpers ------------------------------------------------------------------------------------
+// -- Modal Helpers ----------------------------------------------------------------------------------------------
     function openModal(id, focusTargetSelector) {
         const modal = document.getElementById(id);
         if (!modal) return;
@@ -511,7 +511,7 @@
         });
     }
 
-// -- Profile Modal --------------------------------------------------------------------------------------------------------------------------------------------
+// -- Profile Modal ----------------------------------------------------
     const profileToShopBtn = document.getElementById('profile-to-shop');
     if (profileToShopBtn) {
         profileToShopBtn.addEventListener('click', () => {

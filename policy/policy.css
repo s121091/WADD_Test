@@ -1,4 +1,4 @@
-/* -- PetSupper Policy Styles -------------------- */
+/* -- PetSupper Policy Styles ------ */
 
 .policy-page {
     max-width: 640px;
@@ -8,7 +8,7 @@
 
 .policy-page-title {
     font-family: var(--font-display);
-    font-size: clamp(1.875rem, 3.2vw, 2.375rem);
+    font-size: 2.375rem;
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.15;
@@ -24,7 +24,6 @@
 }
 
 .policy-body h2 {
-    scroll-margin-top: 84px;
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 600;
@@ -67,7 +66,7 @@
     font-weight: 600;
 }
 
-/* -- Responsive Layout ------------- */
+/* -- Responsive Layout ---------- */
 @media (max-width: 640px) {
     .policy-page {
         padding: 44px 20px 72px 20px;

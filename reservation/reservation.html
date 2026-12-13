@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reserve Studio Appointment - PetSupper</title>
     <link rel="stylesheet" href="../universalStyle.css">
     <link rel="stylesheet" href="reservation.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-<!-- -- Global Navigation ---------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Global Navigation ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
     <header class="site-header">
         <nav class="global-nav" aria-label="Primary navigation">
             <div class="nav-left">
@@ -65,7 +64,7 @@
                 </div>
             </section>
 
-<!-- -- Upcoming Bookings ----------------------------------------------------------------------------- -->
+<!-- -- Upcoming Bookings ------------------------------------------------------------------------------------------ -->
             <section class="schedule-section" id="my-bookings" style="display: none;">
                 <div class="schedule-heading-row">
                     <h2 class="section-heading">Upcoming Bookings</h2>
@@ -82,7 +81,7 @@
                 </div>
 
                 <div class="schedule-card" id="schedule-box">
-<!-- -- Appointment Mode ----------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Appointment Mode ----------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
                     <div class="appointment-mode-block">
                         <span class="field-label">Appointment Mode</span>
                         <div class="mode-pills-row hig-segmented-control" role="radiogroup" aria-label="Appointment Mode">
@@ -91,27 +90,23 @@
                         </div>
                     </div>
 
-<!-- -- Day Selector ------------------------------------------------------------------------------------------------------- -->
+<!-- -- Day Selector ------------------------------------------------------------------------------------------------------------- -->
                     <div class="day-select-block">
                         <div class="field-label-row">
                             <h3 class="field-label">Select Date</h3>
                             <span class="field-mode-hint" id="reserve-date-hint">Showing workshop session dates</span>
                         </div>
-                        <div class="day-circles" id="reserve-day-circles" role="radiogroup" aria-label="Select appointment day">
-                            <!-- Populated by reservation.js -->
-                        </div>
+                        <div class="day-circles" id="reserve-day-circles" role="radiogroup" aria-label="Select appointment day"></div>
                     </div>
 
-<!-- -- Time Selector ------------------------------------------------------------------------------------ -->
+<!-- -- Time Selector --------------------------------------------------------------------------------------------- -->
                     <div class="time-select-block">
                         <div class="field-label-row">
                             <h3 class="field-label">Available Time Slots</h3>
                             <span class="field-sublabel">Hong Kong Time (GMT+8)</span>
                         </div>
                         <div class="select-wrapper">
-                            <select id="reserve-time-select" class="time-select" aria-label="Available times">
-                                <!-- Populated by mode -->
-                            </select>
+                            <select id="reserve-time-select" class="time-select" aria-label="Available times"></select>
                         </div>
                     </div>
 
@@ -140,7 +135,7 @@
                         </div>
                     </form>
 
-<!-- -- Confirmation Pass ---------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Confirmation Pass ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
                     <div id="confirmation-panel" class="confirmation-panel" style="display: none;">
                         <div class="confirm-header">
                             <div class="confirm-check-circle">
@@ -200,7 +195,7 @@
         </div>
     </main>
 
-<!-- -- Global Footer ------------------------------------------------------------------- -->
+<!-- -- Global Footer --------------------------------------------------------------------------------------------------------------- -->
     <footer>
         <div class="footer-grid">
             <div class="footerColumn">
@@ -235,10 +230,7 @@
 
             <div class="footerBrandColumn">
                 <div class="footerLogoSlot">
-<!-- -- Wordmark SVG --------------------------------------------------------------------------------------------------------------------------------------- -->
-                    <svg width="150" height="28" viewBox="0 0 150 28" fill="currentColor" role="img" aria-label="PetSupper">
-                        <text x="0" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.03em" fill="currentColor">PetSupper</text>
-                    </svg>
+                    <span class=\"footerBrandWordmark\">PetSupper</span>
                     <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
                 </div>
                 <form class="footerNewsletterForm">

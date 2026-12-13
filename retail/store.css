@@ -4,7 +4,7 @@
     width: 100%;
 }
 
-/* -- Header Band ------------------- */
+/* -- Header Band ------------------------------------ */
 .studio-header-band {
     max-width: 1120px;
     margin: 0 auto;
@@ -37,7 +37,7 @@
 
 .studio-title {
     font-family: var(--font-display);
-    font-size: clamp(1.875rem, 3.6vw, 2.5rem);
+    font-size: 2.5rem;
     font-weight: 600;
     letter-spacing: -0.028em;
     line-height: 1.12;
@@ -48,7 +48,6 @@
 .studio-live-status {
     font-size: 0.9375rem;
     color: var(--hig-label-secondary);
-    font-variant-numeric: tabular-nums;
     margin: 0;
 }
 
@@ -56,7 +55,7 @@
     color: var(--hig-green);
 }
 
-/* -- Hero Gallery ------------------ */
+/* -- Hero Gallery -------------------------------------------------------------------- */
 .studio-hero-stage {
     position: relative;
     width: 100%;
@@ -90,8 +89,6 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
     box-shadow: var(--hig-glass-shadow);
     transition: transform 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
     z-index: 3;
@@ -119,8 +116,6 @@
     color: #FFFFFF;
     font-size: 0.8125rem;
     font-weight: 500;
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
     z-index: 3;
 }
 
@@ -135,8 +130,6 @@
     padding: 6px 10px;
     border-radius: var(--radius-pill);
     background: rgba(20, 20, 22, 0.45);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     z-index: 3;
 }
 
@@ -156,7 +149,7 @@
     transform: scale(1.25);
 }
 
-/* -- Three-Column Info Band -------- */
+/* -- Three-Column Info Band ------------- */
 .studio-info-section {
     max-width: 1040px;
     margin: 0 auto;
@@ -206,14 +199,13 @@
     font-weight: 500;
     color: var(--hig-accent);
     text-decoration: none;
-    font-variant-numeric: tabular-nums;
 }
 
 .studio-inline-link:hover {
     text-decoration: underline;
 }
 
-/* -- Store Hours Table ------------- */
+/* -- Store Hours Table -------------- */
 .studio-hours-list {
     display: flex;
     flex-direction: column;
@@ -227,7 +219,6 @@
     font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--hig-label-secondary);
-    font-variant-numeric: tabular-nums;
 }
 
 .studio-hour-row.is-today {
@@ -239,7 +230,7 @@
     text-align: left;
 }
 
-/* -- Help Column ------------------- */
+/* -- Help Column ----------------- */
 .studio-help-text {
     font-size: 0.9375rem;
     line-height: 1.6;
@@ -257,7 +248,7 @@
     gap: 8px;
 }
 
-/* -- Sessions Shelf ---------------- */
+/* -- Sessions Shelf ----------------------- */
 .studio-sessions-section,
 .studio-siblings-section {
     max-width: 1040px;
@@ -363,7 +354,7 @@
     align-items: center;
 }
 
-/* -- Sibling Studios --------------- */
+/* -- Sibling Studios -------------------------------------------------------------------------------------------------- */
 .studio-siblings-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -434,10 +425,9 @@
     padding-top: 18px;
     font-size: 0.875rem;
     color: var(--hig-label-secondary);
-    font-variant-numeric: tabular-nums;
 }
 
-/* -- Responsive Layout ------------- */
+/* -- Responsive Layout ---------- */
 @media (max-width: 900px) {
     .studio-header-band {
         padding: 28px 20px 24px 20px;

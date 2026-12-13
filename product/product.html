@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop - PetSupper</title>
     <link rel="stylesheet" href="../universalStyle.css">
     <link rel="stylesheet" href="product.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-<!-- -- Global Navigation ---------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Global Navigation ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
     <header class="site-header">
         <nav class="global-nav" aria-label="Primary navigation">
             <div class="nav-left">
@@ -65,7 +64,7 @@
 <!-- -- Product Configurator ------------- -->
         <section class="product-order-layout">
             
-<!-- -- Product Gallery ------------------------------------------------------------------------------------------------------------------------------------ -->
+<!-- -- Product Gallery ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
             <div class="product-gallery-sticky">
                 <div class="product-main-visual">
                     <img id="product-main-img" src="../img/dog-1.jpg" alt="PetSupper Product">
@@ -76,7 +75,7 @@
                     </button>
                 </div>
 
-<!-- -- Studio Perks --------------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Studio Perks -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
                 <div class="product-gallery-perks">
                     <div class="perk-item">
                         <div class="perk-text">
@@ -108,8 +107,8 @@
                         Built for everyday comfort and lasting wear.
                     </p>
 
-<!-- -- Rating Summary ------------------------------------------------------------------------------------------------------------------------------------- -->
-                    <div class="product-rating-row" id="product-rating-jump" role="button" tabindex="0" title="Jump to customer reviews">
+<!-- -- Rating Summary ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ -->
+                    <a href="#customer-reviews" class="product-rating-row" id="product-rating-jump" title="Jump to customer reviews">
                         <div class="rating-stars" aria-label="5 out of 5 stars">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -120,7 +119,7 @@
                         <span class="rating-score">4.9</span>
                         <span class="rating-count" id="product-rating-count">(1,248 Reviews)</span>
                         <span class="rating-jump-arrow">↓</span>
-                    </div>
+                    </a>
 
 <!-- -- Price Block ---------------------------------------------------------------------------------------------------------------- -->
                     <div class="product-price-block">
@@ -144,7 +143,7 @@
 
                 <div class="purchase-divider"></div>
 
-<!-- -- Sizing / Dimensions -------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Sizing / Dimensions ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
                 <div class="purchase-step-block">
                     <div class="step-header-row">
                         <div class="step-title-group">
@@ -160,15 +159,11 @@
 
 <!-- -- Size Selector --------------------------- -->
                     <div id="product-size-container">
-<!-- -- Wearable Sizes ---------------------------------------------------------------------------------------------- -->
-                        <div class="product-size-grid" id="product-size-grid" role="radiogroup" aria-label="Select size">
-                            <!-- Dynamically populated -->
-                        </div>
+<!-- -- Wearable Sizes ---------------------------------------------------------------------------------------------------- -->
+                        <div class="product-size-grid" id="product-size-grid" role="radiogroup" aria-label="Select size"></div>
 
-<!-- -- Dimensions ----------------------------------------------------------------------------------------------------------------------------------------- -->
-                        <div class="product-dimension-grid" id="product-dimension-grid" role="radiogroup" aria-label="Select dimensions" style="display: none;">
-                            <!-- Dynamically populated -->
-                        </div>
+<!-- -- Dimensions ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+                        <div class="product-dimension-grid" id="product-dimension-grid" role="radiogroup" aria-label="Select dimensions" style="display: none;"></div>
 
 <!-- -- Accessory Spec ---------------------------------------------------------------------------------- -->
                         <div class="product-accessory-box" id="product-accessory-box" style="display: none;">
@@ -216,16 +211,14 @@
             </div>
         </section>
 
-<!-- -- Specs & Details ------------------------------------------------------------------------------------------------------------------------------------ -->
+<!-- -- Specs & Details ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
         <section class="product-specs-band">
             <div class="key-features-section">
                 <div class="specs-section-header">
                     <span class="eyebrow-tag">Design &amp; Craft</span>
                     <h2 class="key-features-title">Key Features</h2>
                 </div>
-                <div class="key-features-grid" id="key-features-grid">
-                    <!-- Populated from getCategorySpec -->
-                </div>
+                <div class="key-features-grid" id="key-features-grid"></div>
             </div>
 
             <div class="specs-accordions-layout">
@@ -312,9 +305,7 @@
                 <p class="spotlight-sub" id="spotlight-sub">Tested across Hong Kong city walks, studios, and nature trails.</p>
             </div>
 
-            <div class="spotlight-cards-grid" id="spotlight-cards-grid">
-                <!-- Populated per species -->
-            </div>
+            <div class="spotlight-cards-grid" id="spotlight-cards-grid"></div>
         </section>
 
 <!-- -- Customer Reviews ---------------------------------------------------------------------------- -->
@@ -332,7 +323,7 @@
 <!-- -- Rating Scorecard ------------------- -->
             <div class="reviews-scorecard-grid">
                 
-<!-- -- Score Box ------------------------------------------------------------------------------------------------------------------------------------------ -->
+<!-- -- Score Box ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
                 <div class="scorecard-main-box">
                     <div class="scorecard-big-number">4.9</div>
                     <div class="scorecard-stars" aria-label="5 out of 5 stars">
@@ -387,19 +378,15 @@
                     </div>
                 </div>
 
-<!-- -- Fit Perception ------------------------------------------- -->
-                <div class="scorecard-fit-box" id="scorecard-fit-box">
-                    <!-- Dynamic fit perception -->
-                </div>
+<!-- -- Fit Perception ------------------------------------------------- -->
+                <div class="scorecard-fit-box" id="scorecard-fit-box"></div>
 
             </div>
 
 <!-- -- Variant Gallery ------------------------------------------------------------------ -->
             <div class="customer-photos-strip">
                 <h3 class="customer-photos-title">Studio Variant Gallery (#PetSupperGear)</h3>
-                <div class="photos-thumbnails-row" id="photos-thumbnails-row">
-                    <!-- Variant swatches -->
-                </div>
+                <div class="photos-thumbnails-row" id="photos-thumbnails-row"></div>
             </div>
 
 <!-- -- Review Filters ----------------------------------------------------------------------------------------------------------------------- -->
@@ -435,9 +422,7 @@
                 </div>
                 <a href="../index.html#shop-favorites" class="related-browse-link">Browse all gear ›</a>
             </div>
-            <div class="related-products-grid" id="related-products-grid">
-                <!-- Populated by product.js -->
-            </div>
+            <div class="related-products-grid" id="related-products-grid"></div>
         </section>
 
     </main>
@@ -456,7 +441,7 @@
         </div>
     </div>
 
-<!-- -- Size Guide Modal ----------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Size Guide Modal ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
     <div class="app-modal" id="size-guide-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="size-guide-modal-title">
         <div class="modal-backdrop"></div>
         <div class="modal-dialog size-guide-dialog">
@@ -473,9 +458,7 @@
                     Measure your companion around the widest part of their ribcage behind the front legs for optimal fit.
                 </p>
 
-                <div class="size-chart-table-wrap" id="size-chart-table-wrap">
-                    <!-- Populated per species -->
-                </div>
+                <div class="size-chart-table-wrap" id="size-chart-table-wrap"></div>
 
                 <div class="size-tip-box" id="size-tip-box">
                     <strong>Specialist Tip:</strong> If your companion is between sizes, size up for comfort, or drop into any studio for a free 1-on-1 fitting.
@@ -487,7 +470,7 @@
         </div>
     </div>
 
-<!-- -- Write Review Modal --------------------------------------------------------------------------------------------------------------------------------- -->
+<!-- -- Write Review Modal ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
     <div class="app-modal" id="write-review-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="write-review-modal-title">
         <div class="modal-backdrop"></div>
         <div class="modal-dialog write-review-dialog">
@@ -540,7 +523,7 @@
         </div>
     </div>
 
-<!-- -- Global Footer --------------------------------------------------------------------- -->
+<!-- -- Global Footer --------------------------------------------------------------------------------------------------------------- -->
     <footer>
         <div class="footer-grid">
             <div class="footerColumn">
@@ -575,10 +558,7 @@
 
             <div class="footerBrandColumn">
                 <div class="footerLogoSlot">
-<!-- -- Wordmark SVG --------------------------------------------------------------------------------------------------------------------------------------- -->
-                    <svg width="150" height="28" viewBox="0 0 150 28" fill="currentColor" role="img" aria-label="PetSupper">
-                        <text x="0" y="21" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.03em" fill="currentColor">PetSupper</text>
-                    </svg>
+                    <span class=\"footerBrandWordmark\">PetSupper</span>
                     <p class="footerBrandText">Everyday essentials for dogs, cats &amp; small companions. Hong Kong.</p>
                 </div>
                 <form class="footerNewsletterForm">

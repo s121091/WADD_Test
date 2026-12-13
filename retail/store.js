@@ -1,4 +1,4 @@
-// -- PetSupper Studio Detail ----------
+// -- PetSupper Studio Detail ---------
 
 (function () {
     'use strict';
@@ -7,7 +7,7 @@
     const UI = window.PETSUPPER_UI;
     const escapeHtml = UI.escapeHtml;
 
-// -- HK Time Helpers -------------------------------------------------
+// -- HK Time Helpers ---------------------------------------------------------------------------------------
     function getHKTime() {
         const now = new Date();
         const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
@@ -17,7 +17,7 @@
     const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// -- Load Active Store ----------------------------------------------
+// -- Load Active Store -------------------------------------------------------
     const urlParams = new URLSearchParams(window.location.search);
     const requestedId = (urlParams.get('id') || 'tst').toLowerCase();
     const store = DATA.getStore(requestedId) || DATA.stores.tst;
@@ -45,7 +45,7 @@
 
     if (titleEl) titleEl.textContent = store.shortName;
 
-// -- Hero Photo Carousel ---------------------------------------------
+// -- Hero Photo Carousel ----------------------------------------------------------------------------------------------------------------------------------------
     const gallerySlides = (store.gallery && store.gallery.length > 0)
         ? store.gallery
         : [{ img: store.heroImg, caption: store.fullName }];
@@ -131,7 +131,7 @@
         allSessionsLink.href = `../reservation/reservation.html?event=${store.primaryActivityId}`;
     }
 
-// -- Live Status & 7-Day Hours ---------------------------------------
+// -- Live Status & 7-Day Hours -----------------------------------------------------------------------------
     function getStoreStatus(hoursCfg, now) {
         const curDay = now.getDay();
         const curMinutes = now.getHours() * 60 + now.getMinutes();
@@ -186,7 +186,7 @@
         hoursListEl.innerHTML = rows.join('');
     }
 
-// -- Studio Sessions Shelf -------------------------------------------
+// -- Studio Sessions Shelf --------------------------------------------------------------------------------------------------
     const sessionsGrid = document.getElementById('store-sessions-grid');
     if (sessionsGrid && DATA.activities) {
         const actKeys = Object.keys(DATA.activities);
@@ -220,7 +220,7 @@
         }).join('');
     }
 
-// -- Sibling Studios Shelf -------------------------------------------
+// -- Sibling Studios Shelf ------------------------------------------------------------------------------------
     const siblingsGrid = document.getElementById('store-siblings-grid');
     if (siblingsGrid && DATA.stores) {
         const storeKeys = Object.keys(DATA.stores);

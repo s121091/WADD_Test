@@ -1,9 +1,9 @@
-// -- PetSupper Product Detail ----------------------
+// -- PetSupper Product Detail ------
 
 (function () {
     'use strict';
 
-// -- Data Layer -----------------------------------------------------------------------------------------------------------------------------------------------
+// -- Data Layer --------------------------
     const DATA = window.PETSUPPER_DATA;
     const UI = window.PETSUPPER_UI;
     const escapeHtml = UI.escapeHtml;
@@ -32,7 +32,7 @@
         }
     }
 
-    // Update Meta Title & Breadcrumbs
+    // Title & breadcrumbs
     document.title = `Buy ${product.title} - PetSupper`;
     const crumbTitle = document.getElementById('crumb-title');
     const crumbCategory = document.getElementById('crumb-category');
@@ -47,7 +47,7 @@
         crumbCategory.href = `../index.html#${product.pet}-favorites`;
     }
 
-    // Populate Header Block Info
+    // Product header
     const titleEl = document.getElementById('product-title');
     const descEl = document.getElementById('product-desc');
     const priceEl = document.getElementById('product-price');
@@ -65,7 +65,7 @@
         badgeEl.style.display = product.badge ? 'inline-block' : 'none';
     }
 
-    // Differentiated Rating & Scorecard sync
+    // Rating summary
     const productRating = Number(product.rating || 4.9).toFixed(1);
     const productReviewCount = Number(product.reviewCount || 128);
     const productRecommendPct = Number(product.recommendPct || 98);
@@ -100,7 +100,7 @@
         }
     }
 
-    // Active Selection State
+    // Selected options
     const requestedColorParam = urlParams.get('c');
     const parsedColorIdx = requestedColorParam !== null ? Number.parseInt(requestedColorParam, 10) : 0;
     const initialSwatchIdx = (!isNaN(parsedColorIdx) && product.swatches && product.swatches[parsedColorIdx]) ? parsedColorIdx : 0;
@@ -177,7 +177,7 @@
 
     renderSwatches();
 
-// -- Size Selector --------------------------------------------------------------------------------------------------------------------------------------------
+// -- Size Selector ---------------------------------------------------------------------------------------------------------------------------------------------------
     const stepSizeEyebrow = document.getElementById('step-size-eyebrow');
     const stepSizeTitle = document.getElementById('step-size-title');
     const openSizeGuideBtn = document.getElementById('open-size-guide-btn');
@@ -314,7 +314,7 @@
         }
     }
 
-// -- Size Guide Modal -----------------------------------------------------------------------------------------------------------------------------------------
+// -- Size Guide Modal ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     const sizeGuideModal = document.getElementById('size-guide-modal');
     const closeSizeGuideBtn = document.getElementById('close-size-guide-btn');
     const confirmSizeGuideBtn = document.getElementById('confirm-size-guide-btn');
@@ -455,7 +455,7 @@
         });
     }
 
-    // Sticky Buy Bar Sync & Scroll Check
+    // Sticky bar
     const stickyBar = document.getElementById('sticky-buy-bar');
     const stickyTitle = document.getElementById('sticky-buy-title');
     const stickyVariant = document.getElementById('sticky-buy-variant');
@@ -503,7 +503,7 @@
         });
     }
 
-    // Wishlist Button Persistence
+    // Wishlist button
     const favBtn = document.getElementById('product-fav-btn');
     let favorites = new Set();
     try {
@@ -562,7 +562,7 @@
         accordionCare.textContent = matCare.care || 'Wipes clean with a damp cloth in seconds.';
     }
 
-// -- Lifestyle Spotlight --------------------------------------------------------------------------------------------------------------------------------------
+// -- Lifestyle Spotlight ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     const spotlightEyebrow = document.getElementById('spotlight-eyebrow');
     const spotlightTitle = document.getElementById('spotlight-title');
     const spotlightSub = document.getElementById('spotlight-sub');
@@ -643,7 +643,7 @@
         `).join('');
     }
 
-// -- Customer Reviews -----------------------------------------------------------------------------------------------------------------------------------------
+// -- Customer Reviews ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     const fitBox = document.getElementById('scorecard-fit-box');
     if (fitBox) {
         if (product.specType === 'wearable') {
@@ -851,7 +851,8 @@
 
     const ratingJump = document.getElementById('product-rating-jump');
     if (ratingJump) {
-        ratingJump.addEventListener('click', () => {
+        ratingJump.addEventListener('click', (e) => {
+            e.preventDefault();
             const reviewsSec = document.getElementById('customer-reviews');
             if (reviewsSec) UI.scrollToElement(reviewsSec);
         });
@@ -961,7 +962,7 @@
         }
     }
 
-// -- Complete the Kit ------------------------------------------------------------------------------------
+// -- Complete the Kit -----------------------------------------------------------------------------------
     const relatedGrid = document.getElementById('related-products-grid');
     if (relatedGrid) {
         const allKeys = Object.keys(DATA.products);

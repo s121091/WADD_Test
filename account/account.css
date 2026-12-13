@@ -1,4 +1,4 @@
-/* -- PetSupper Member Center Styles -------- */
+/* -- PetSupper Member Center Styles ------ */
 
 .account-page {
     max-width: 920px;
@@ -9,7 +9,7 @@
     gap: 56px;
 }
 
-/* -- Member Header ----------------- */
+/* -- Member Header --------------- */
 .account-header {
     display: flex;
     flex-direction: column;
@@ -27,7 +27,7 @@
 
 .account-title {
     font-family: var(--font-display);
-    font-size: clamp(2.125rem, 4vw, 2.75rem);
+    font-size: 2.75rem;
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.08;
@@ -42,9 +42,8 @@
     margin: 4px 0 0 0;
 }
 
-/* -- Sections ---------------------- */
+/* -- Sections ----------------------------- */
 .account-section {
-    scroll-margin-top: 84px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -92,7 +91,6 @@
 
 .hig-text-link:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .hig-text-danger {
@@ -112,7 +110,7 @@
     color: var(--hig-red);
 }
 
-/* -- Apple HIG Booking Rows -------- */
+/* -- Booking Rows ---------------------------- */
 .booking-row {
     display: grid;
     grid-template-columns: 64px 1fr auto;
@@ -196,7 +194,7 @@
     padding-top: 4px;
 }
 
-/* -- Apple HIG Order Blocks -------- */
+/* -- Order Blocks ---------------------------- */
 .order-block {
     padding: 28px 0;
     border-bottom: 1px solid var(--hig-separator);
@@ -280,7 +278,6 @@
 .order-item-title:hover {
     color: var(--hig-accent);
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .order-item-meta {
@@ -301,7 +298,7 @@
     margin: 0;
 }
 
-/* -- Borderless Wishlist Grid ------ */
+/* -- Borderless Wishlist Grid ----------------- */
 .account-wishlist-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -359,7 +356,6 @@
 .account-wish-title:hover {
     color: var(--hig-accent);
     text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .account-wish-price {
@@ -382,7 +378,7 @@
     font-size: 0.8125rem;
 }
 
-/* -- Responsive -------------------- */
+/* -- Responsive -------------------------- */
 @media (max-width: 820px) {
     .account-wishlist-grid {
         grid-template-columns: repeat(2, 1fr);
